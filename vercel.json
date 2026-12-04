@@ -4,6 +4,11 @@
       "source": "/sales",
       "destination": "https://sales.meddy.co.in/",
       "permanent": false
+    },
+    {
+      "source": "/v2/q.html",
+      "destination": "/q.html",
+      "permanent": false
     }
   ],
   "rewrites": [
