@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your clinic with Meddy · Meddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* v.html — the specialty video sent with a Clinic Spotlight (Spotlight 2.0, SP2-6).
+   Opened from the sales console: https://meddy.co.in/v.html?t=<lead's link code>&s=<video slug>
+   t is the same code as the clinic questionnaire link; it only lets the backend note that the video was played. */
+:root { --ink: #131820; --ink2: #3c4652; --ink3: #6d7986; --rule: #e1e6eb; --teal: #2e9a8a; --tealbg: #e7f6f2; --bg: #f6f8fa; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; word-spacing: .05em; }
+.top { background: #07090c; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+.top img { height: 22px; display: block; } .top span { color: #9fb0bd; font-size: 12.5px; font-weight: 600; }
+.hero { background: radial-gradient(ellipse at 20% 0%, rgba(79,196,176,.25), transparent 60%), #0b1113; color: #eef3f7; padding: 26px 20px 30px; }
+.hero-in, main { max-width: 760px; margin: 0 auto; }
+.hero h1 { font-size: clamp(22px, 4.5vw, 30px); font-weight: 800; letter-spacing: -.5px; line-height: 1.15; margin-bottom: 6px; }
+.hero p { color: #b4c2cc; font-size: 14.5px; line-height: 1.5; }
+.player { margin-top: 18px; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+main { padding: 22px 20px 60px; }
+section { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+section h2 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+ol { list-style: none; display: grid; gap: 10px; }
+ol li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--ink); }
+ol li b { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--tealbg); color: #0d5c52; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.cta p { font-size: 15px; line-height: 1.55; color: var(--ink2); }
+.cta p + p { margin-top: 8px; }
+.cta a { color: #0d6b5f; font-weight: 700; }
+.note { font-size: 12.5px; color: var(--ink3); text-align: center; margin-top: 6px; }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top"><img src="/meddy-logo-light.png" alt="Meddy"><span>About 2 minutes</span></header>
+<div class="hero"><div class="hero-in">
+  <h1 id="title">A clinic day with Meddy</h1>
+  <p id="sub">The same clinic day, before and after Meddy. The patients are invented.</p>
+  <div class="player"><video id="vid" controls playsinline preload="metadata"></video></div>
+</div></div>
+<main>
+  <section>
+    <h2>What changes at your clinic</h2>
+    <ol>
+      <li><b>1</b><span>Patients book on WhatsApp, in Tamil or English, and get an answer at once.</span></li>
+      <li><b>2</b><span>Each patient gets a token and sees their turn on the waiting-hall TV.</span></li>
+      <li><b>3</b><span>Every visit is in one record, found in seconds, not searched for on a shelf.</span></li>
+    </ol>
+  </section>
+  <section class="cta">
+    <h2>Try it at your clinic for 14 days</h2>
+    <p>We set it up with your team at the clinic. The pilot runs 14 days from the day you go live, and the setup fee is fully refunded if you stop within those 14 days.</p>
+    <p>To book a setup visit, reply in the WhatsApp chat this link came from, or write to <a href="mailto:clinics@meddy.co.in">clinics@meddy.co.in</a>.</p>
+  </section>
+  <p class="note">Meddy Clinic OS · meddy.co.in</p>
+</main>
+<script>
+(function () {
+  var API = "https://meddy-backend-production.up.railway.app";
+  // One entry per specialty video on the site (/videos/<slug>-story.mp4 + .jpg poster). Add a line when a new one is ready.
+  var VIDEOS = {
+    ortho: { title: "Two minutes at an ortho clinic, with Meddy", label: "Two minutes at an ortho clinic, before and after Meddy. Invented patients." }
+  };
+  var p = new URLSearchParams(location.search);
+  var token = p.get("t") || "";
+  var slug = (p.get("s") || "").toLowerCase();
+  var known = Object.prototype.hasOwnProperty.call(VIDEOS, slug);
+  if (!known) slug = "ortho";
+  var v = VIDEOS[slug], vid = document.getElementById("vid");
+  if (known) document.getElementById("title").textContent = v.title;
+  else document.getElementById("sub").textContent = "Our video for your specialty is on its way. Meanwhile, here is a day at an ortho clinic with Meddy. The patients are invented.";
+  vid.poster = "/videos/" + slug + "-story.jpg";
+  vid.setAttribute("aria-label", v.label);
+  var src = document.createElement("source"); src.src = "/videos/" + slug + "-story.mp4"; src.type = "video/mp4"; vid.appendChild(src);
+
+  // Tell the sales console the video was played, and later that most of it was watched. Best effort: never blocks playback.
+  var sent = {};
+  function note(event) {
+    if (!token || sent[event]) return; sent[event] = true;
+    try {
+      fetch(API + "/public/video/" + encodeURIComponent(token) + "/event", {
+        method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event: event, video: slug })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  vid.addEventListener("play", function () { note("play"); });
+  vid.addEventListener("timeupdate", function () { if (vid.duration && vid.currentTime / vid.duration >= 0.75) note("watched"); });
+})();
+</script>
+</body>
+</html>
