@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --void: #07090c; --t1: rgba(255,255,255,.035); --t2: rgba(255,255,255,.065); --t3: rgba(255,255,255,.1);
+  --void: #0B1114; --t1: rgba(255,255,255,.035); --t2: rgba(255,255,255,.065); --t3: rgba(255,255,255,.1);
   --dtx: #eef3f7; --dtx2: #9fb0bd; --dtx3: #66788a; --dbd: rgba(27,133,152,.16); --dbd2: rgba(27,133,152,.32);
-  --signal: #1F95AA; --ink: #0b1114; --paper: #f3f6f7; --paper2: #e6ecee; --miss: #b0712a; --missline: #e0a45a;
+  --signal: #1C8A9D; --ink: #0b1114; --paper: #f3f6f7; --paper2: #e6ecee; --miss: #b0712a; --missline: #e0a45a;
   --font: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,7 +20,7 @@ body { font-family: var(--font); background: var(--void); color: var(--dtx); lin
 a { color: var(--signal); }
 button { font: inherit; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-.top { position: sticky; top: 0; z-index: 10; background: rgba(7,9,12,.92); padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+.top { position: sticky; top: 0; z-index: 10; background: rgba(11,17,20,.92); padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
 .top img { height: 22px; display: block; }
 .top a.back { color: var(--dtx2); font-size: 14px; font-weight: 700; text-decoration: none; }
 .top a.back:hover { color: #fff; }
@@ -59,7 +59,7 @@ h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; letter-spacing: -.035e
 .rv.ok i { border-color: #8bb7c0; color: #23545e; }
 .pin { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--signal); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; transition: transform .15s; }
 .pin.in { position: static; width: 20px; height: 20px; font-size: 11px; }
-.pin.hot { transform: scale(1.25); box-shadow: 0 0 0 5px rgba(31,149,170,.35); }
+.pin.hot { transform: scale(1.25); box-shadow: 0 0 0 5px rgba(28,138,157,.35); }
 .legend { font-size: 12px; color: #5e6f76; margin-top: 10px; text-align: center; }
 
 /* steps */
