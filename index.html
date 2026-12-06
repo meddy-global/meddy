@@ -1727,7 +1727,7 @@ body.live .led-p{animation-delay:0s,4s}
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error(res.d.detail || "Could not send your message.");
-          $("pBody").innerHTML = '<div class="sp-done"><b>Thank you, ' + escH(body.name.split(" ")[0]) + '.</b><p>We\'ve got your message and will reply on WhatsApp, usually within a working day.</p></div>';
+          $("pBody").innerHTML = '<div class="sp-done"><b>Thank you, ' + escH(body.name.replace(/^dr\.?\s+/i, "").split(" ")[0]) + '.</b><p>We\'ve got your message and will reply on WhatsApp, usually within a working day.</p></div>';
         })
         .catch(function (e2) { err.textContent = (e2.message || "Could not send your message.") + " You can also email " + EMAIL + "."; btn.disabled = false; btn.textContent = "Send message"; });
     });
