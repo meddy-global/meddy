@@ -11,10 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --void: #07090c;
-  --dtx: #eef3f7; --dtx2: #9fb0bd; --dtx3: #66788a;
-  --dbd: rgba(150,190,185,.16); --dbd2: rgba(150,190,185,.32);
-  --signal: #5fd4be;
+  --void: #07090C;
+  --dtx: #EEF3F7; --dtx2: #9FB0BD; --dtx3: #66788A;
+  --dbd: rgba(27,133,152,.16); --dbd2: rgba(27,133,152,.32);
+  --signal: #1F95AA;
   --font: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 body { --bw: min(210px, 25vh); --by: 60%; --half: calc(var(--bw) * .645); }
@@ -31,7 +31,7 @@ button { font-family: inherit; }
           mask-image: radial-gradient(circle at 50% var(--by), #000 calc(var(--r) * .5), transparent var(--r));
   transition: opacity .4s ease; }
 .bg-glow { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.4s ease;
-  background: radial-gradient(ellipse 46% 42% at 50% var(--by), rgba(79,196,176,.18), transparent 70%); }
+  background: radial-gradient(ellipse 46% 42% at 50% var(--by), rgba(28,138,157,.18), transparent 70%); }
 body.live .bg-grid { opacity: 1; animation: gridIn 1.8s cubic-bezier(.3,.6,.2,1) forwards; }
 body.live .bg-glow { opacity: 1; }
 @keyframes gridIn { from { --r: 0%; } to { --r: 100%; } }
@@ -58,7 +58,7 @@ body.waking .bot-inner img, body.live .bot-inner img { filter: none; }
   opacity: 0; transition: opacity .12s linear; pointer-events: none; }
 .mglow { position: absolute; width: 40%; aspect-ratio: 1.6; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; opacity: 0;
   mix-blend-mode: screen; filter: blur(5px); transition: opacity .12s linear;
-  background: radial-gradient(closest-side, rgba(170,240,255,.95), rgba(79,196,176,.35) 55%, transparent 100%); }
+  background: radial-gradient(closest-side, rgba(170,240,255,.95), rgba(28,138,157,.35) 55%, transparent 100%); }
 .shadow { position: absolute; left: 50%; bottom: -4%; width: 62%; height: 7%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); z-index: -1; }
 body.waking .bot-inner, body.live .bot-inner { transform: none; }
 body.home .bot { animation: float 4.5s ease-in-out .4s infinite; }
@@ -78,45 +78,45 @@ body.home .mglow { animation: mpulse 2.6s ease-in-out infinite; }
 /* ---------- the Meddy orb ---------- */
 .ball { position: absolute; z-index: 6; width: calc(var(--bw) * .235); aspect-ratio: 1; border-radius: 50%; border: none; cursor: pointer; padding: 0; overflow: hidden; isolation: isolate;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 50% 58%, #1d8a7c 0%, #0b4a42 45%, #042421 78%, #021513 100%);
-  box-shadow: inset 0 0 0 1px rgba(200,255,245,.12), inset 0 -5px 10px rgba(120,235,215,.45), inset 0 4px 8px rgba(255,255,255,.08),
-              0 0 22px rgba(79,196,176,.45), 0 0 70px rgba(79,196,176,.22);
+  background: radial-gradient(circle at 50% 58%, #14616E 0%, #0C444E 45%, #042126 78%, #021316 100%);
+  box-shadow: inset 0 0 0 1px rgba(37,179,204,.12), inset 0 -5px 10px rgba(34,165,188,.45), inset 0 4px 8px rgba(255,255,255,.08),
+              0 0 22px rgba(28,138,157,.45), 0 0 70px rgba(28,138,157,.22);
   transition: left .6s ease, top .6s ease, box-shadow .3s ease, transform .3s ease; }
 .orb-core { position: absolute; inset: 9%; border-radius: 50%; z-index: 1;
-  background: radial-gradient(circle at 50% 56%, #fff 0%, rgba(210,255,246,.95) 12%, rgba(120,240,220,.7) 30%, rgba(60,200,180,.3) 52%, transparent 72%);
+  background: radial-gradient(circle at 50% 56%, #fff 0%, rgba(37,179,204,.95) 12%, rgba(35,168,192,.7) 30%, rgba(29,140,160,.3) 52%, transparent 72%);
   filter: blur(2px); animation: orbBreathe 3.4s ease-in-out infinite; }
 .orb-swirl { position: absolute; inset: -20%; z-index: 2; mix-blend-mode: screen; opacity: .7; filter: blur(3px);
-  background: conic-gradient(from 0deg, transparent 0 10%, rgba(120,240,255,.55) 18%, transparent 30% 52%, rgba(95,212,190,.6) 62%, transparent 74% 100%);
+  background: conic-gradient(from 0deg, transparent 0 10%, rgba(120,240,255,.55) 18%, transparent 30% 52%, rgba(31,149,170,.6) 62%, transparent 74% 100%);
   -webkit-mask: radial-gradient(circle, #000 30%, transparent 62%); mask: radial-gradient(circle, #000 30%, transparent 62%);
   animation: orbSpin 9s linear infinite; }
 .orb-spec { position: absolute; z-index: 3; left: 20%; top: 11%; width: 34%; height: 17%; border-radius: 50%; transform: rotate(-24deg);
   background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)); }
 .orb-spec::after { content: ''; position: absolute; left: 58%; top: 150%; width: 12%; height: 48%; border-radius: 50%; background: rgba(255,255,255,.35); }
 .orb-rim { position: absolute; inset: 0; z-index: 4; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(160,255,235,.10) 78%, rgba(200,255,245,.28) 96%, transparent 100%); }
+  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(37,179,204,.10) 78%, rgba(37,179,204,.28) 96%, transparent 100%); }
 @keyframes orbBreathe { 0%,100% { transform: scale(.82); opacity: .8; } 50% { transform: scale(1.02); opacity: 1; } }
 @keyframes orbSpin { to { transform: rotate(360deg); } }
-.ball:hover { transform: translate(-50%, -50%) scale(1.05); box-shadow: inset 0 0 0 1px rgba(200,255,245,.2), inset 0 -5px 10px rgba(120,235,215,.55), inset 0 4px 8px rgba(255,255,255,.1), 0 0 30px rgba(79,196,176,.65), 0 0 90px rgba(79,196,176,.3); }
-.ball:focus-visible { outline: 2px solid rgba(191,243,233,.8); outline-offset: 6px; }
+.ball:hover { transform: translate(-50%, -50%) scale(1.05); box-shadow: inset 0 0 0 1px rgba(37,179,204,.2), inset 0 -5px 10px rgba(34,165,188,.55), inset 0 4px 8px rgba(255,255,255,.1), 0 0 30px rgba(28,138,157,.65), 0 0 90px rgba(28,138,157,.3); }
+.ball:focus-visible { outline: 2px solid rgba(35,170,194,.8); outline-offset: 6px; }
 /* heartbeat inside the orb (the line from the logo) */
 .orb-sym { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
-.orb-sym svg { width: 78%; height: 78%; overflow: visible; filter: drop-shadow(0 0 2px rgba(220,255,248,.9)) drop-shadow(0 0 6px rgba(95,212,190,.9)); }
+.orb-sym svg { width: 78%; height: 78%; overflow: visible; filter: drop-shadow(0 0 2px rgba(37,179,204,.9)) drop-shadow(0 0 6px rgba(31,149,170,.9)); }
 .orb-sym path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.orb-sym .ecg-ghost { stroke: rgba(200,255,245,.16); }
-.orb-sym .ecg { stroke: #effffb; stroke-dasharray: 140; stroke-dashoffset: 140; animation: ecgDraw 2.6s cubic-bezier(.5,0,.3,1) infinite; }
+.orb-sym .ecg-ghost { stroke: rgba(37,179,204,.16); }
+.orb-sym .ecg { stroke: #EFFFFB; stroke-dasharray: 140; stroke-dashoffset: 140; animation: ecgDraw 2.6s cubic-bezier(.5,0,.3,1) infinite; }
 @keyframes ecgDraw { 0% { stroke-dashoffset: 140; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 85%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 body.waking .orb-sym .ecg { animation-duration: .8s; }
 .ball .orb-core { opacity: .75; }
 @media (prefers-reduced-motion: reduce) { .orb-sym .ecg { animation: none !important; stroke-dashoffset: 0; } }
 /* light the orb throws onto Meddy (masked to his body) */
 .orb-spill { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .9;
-  background: radial-gradient(circle at var(--ox, 53%) var(--oy, 62%), rgba(110,235,210,.75) 0%, rgba(79,196,176,.35) 14%, rgba(79,196,176,.1) 26%, transparent 40%);
+  background: radial-gradient(circle at var(--ox, 53%) var(--oy, 62%), rgba(34,165,188,.75) 0%, rgba(28,138,157,.35) 14%, rgba(28,138,157,.1) 26%, transparent 40%);
   -webkit-mask: url(/meddy-sit.png) center / 100% 100% no-repeat; mask: url(/meddy-sit.png) center / 100% 100% no-repeat;
   animation: spillBreathe 3.4s ease-in-out infinite; transition: opacity .4s ease; }
 @keyframes spillBreathe { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
 .orb-spill.gone { opacity: 0 !important; animation: none; }
 body.waking .ball .orb-core { animation-duration: .9s; } body.waking .ball .orb-swirl { animation-duration: 2.2s; opacity: .95; }
-body.waking .ball { filter: brightness(1.25) saturate(1.1); box-shadow: inset 0 0 0 1px rgba(200,255,245,.25), inset 0 -5px 10px rgba(150,245,225,.6), 0 0 34px rgba(95,212,190,.8), 0 0 110px rgba(120,230,255,.35); cursor: default; }
+body.waking .ball { filter: brightness(1.25) saturate(1.1); box-shadow: inset 0 0 0 1px rgba(37,179,204,.25), inset 0 -5px 10px rgba(35,172,196,.6), 0 0 34px rgba(31,149,170,.8), 0 0 110px rgba(120,230,255,.35); cursor: default; }
 body.waking .orb-spill { animation-duration: .9s; }
 .ball.fly { transition: left .65s cubic-bezier(.2,.8,.3,1), top .65s cubic-bezier(.2,.8,.3,1), transform .65s ease; filter: brightness(1.35); }
 .ball.burst { transition: transform .28s ease-out, opacity .28s ease-out; transform: translate(-50%, -50%) scale(1.6); opacity: 0; pointer-events: none; }
@@ -140,35 +140,35 @@ body.home .caption { opacity: 1; }
 
 /* ---------- bubbles + connecting lines ---------- */
 svg.links { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
-svg.links .ln { fill: none; stroke: rgba(95,212,190,.45); stroke-width: 1.4; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); transition: stroke-dashoffset .7s ease, opacity .3s; }
+svg.links .ln { fill: none; stroke: rgba(31,149,170,.45); stroke-width: 1.4; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); transition: stroke-dashoffset .7s ease, opacity .3s; }
 svg.links.on .ln { stroke-dashoffset: 0; }
-svg.links .glint { fill: none; stroke: #c8fff4; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 10 var(--len); stroke-dashoffset: var(--len); opacity: 0; filter: drop-shadow(0 0 4px #5fd4be); }
+svg.links .glint { fill: none; stroke: #25B3CC; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 10 var(--len); stroke-dashoffset: var(--len); opacity: 0; filter: drop-shadow(0 0 4px #1F95AA); }
 svg.links.on .glint { opacity: .9; animation: glint 3.4s linear 1s infinite; }
 @keyframes glint { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: -10; } }
 svg.links.off .ln, svg.links.off .glint { opacity: 0; transition: opacity .25s; }
 
 .bubble { position: absolute; z-index: 5; width: var(--d); height: var(--d); border-radius: 50%; cursor: pointer; color: var(--dtx);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 14px;
-  background: radial-gradient(circle at 35% 28%, rgba(143,240,221,.22), transparent 45%), radial-gradient(circle at 50% 60%, rgba(22,40,44,.97), rgba(10,16,20,.97));
-  border: 1px solid rgba(95,212,190,.5); box-shadow: 0 0 34px -8px rgba(79,196,176,.5), inset 0 0 22px rgba(79,196,176,.12);
+  background: radial-gradient(circle at 35% 28%, rgba(35,168,192,.22), transparent 45%), radial-gradient(circle at 50% 60%, rgba(22,40,44,.97), rgba(10,16,20,.97));
+  border: 1px solid rgba(31,149,170,.5); box-shadow: 0 0 34px -8px rgba(28,138,157,.5), inset 0 0 22px rgba(28,138,157,.12);
   transform: translate(-50%, -50%) translate(var(--fx, 0px), var(--fy, 0px)) scale(.2); opacity: 0; pointer-events: none;
   transition: transform .75s cubic-bezier(.25,1.35,.4,1), opacity .25s ease, box-shadow .2s, border-color .2s; }
 .bubble.in { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; animation: bob 5s ease-in-out .9s infinite; }
 .bubble[data-i="1"].in { animation-delay: 1.5s; } .bubble[data-i="2"].in { animation-delay: 2.1s; }
 @keyframes bob { 0%,100% { margin-top: 0; } 50% { margin-top: -7px; } }
-.bubble:hover, .bubble:focus-visible { border-color: rgba(191,243,233,.9); box-shadow: 0 0 48px -6px rgba(79,196,176,.85), inset 0 0 26px rgba(79,196,176,.2); outline: none; }
+.bubble:hover, .bubble:focus-visible { border-color: rgba(35,170,194,.9); box-shadow: 0 0 48px -6px rgba(28,138,157,.85), inset 0 0 26px rgba(28,138,157,.2); outline: none; }
 .bubble b { font-size: calc(var(--d) * .2); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin-bottom: 4px; }
 .bubble span { font-size: max(11.5px, calc(var(--d) * .078)); font-weight: 500; color: rgba(242,246,247,.82); line-height: 1.3; max-width: 80%; }
 /* selected: glow + spinning ring of light */
-.bubble.chosen { animation: none; border-color: #bff3e9; box-shadow: 0 0 70px -4px rgba(95,212,190,.95), inset 0 0 30px rgba(95,212,190,.3); pointer-events: none; }
+.bubble.chosen { animation: none; border-color: #23AAC2; box-shadow: 0 0 70px -4px rgba(31,149,170,.95), inset 0 0 30px rgba(31,149,170,.3); pointer-events: none; }
 .bubble.chosen::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; padding: 3px;
-  background: conic-gradient(from 0deg, transparent 0 55%, rgba(95,212,190,.2) 65%, #c8fff4 88%, #fff 92%, transparent 94%);
+  background: conic-gradient(from 0deg, transparent 0 55%, rgba(31,149,170,.2) 65%, #25B3CC 88%, #fff 92%, transparent 94%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
   animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .bubble.gone { transition: transform .45s cubic-bezier(.5,0,.7,.4), opacity .4s ease; transform: translate(-50%, -50%) scale(.1); opacity: 0; pointer-events: none; animation: none; }
-.spark { position: absolute; z-index: 6; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #c8fff4; box-shadow: 0 0 8px #5fd4be; pointer-events: none; }
-.portal { position: fixed; inset: 0; z-index: 25; pointer-events: none; background: radial-gradient(circle at var(--px) var(--py), #174a44, #0a1715 60%);
+.spark { position: absolute; z-index: 6; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #25B3CC; box-shadow: 0 0 8px #1F95AA; pointer-events: none; }
+.portal { position: fixed; inset: 0; z-index: 25; pointer-events: none; background: radial-gradient(circle at var(--px) var(--py), #0E444E, #041518 60%);
   clip-path: circle(0px at var(--px) var(--py)); opacity: 1; }
 .portal.grow { transition: clip-path .55s cubic-bezier(.6,0,.3,1); clip-path: circle(150vmax at var(--px) var(--py)); }
 .portal.fade { transition: opacity .35s ease; opacity: 0; }
@@ -177,50 +177,50 @@ svg.links.off .ln, svg.links.off .glint { opacity: 0; transition: opacity .25s; 
 .panel { position: fixed; inset: 0; z-index: 40; display: flex; background: rgba(7,9,12,.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   opacity: 0; pointer-events: none; transition: opacity .3s ease; }
 .panel.open { opacity: 1; pointer-events: auto; }
-.sheet { margin: auto; width: min(760px, 92vw); max-height: 86vh; overflow-y: auto; background: #f4f7f9; color: #131820; border-radius: 18px;
-  box-shadow: 0 0 0 1px rgba(79,196,176,.35), 0 30px 90px -20px rgba(79,196,176,.45); transform: translateY(24px) scale(.98); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.sheet { margin: auto; width: min(760px, 92vw); max-height: 86vh; overflow-y: auto; background: #F4F7F9; color: #131820; border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(28,138,157,.35), 0 30px 90px -20px rgba(28,138,157,.45); transform: translateY(24px) scale(.98); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .panel.open .sheet { transform: none; }
-.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; background: #fff; border-bottom: 1px solid #d6dce2; border-radius: 18px 18px 0 0; }
-.sheet-head small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #6d7986; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; background: #fff; border-bottom: 1px solid #D6DCE2; border-radius: 18px 18px 0 0; }
+.sheet-head small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #6D7986; }
 .sheet-head b { font-size: 21px; letter-spacing: -.3px; }
-.back { font-size: 13px; font-weight: 700; color: #3c4652; background: none; border: 1.5px solid #d6dce2; border-radius: 10px; padding: 9px 13px; cursor: pointer; white-space: nowrap; }
-.back:hover { background: #e9edf1; }
-.sheet-x { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1.5px solid #d6dce2; border-radius: 50%; background: #fff; color: #3c4652; cursor: pointer; transition: background .2s, transform .2s; }
+.back { font-size: 13px; font-weight: 700; color: #3C4652; background: none; border: 1.5px solid #D6DCE2; border-radius: 10px; padding: 9px 13px; cursor: pointer; white-space: nowrap; }
+.back:hover { background: #E9EDF1; }
+.sheet-x { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1.5px solid #D6DCE2; border-radius: 50%; background: #fff; color: #3C4652; cursor: pointer; transition: background .2s, transform .2s; }
 .sheet-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.sheet-x:hover { background: #e9edf1; transform: rotate(90deg); }
-.sheet-x:focus { outline: none; } .sheet-x:focus-visible { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(95,212,190,.35); }
+.sheet-x:hover { background: #E9EDF1; transform: rotate(90deg); }
+.sheet-x:focus { outline: none; } .sheet-x:focus-visible { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(31,149,170,.35); }
 .sheet-body { padding: 22px; }
-.ph { border: 2px dashed #c9d3db; border-radius: 12px; padding: 24px 20px; text-align: center; color: #6d7986; font-size: 14px; line-height: 1.6; }
-.ph b { display: block; font-size: 16px; color: #3c4652; margin-bottom: 4px; }
+.ph { border: 2px dashed #C9D3DB; border-radius: 12px; padding: 24px 20px; text-align: center; color: #6D7986; font-size: 14px; line-height: 1.6; }
+.ph b { display: block; font-size: 16px; color: #3C4652; margin-bottom: 4px; }
 .hello-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; justify-content: center; }
-.hello-row a { font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 10px; background: #2C5951; color: #fff; text-decoration: none; }
+.hello-row a { font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 10px; background: #11525D; color: #fff; text-decoration: none; }
 
 .split { position: fixed; inset: 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; opacity: 0; pointer-events: none; transition: opacity .35s ease; background: var(--void); }
 .split.open { opacity: 1; pointer-events: auto; }
 .half { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 70px 6vw; gap: 16px; overflow: hidden; border-right: 1px solid var(--dbd); }
 .half:last-child { border-right: none; }
-.half.clinic { background: linear-gradient(160deg, #0f2724, #07100f); }
-.half.people { background: linear-gradient(200deg, #121c2a, #080b10); }
+.half.clinic { background: linear-gradient(160deg, #072429, #030F11); }
+.half.people { background: linear-gradient(200deg, #121C2A, #080B10); }
 .half small { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--signal); }
-.half.people small { color: #9fc4ff; }
+.half.people small { color: #9FC4FF; }
 .half h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
 .half p { color: var(--dtx2); font-size: 15px; line-height: 1.6; max-width: 420px; }
-.half .ph { border-color: rgba(150,190,185,.3); color: var(--dtx3); max-width: 420px; text-align: left; }
+.half .ph { border-color: rgba(27,133,152,.3); color: var(--dtx3); max-width: 420px; text-align: left; }
 .half .ph b { color: var(--dtx); }
 .spot { max-width: 420px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; cursor: pointer; text-align: left; color: var(--dtx);
-  background: rgba(79,196,176,.12); border: 1px solid rgba(79,196,176,.55); }
-.spot:hover { background: rgba(79,196,176,.2); }
-.spot i { flex: 0 0 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #7fe6d2, #2f9c8c 60%, #0f4f47); }
-.spot b { display: block; font-size: 15px; } .spot span { font-size: 12.5px; color: #9fe0d3; }
+  background: rgba(28,138,157,.12); border: 1px solid rgba(28,138,157,.55); }
+.spot:hover { background: rgba(28,138,157,.2); }
+.spot i { flex: 0 0 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #21A1B8, #166D7D 60%, #0F4953); }
+.spot b { display: block; font-size: 15px; } .spot span { font-size: 12.5px; color: #209DB3; }
 .split .back { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 2; color: var(--dtx2); border-color: var(--dbd2); background: rgba(7,9,12,.6); }
 .split .back:hover { background: rgba(255,255,255,.06); color: var(--dtx); }
 
 
 /* ---------- full pages (clinics, who we are) ---------- */
-.door { align-self: flex-start; font-size: 15px; font-weight: 700; color: #062320; background: var(--signal); border: none; border-radius: 999px; padding: 12px 20px; cursor: pointer; }
+.door { align-self: flex-start; font-size: 15px; font-weight: 700; color: #062025; background: var(--signal); border: none; border-radius: 999px; padding: 12px 20px; cursor: pointer; }
 .door span, .pill span { display: inline-block; transition: transform .2s; } .door:hover span, .pill:hover span { transform: translateX(3px); }
-.soon { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #9fc4ff; border: 1px solid rgba(159,196,255,.35); border-radius: 999px; padding: 7px 12px; }
-.page { position: fixed; inset: 0; z-index: 32; overflow-y: auto; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(79,196,176,.12), transparent 70%), var(--void);
+.soon { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #9FC4FF; border: 1px solid rgba(159,196,255,.35); border-radius: 999px; padding: 7px 12px; }
+.page { position: fixed; inset: 0; z-index: 32; overflow-y: auto; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(28,138,157,.12), transparent 70%), var(--void);
   opacity: 0; pointer-events: none; transition: opacity .35s ease; }
 .page.open { opacity: 1; pointer-events: auto; }
 .page-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 26px; background: rgba(7,9,12,.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--dbd); }
@@ -232,20 +232,20 @@ svg.links.off .ln, svg.links.off .glint { opacity: 0; transition: opacity .25s; 
 .p-hero small { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--signal); }
 .p-hero h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.04; margin: 12px 0 14px; }
 .p-hero p { font-size: 18px; color: var(--dtx2); line-height: 1.5; margin-bottom: 24px; }
-.pill { font-size: 15px; font-weight: 700; color: #062320; background: linear-gradient(135deg, #7fe6d2, #4fc4b0 50%, #2e9a8a); border: none; border-radius: 999px; padding: 14px 22px; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(79,196,176,.7); }
+.pill { font-size: 15px; font-weight: 700; color: #062025; background: linear-gradient(135deg, #21A1B8, #1C8A9D 50%, #166C7B); border: none; border-radius: 999px; padding: 14px 22px; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(28,138,157,.7); }
 .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .stage-card { position: relative; background: linear-gradient(170deg, rgba(24,34,40,.95), rgba(12,17,21,.95)); border: 1px solid var(--dbd); border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
-.stage-card::after { content: ''; position: absolute; top: 34px; right: -15px; width: 16px; height: 1px; background: rgba(95,212,190,.45); }
+.stage-card::after { content: ''; position: absolute; top: 34px; right: -15px; width: 16px; height: 1px; background: rgba(31,149,170,.45); }
 .stage-card:last-child::after { display: none; }
 .st-no { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--signal); display: flex; align-items: center; gap: 8px; }
-.st-no i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(95,212,190,.14); border: 1px solid rgba(95,212,190,.45); font-size: 11px; }
+.st-no i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(31,149,170,.14); border: 1px solid rgba(31,149,170,.45); font-size: 11px; }
 .stage-card h3 { font-size: 18px; font-weight: 800; letter-spacing: -.3px; line-height: 1.2; }
 .gaps { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-.gaps li { font-size: 13.5px; color: #f3c58a; line-height: 1.35; padding-left: 18px; position: relative; }
-.gaps li::before { content: ''; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #f0a94e; }
+.gaps li { font-size: 13.5px; color: #F3C58A; line-height: 1.35; padding-left: 18px; position: relative; }
+.gaps li::before { content: ''; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #F0A94E; }
 .fix { margin-top: auto; border-top: 1px dashed var(--dbd2); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .fix span { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--dtx3); }
-.fix b { font-size: 13.5px; font-weight: 700; color: #bff3e9; line-height: 1.3; padding-left: 18px; position: relative; }
+.fix b { font-size: 13.5px; font-weight: 700; color: #23AAC2; line-height: 1.3; padding-left: 18px; position: relative; }
 .fix b::before { content: '✓'; position: absolute; left: 0; color: var(--signal); }
 .p-sec { margin-top: 64px; }
 .p-sec h2, .p-end h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.8px; margin-bottom: 20px; }
@@ -255,14 +255,14 @@ svg.links.off .ln, svg.links.off .glint { opacity: 0; transition: opacity .25s; 
 .steps4 b { font-size: 16px; } .steps4 span { font-size: 14px; color: var(--dtx2); line-height: 1.45; }
 .offers { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
 .offer { padding: 16px; border-radius: 14px; border: 1px solid var(--dbd); background: rgba(255,255,255,.02); display: flex; flex-direction: column; gap: 6px; }
-.offer.star { border-color: rgba(95,212,190,.55); background: rgba(79,196,176,.08); }
+.offer.star { border-color: rgba(31,149,170,.55); background: rgba(28,138,157,.08); }
 .offer small { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--dtx3); }
 .offer b { font-size: 16px; } .offer p { font-size: 14px; color: var(--dtx2); line-height: 1.45; }
-.offer em { margin-top: auto; font-style: normal; font-size: 12.5px; color: #9fe0d3; }
-.p-end { margin-top: 72px; padding: 36px; border-radius: 20px; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(79,196,176,.2), rgba(12,20,22,.9)); border: 1px solid rgba(95,212,190,.35); }
+.offer em { margin-top: auto; font-style: normal; font-size: 12.5px; color: #209DB3; }
+.p-end { margin-top: 72px; padding: 36px; border-radius: 20px; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(28,138,157,.2), rgba(12,20,22,.9)); border: 1px solid rgba(31,149,170,.35); }
 .founders { display: grid; grid-template-columns: minmax(0,1fr) 150px minmax(0,1fr); gap: 0; align-items: stretch; }
 .f-meddy { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-.f-meddy img { width: 250px; max-width: none; margin: 0 -50px; filter: drop-shadow(0 22px 40px rgba(79,196,176,.3)); animation: bob2 5s ease-in-out infinite; }
+.f-meddy img { width: 250px; max-width: none; margin: 0 -50px; filter: drop-shadow(0 22px 40px rgba(28,138,157,.3)); animation: bob2 5s ease-in-out infinite; }
 .founder { border-radius: 18px; overflow: hidden; border: 1px solid var(--dbd); background: linear-gradient(170deg, rgba(24,34,40,.95), rgba(12,17,21,.95)); display: flex; flex-direction: column; }
 .founder img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 22%; display: block; }
 .f-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; }
@@ -288,18 +288,18 @@ svg.links.off .ln, svg.links.off .glint { opacity: 0; transition: opacity .25s; 
 .why h2 + p { margin-top: -6px; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px auto 44px; max-width: 760px; }
 .stat { padding: 22px 18px; border-radius: 16px; border: 1px solid rgba(240,169,78,.35); background: rgba(240,169,78,.06); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
-.stat b { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; color: #f3c58a; line-height: 1; }
+.stat b { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; color: #F3C58A; line-height: 1; }
 .stat span { font-size: 14.5px; color: var(--dtx); line-height: 1.4; }
 .stat a { font-size: 12px; color: var(--dtx3); text-decoration: underline; text-underline-offset: 2px; margin-top: 4px; }
 .p-end p { font-size: 16.5px; color: var(--dtx2); line-height: 1.6; max-width: 620px; margin: 0 auto 18px; }
-.p-end .tagline { display: block; font-size: 22px; font-weight: 800; color: #bff3e9; letter-spacing: -.4px; }
+.p-end .tagline { display: block; font-size: 22px; font-weight: 800; color: #23AAC2; letter-spacing: -.4px; }
 .founders { margin-top: 8px; }
 @media (max-width: 600px) { .stats { grid-template-columns: 1fr; } }
 
 /* ---------- icons ---------- */
 .ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
-.h-ico { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: var(--signal); background: rgba(95,212,190,.1); border: 1px solid rgba(95,212,190,.35); margin-bottom: 4px; }
-.half.people .h-ico { color: #9fc4ff; background: rgba(159,196,255,.08); border-color: rgba(159,196,255,.3); }
+.h-ico { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: var(--signal); background: rgba(31,149,170,.1); border: 1px solid rgba(31,149,170,.35); margin-bottom: 4px; }
+.half.people .h-ico { color: #9FC4FF; background: rgba(159,196,255,.08); border-color: rgba(159,196,255,.3); }
 .h-ico .ico { width: 34px; height: 34px; stroke-width: 1.5; }
 .st-ico { margin-left: auto; color: var(--dtx3); display: flex; transition: color .25s; }
 .steps4 li .ico, .offer .ico { color: var(--signal); width: 24px; height: 24px; margin-bottom: 4px; }
@@ -307,18 +307,18 @@ svg.links.off .ln, svg.links.off .glint { opacity: 0; transition: opacity .25s; 
 /* ---------- card highlight ---------- */
 .stage-card, .offer, .steps4 li { transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s, background .25s; }
 .stage-card .fix { transition: opacity .25s; opacity: .8; }
-.stage-card:hover, .stage-card.lit { transform: translateY(-4px); border-color: rgba(95,212,190,.6); box-shadow: 0 18px 40px -18px rgba(79,196,176,.55), 0 0 0 1px rgba(95,212,190,.2); }
+.stage-card:hover, .stage-card.lit { transform: translateY(-4px); border-color: rgba(31,149,170,.6); box-shadow: 0 18px 40px -18px rgba(28,138,157,.55), 0 0 0 1px rgba(31,149,170,.2); }
 .stage-card:hover .fix, .stage-card.lit .fix { opacity: 1; }
 .stage-card:hover .st-ico, .stage-card.lit .st-ico { color: var(--signal); }
-.offer:hover, .steps4 li:hover { transform: translateY(-3px); border-color: rgba(95,212,190,.55); box-shadow: 0 14px 30px -16px rgba(79,196,176,.5); }
+.offer:hover, .steps4 li:hover { transform: translateY(-3px); border-color: rgba(31,149,170,.55); box-shadow: 0 14px 30px -16px rgba(28,138,157,.5); }
 .half { transition: background .3s; }
 /* ---------- hero Meddy ---------- */
 .p-hero.with-bot { position: relative; max-width: none; padding-right: 300px; min-height: 300px; }
-.hero-bot { position: absolute; right: 20px; top: 24px; width: 210px; filter: drop-shadow(0 20px 40px rgba(79,196,176,.25)); animation: heroFloat 4.5s ease-in-out infinite; }
+.hero-bot { position: absolute; right: 20px; top: 24px; width: 210px; filter: drop-shadow(0 20px 40px rgba(28,138,157,.25)); animation: heroFloat 4.5s ease-in-out infinite; }
 @keyframes heroFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 /* ---------- spotlight section ---------- */
 .spot-sec { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 34px; align-items: center; padding: 30px; border-radius: 22px;
-  background: radial-gradient(ellipse at 0% 0%, rgba(79,196,176,.16), transparent 60%), rgba(12,20,22,.8); border: 1px solid rgba(95,212,190,.35); }
+  background: radial-gradient(ellipse at 0% 0%, rgba(28,138,157,.16), transparent 60%), rgba(12,20,22,.8); border: 1px solid rgba(31,149,170,.35); }
 .spot-copy small.kick { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--signal); margin-bottom: 10px; }
 .spot-copy h2 { margin-bottom: 10px !important; }
 .spot-copy .lede { font-size: 17px; color: var(--dtx2); line-height: 1.5; margin-bottom: 18px; }
@@ -328,12 +328,12 @@ svg.links.off .ln, svg.links.off .glint { opacity: 0; transition: opacity .25s; 
 .why-line { font-size: 15px; color: var(--dtx); margin-bottom: 4px; } .why-line b { color: var(--signal); }
 .free { font-size: 14px; color: var(--dtx2); margin-bottom: 18px; }
 .spot-sample { margin: 0; }
-.spot-sample img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--dbd2); box-shadow: 0 24px 60px -24px rgba(79,196,176,.5); }
+.spot-sample img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--dbd2); box-shadow: 0 24px 60px -24px rgba(28,138,157,.5); }
 .spot-sample figcaption { font-size: 12.5px; color: var(--dtx3); margin-top: 8px; text-align: center; }
 /* ---------- Meddy guide (docked) ---------- */
 .guide { position: fixed; right: 22px; bottom: 20px; z-index: 5; display: flex; align-items: flex-end; gap: 10px; opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .4s; pointer-events: none; }
 .guide.on { opacity: 1; transform: none; }
-.g-bot { width: 76px; border: none; background: none; padding: 0; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 10px 20px rgba(79,196,176,.35)); animation: bob2 4s ease-in-out infinite; }
+.g-bot { width: 76px; border: none; background: none; padding: 0; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 10px 20px rgba(28,138,157,.35)); animation: bob2 4s ease-in-out infinite; }
 @keyframes bob2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 .g-bot img { width: 100%; display: block; }
 .g-say { max-width: 230px; background: rgba(255,255,255,.97); color: #131820; font-size: 13.5px; line-height: 1.4; font-weight: 600; padding: 10px 13px; border-radius: 14px 14px 4px 14px;
@@ -353,35 +353,35 @@ body.home .mini-foot { opacity: 1; }
 .mini-foot a { color: var(--dtx3); text-decoration: none; } .mini-foot a:hover { color: var(--signal); }
 /* ---------- spotlight form ---------- */
 .sp-form { display: grid; gap: 12px; }
-.sp-form label { font-size: 13px; font-weight: 700; color: #3c4652; display: grid; gap: 6px; }
-.sp-form input[type=text], .sp-form input[type=tel] { font: inherit; font-size: 15px; padding: 12px 13px; border: 1.5px solid #d6dce2; border-radius: 10px; background: #fff; color: #131820; }
-.sp-form input:focus { outline: none; border-color: #2e9a8a; box-shadow: 0 0 0 3px rgba(79,196,176,.2); }
-.sp-form .tel { display: flex; } .sp-form .tel b { display: grid; place-items: center; padding: 0 12px; border: 1.5px solid #d6dce2; border-right: none; border-radius: 10px 0 0 10px; background: #f2f5f8; font-size: 15px; color: #3c4652; }
+.sp-form label { font-size: 13px; font-weight: 700; color: #3C4652; display: grid; gap: 6px; }
+.sp-form input[type=text], .sp-form input[type=tel] { font: inherit; font-size: 15px; padding: 12px 13px; border: 1.5px solid #D6DCE2; border-radius: 10px; background: #fff; color: #131820; }
+.sp-form input:focus { outline: none; border-color: #166C7B; box-shadow: 0 0 0 3px rgba(28,138,157,.2); }
+.sp-form .tel { display: flex; } .sp-form .tel b { display: grid; place-items: center; padding: 0 12px; border: 1.5px solid #D6DCE2; border-right: none; border-radius: 10px 0 0 10px; background: #F2F5F8; font-size: 15px; color: #3C4652; }
 .sp-form .tel input { border-radius: 0 10px 10px 0; flex: 1; min-width: 0; }
-.sp-form .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 13px; line-height: 1.45; color: #3c4652; }
-.sp-form .consent input { margin-top: 3px; width: 17px; height: 17px; accent-color: #2e9a8a; flex: 0 0 auto; }
-.sp-form .consent a { color: #1f6f63; }
+.sp-form .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 13px; line-height: 1.45; color: #3C4652; }
+.sp-form .consent input { margin-top: 3px; width: 17px; height: 17px; accent-color: #166C7B; flex: 0 0 auto; }
+.sp-form .consent a { color: #156675; }
 .sp-form [hidden] { display: none !important; }
 .sp-form .srch { display: flex; gap: 8px; } .sp-form .srch input { flex: 1; min-width: 0; }
-.sp-form .srch button { justify-self: auto; padding: 0 16px; border-radius: 10px; background: #2C5951; color: #fff; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
+.sp-form .srch button { justify-self: auto; padding: 0 16px; border-radius: 10px; background: #11525D; color: #fff; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
 .sp-res { display: grid; gap: 8px; margin-top: 10px; }
-.sp-opt, .sp-picked { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #d6dce2; background: #fff; cursor: pointer; font: inherit; color: #131820; }
-.sp-opt:hover, .sp-opt:focus-visible { border-color: #2e9a8a; outline: none; box-shadow: 0 0 0 3px rgba(79,196,176,.18); }
-.sp-opt b, .sp-picked b { font-size: 14.5px; } .sp-opt span, .sp-picked span { font-size: 12.5px; color: #6d7986; } .sp-opt em, .sp-picked em { font-style: normal; font-size: 12.5px; color: #a8660f; font-weight: 700; }
-.sp-picked { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; cursor: default; border-color: #2e9a8a; background: #eef9f6; }
+.sp-opt, .sp-picked { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #D6DCE2; background: #fff; cursor: pointer; font: inherit; color: #131820; }
+.sp-opt:hover, .sp-opt:focus-visible { border-color: #166C7B; outline: none; box-shadow: 0 0 0 3px rgba(28,138,157,.18); }
+.sp-opt b, .sp-picked b { font-size: 14.5px; } .sp-opt span, .sp-picked span { font-size: 12.5px; color: #6D7986; } .sp-opt em, .sp-picked em { font-style: normal; font-size: 12.5px; color: #A8660F; font-weight: 700; }
+.sp-picked { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; cursor: default; border-color: #166C7B; background: #EEF9F6; }
 .sp-picked div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.sp-link { justify-self: start; background: none !important; border: none; padding: 6px 0 0 !important; color: #1f6f63 !important; font-size: 13px !important; font-weight: 700; text-decoration: underline; cursor: pointer; box-shadow: none !important; }
-.sp-note { font-size: 13px; color: #6d7986; }
-.roles { border: none; display: flex; flex-wrap: wrap; gap: 8px; } .roles legend { font-size: 13px; font-weight: 700; color: #3c4652; margin-bottom: 6px; width: 100%; } .roles legend small { font-weight: 500; color: #6d7986; }
+.sp-link { justify-self: start; background: none !important; border: none; padding: 6px 0 0 !important; color: #156675 !important; font-size: 13px !important; font-weight: 700; text-decoration: underline; cursor: pointer; box-shadow: none !important; }
+.sp-note { font-size: 13px; color: #6D7986; }
+.roles { border: none; display: flex; flex-wrap: wrap; gap: 8px; } .roles legend { font-size: 13px; font-weight: 700; color: #3C4652; margin-bottom: 6px; width: 100%; } .roles legend small { font-weight: 500; color: #6D7986; }
 .roles label { display: block; } .roles input { position: absolute; opacity: 0; }
-.roles span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #d6dce2; font-size: 13.5px; font-weight: 600; color: #3c4652; background: #fff; cursor: pointer; }
-.roles input:checked + span { border-color: #2e9a8a; background: #e7f6f2; color: #0d5c52; } .roles input:focus-visible + span { box-shadow: 0 0 0 3px rgba(79,196,176,.3); }
+.roles span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #D6DCE2; font-size: 13.5px; font-weight: 600; color: #3C4652; background: #fff; cursor: pointer; }
+.roles input:checked + span { border-color: #166C7B; background: #E7F6F2; color: #0E5461; } .roles input:focus-visible + span { box-shadow: 0 0 0 3px rgba(28,138,157,.3); }
 .sp-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.sp-form .sp-send { justify-self: start; font-weight: 800; font-size: 15px; padding: 13px 20px; border-radius: 999px; border: none; cursor: pointer; color: #062320; background: linear-gradient(135deg, #7fe6d2, #4fc4b0 50%, #2e9a8a); }
+.sp-form .sp-send { justify-self: start; font-weight: 800; font-size: 15px; padding: 13px 20px; border-radius: 999px; border: none; cursor: pointer; color: #062025; background: linear-gradient(135deg, #21A1B8, #1C8A9D 50%, #166C7B); }
 .sp-form .sp-send:disabled { opacity: .6; cursor: wait; }
-.sp-intro { font-size: 15px; color: #3c4652; line-height: 1.5; margin-bottom: 16px; }
-.sp-err { font-size: 13.5px; color: #a3321b; min-height: 1em; }
-.sp-done { text-align: center; padding: 20px 8px; } .sp-done b { display: block; font-size: 20px; color: #131820; margin-bottom: 6px; } .sp-done p { color: #3c4652; font-size: 15px; line-height: 1.5; }
+.sp-intro { font-size: 15px; color: #3C4652; line-height: 1.5; margin-bottom: 16px; }
+.sp-err { font-size: 13.5px; color: #A3321B; min-height: 1em; }
+.sp-done { text-align: center; padding: 20px 8px; } .sp-done b { display: block; font-size: 20px; color: #131820; margin-bottom: 6px; } .sp-done p { color: #3C4652; font-size: 15px; line-height: 1.5; }
 @media (max-width: 900px) {
   .p-hero.with-bot { padding-right: 0; min-height: 0; } .hero-bot { display: none; }
   .spot-sec { grid-template-columns: 1fr; padding: 22px; }
@@ -395,10 +395,10 @@ body.home .mini-foot { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-bot, .g-bot { animation: none; } .stage-card, .offer, .steps4 li { transition: none; } }
 
 /* ---------- patients page ---------- */
-.pt { --pt: #9fc4ff; --pt2: #6f9fe8; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(111,159,232,.14), transparent 70%), var(--void); }
+.pt { --pt: #9FC4FF; --pt2: #6F9FE8; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(111,159,232,.14), transparent 70%), var(--void); }
 .pt .p-hero small, .pt .kick, .pt .st-no { color: var(--pt); }
 .pt .st-no i { background: rgba(159,196,255,.12); border-color: rgba(159,196,255,.45); }
-.door.blue, .pill.blue { background: linear-gradient(135deg, #cfe0ff, #9fc4ff 50%, #6f9fe8); color: #0b1830; box-shadow: 0 12px 30px -10px rgba(111,159,232,.6); }
+.door.blue, .pill.blue { background: linear-gradient(135deg, #CFE0FF, #9FC4FF 50%, #6F9FE8); color: #0B1830; box-shadow: 0 12px 30px -10px rgba(111,159,232,.6); }
 .pt-bot { transform: none; width: 220px; top: 0; }
 .pt-q { position: relative; text-align: center; padding: 50px 0 20px; }
 .pt-q blockquote { font-size: clamp(24px, 3.4vw, 36px); font-weight: 800; letter-spacing: -.8px; line-height: 1.15; max-width: 720px; margin: 0 auto 14px; position: relative; z-index: 1; }
@@ -429,7 +429,7 @@ body.home .mini-foot { opacity: 1; }
 .whole { position: absolute; left: 50%; top: 22%; transform: translate(-50%,-50%) scale(.6); opacity: 0; width: 210px; padding: 14px 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 6px;
   background: linear-gradient(160deg, rgba(40,62,98,.97), rgba(18,28,46,.97)); border: 1px solid rgba(159,196,255,.7); box-shadow: 0 0 50px -6px rgba(111,159,232,.8);
   transition: transform .5s cubic-bezier(.3,1.4,.4,1) .75s, opacity .3s ease .75s; }
-.whole b { font-size: 15px; margin-bottom: 2px; } .whole span { font-size: 13px; color: #cfe0ff; padding-left: 18px; position: relative; }
+.whole b { font-size: 15px; margin-bottom: 2px; } .whole span { font-size: 13px; color: #CFE0FF; padding-left: 18px; position: relative; }
 .whole span::before { content: '✓'; position: absolute; left: 0; color: var(--pt); }
 .assemble.done .gather .frag { --x: 0px !important; --y: 0px !important; --r: 0deg !important; opacity: 0; }
 .assemble.done .whole { opacity: 1; transform: translate(-50%,-50%) scale(1); }
@@ -448,7 +448,7 @@ body.home .mini-foot { opacity: 1; }
 .chat-row.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 70px, #000 calc(100% - 70px), transparent); mask-image: linear-gradient(to right, transparent, #000 70px, #000 calc(100% - 70px), transparent); }
 .chat-row::-webkit-scrollbar { display: none; }
 .phone-shot { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
-.phone-shot img { display: block; width: 300px; height: auto; aspect-ratio: 375 / 812; object-fit: cover; border-radius: 30px; border: 7px solid #1b2433; background: #FAF7F0; cursor: zoom-in; box-shadow: 0 22px 44px -22px rgba(0,0,0,.8), 0 0 0 1px rgba(159,196,255,.25); transition: opacity .2s; }
+.phone-shot img { display: block; width: 300px; height: auto; aspect-ratio: 375 / 812; object-fit: cover; border-radius: 30px; border: 7px solid #1B2433; background: #FAF7F0; cursor: zoom-in; box-shadow: 0 22px 44px -22px rgba(0,0,0,.8), 0 0 0 1px rgba(159,196,255,.25); transition: opacity .2s; }
 .phone-shot img.lifted { opacity: 0; }
 .phone-shot figcaption { font-size: 13.5px; color: var(--dtx2); line-height: 1.45; min-height: 40px; }
 .phone-shot figcaption b { display: block; color: var(--dtx); font-size: 14px; margin-bottom: 2px; }
@@ -456,13 +456,13 @@ body.home .mini-foot { opacity: 1; }
 /* hover zoom (Picasa-style lift) */
 .zoom-dim { position: fixed; inset: 0; z-index: 60; background: rgba(4,6,10,.62); opacity: 0; pointer-events: none; transition: opacity .28s ease; }
 .zoom-dim.on { opacity: 1; }
-.zoom-clone { position: fixed; z-index: 61; margin: 0; border-radius: 30px; border: 7px solid #1b2433; background: #FAF7F0; cursor: zoom-in; box-shadow: 0 40px 90px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(159,196,255,.35);
+.zoom-clone { position: fixed; z-index: 61; margin: 0; border-radius: 30px; border: 7px solid #1B2433; background: #FAF7F0; cursor: zoom-in; box-shadow: 0 40px 90px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(159,196,255,.35);
   transform-origin: 0 0; transition: transform .32s cubic-bezier(.2,.9,.25,1.08); will-change: transform; }
 /* lightbox */
 .lb { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; gap: 18px; background: rgba(4,6,10,.9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 20px; }
 .lb[hidden] { display: none; }
 .lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
-.lb img { height: min(84vh, 812px); max-width: 100%; width: auto; aspect-ratio: 375 / 812; object-fit: contain; border-radius: 30px; border: 7px solid #1b2433; background: #FAF7F0; animation: lbIn .3s cubic-bezier(.2,.9,.25,1.08); }
+.lb img { height: min(84vh, 812px); max-width: 100%; width: auto; aspect-ratio: 375 / 812; object-fit: contain; border-radius: 30px; border: 7px solid #1B2433; background: #FAF7F0; animation: lbIn .3s cubic-bezier(.2,.9,.25,1.08); }
 @keyframes lbIn { from { transform: scale(.9); opacity: 0; } }
 .lb figcaption { font-size: 14px; color: var(--dtx2); text-align: center; } .lb figcaption b { color: var(--dtx); margin-right: 6px; }
 .lb-arr, .lb-x { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(159,196,255,.5); background: rgba(20,28,40,.9); color: var(--pt); font: inherit; font-size: 19px; font-weight: 700; cursor: pointer; }
@@ -477,17 +477,17 @@ body.home .mini-foot { opacity: 1; }
 .pt-wait { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 34px; align-items: start; margin-top: 90px; padding: 30px; border-radius: 22px;
   background: radial-gradient(ellipse at 0% 0%, rgba(111,159,232,.16), transparent 60%), rgba(14,20,30,.85); border: 1px solid rgba(159,196,255,.35); }
 .pt-wait h2 { margin-bottom: 10px !important; } .pt-wait p { font-size: 16px; color: var(--dtx2); line-height: 1.55; } .pt-wait p.small { font-size: 13px; color: var(--dtx3); margin-top: 12px; }
-.wl-form { display: grid; gap: 12px; background: #f4f7fb; border-radius: 16px; padding: 20px; color: #131820; }
-.wl-form label { font-size: 13px; font-weight: 700; color: #3c4652; display: grid; gap: 6px; }
-.wl-form input[type=text], .wl-form input[type=tel] { font: inherit; font-size: 15px; padding: 12px 13px; border: 1.5px solid #d6dce2; border-radius: 10px; background: #fff; color: #131820; }
-.wl-form input:focus { outline: none; border-color: #6f9fe8; box-shadow: 0 0 0 3px rgba(111,159,232,.25); }
-.wl-form .tel { display: flex; } .wl-form .tel b { display: grid; place-items: center; padding: 0 12px; border: 1.5px solid #d6dce2; border-right: none; border-radius: 10px 0 0 10px; background: #eef2f7; font-size: 15px; color: #3c4652; }
+.wl-form { display: grid; gap: 12px; background: #F4F7FB; border-radius: 16px; padding: 20px; color: #131820; }
+.wl-form label { font-size: 13px; font-weight: 700; color: #3C4652; display: grid; gap: 6px; }
+.wl-form input[type=text], .wl-form input[type=tel] { font: inherit; font-size: 15px; padding: 12px 13px; border: 1.5px solid #D6DCE2; border-radius: 10px; background: #fff; color: #131820; }
+.wl-form input:focus { outline: none; border-color: #6F9FE8; box-shadow: 0 0 0 3px rgba(111,159,232,.25); }
+.wl-form .tel { display: flex; } .wl-form .tel b { display: grid; place-items: center; padding: 0 12px; border: 1.5px solid #D6DCE2; border-right: none; border-radius: 10px 0 0 10px; background: #EEF2F7; font-size: 15px; color: #3C4652; }
 .wl-form .tel input { border-radius: 0 10px 10px 0; flex: 1; min-width: 0; }
 .wl-form .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; line-height: 1.45; }
-.wl-form .consent input { margin-top: 3px; width: 17px; height: 17px; accent-color: #6f9fe8; flex: 0 0 auto; }
-.wl-form .consent a { color: #2f5fae; } .wl-form .hp { position: absolute; left: -9999px; opacity: 0; }
+.wl-form .consent input { margin-top: 3px; width: 17px; height: 17px; accent-color: #6F9FE8; flex: 0 0 auto; }
+.wl-form .consent a { color: #2F5FAE; } .wl-form .hp { position: absolute; left: -9999px; opacity: 0; }
 .wl-form .pill { justify-self: start; } .wl-form .pill:disabled { opacity: .6; cursor: wait; }
-.wl-done { padding: 24px 6px; text-align: center; } .wl-done b { display: block; font-size: 20px; margin-bottom: 6px; } .wl-done p { color: #3c4652; }
+.wl-done { padding: 24px 6px; text-align: center; } .wl-done b { display: block; font-size: 20px; margin-bottom: 6px; } .wl-done p { color: #3C4652; }
 .pt-end { background: radial-gradient(ellipse at 50% 0%, rgba(111,159,232,.2), rgba(14,20,30,.9)); border-color: rgba(159,196,255,.35); }
 .pt-end p { font-size: 16px; color: var(--dtx2); margin-bottom: 14px; }
 .end-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; } .end-links a { color: var(--pt); font-weight: 700; text-decoration: none; }
@@ -515,7 +515,7 @@ body.home .mini-foot { opacity: 1; }
 }
 /* ---------- focus ring only for keyboard ---------- */
 .back:focus, .lb-x:focus, .lb-arr:focus, .chat-arr:focus { outline: none; }
-.back:focus-visible, .lb-x:focus-visible, .lb-arr:focus-visible, .chat-arr:focus-visible { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(95,212,190,.35); }
+.back:focus-visible, .lb-x:focus-visible, .lb-arr:focus-visible, .chat-arr:focus-visible { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(31,149,170,.35); }
 .door:focus:not(:focus-visible) { outline: none; }
 .f-intro { display: none; }
 .sw-dots { display: none; }
@@ -534,7 +534,7 @@ body.home .mini-foot { opacity: 1; }
   /* founders */
   .founders .f-meddy { display: none; }
   .f-intro { display: flex; justify-content: center; margin: -6px 0 -4px; pointer-events: none; }
-  .f-intro img { width: 118px; filter: drop-shadow(0 16px 28px rgba(79,196,176,.3)); animation: bob2 5s ease-in-out infinite; }
+  .f-intro img { width: 118px; filter: drop-shadow(0 16px 28px rgba(28,138,157,.3)); animation: bob2 5s ease-in-out infinite; }
   .founders.swipe > .founder { flex-basis: 84%; }
   .founder img { aspect-ratio: 16 / 11; }
   .f-body { padding: 14px 16px 18px; gap: 6px; } .f-body h3 { font-size: 20px; } .f-body p { font-size: 14px; line-height: 1.5; } .f-body small { font-size: 11px; }
@@ -558,7 +558,7 @@ body.home .mini-foot { opacity: 1; }
 .split:focus, .page:focus { outline: none; }
 .sp-bot { position: absolute; left: 50%; top: 68px; z-index: 3; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
 .sb-move { position: relative; width: clamp(92px, 14vh, 132px); transform-origin: 50% 100%; }
-.sb-move img { width: 100%; display: block; filter: drop-shadow(0 16px 26px rgba(79,196,176,.3)); }
+.sb-move img { width: 100%; display: block; filter: drop-shadow(0 16px 26px rgba(28,138,157,.3)); }
 .sb-idle { animation: bob2 4s ease-in-out infinite; }
 .sb-hop { position: absolute; left: 0; top: 0; opacity: 0; }
 .sp-bot.hopping .sb-idle { opacity: 0; animation: none; } .sp-bot.hopping .sb-hop { opacity: 1; }
@@ -567,11 +567,11 @@ body.home .mini-foot { opacity: 1; }
 .split .half { padding-top: calc(68px + clamp(92px, 14vh, 132px) * 1.25 + 70px); justify-content: flex-start; cursor: pointer; }
 .h-head { display: flex; flex-direction: column; gap: 10px; }
 .half::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
-.half.clinic::before { background: radial-gradient(ellipse 80% 60% at 30% 55%, rgba(79,196,176,.22), transparent 70%); box-shadow: inset 0 0 0 2px rgba(95,212,190,.55); }
+.half.clinic::before { background: radial-gradient(ellipse 80% 60% at 30% 55%, rgba(28,138,157,.22), transparent 70%); box-shadow: inset 0 0 0 2px rgba(31,149,170,.55); }
 .half.people::before { background: radial-gradient(ellipse 80% 60% at 30% 55%, rgba(111,159,232,.22), transparent 70%); box-shadow: inset 0 0 0 2px rgba(159,196,255,.55); }
 @media (hover: hover) { .split:not(.picking) .half:hover::before { opacity: .5; } }
 .half.chosen::before { opacity: 1; }
-.half.chosen .door { transform: scale(1.06); box-shadow: 0 0 30px -4px rgba(95,212,190,.8); }
+.half.chosen .door { transform: scale(1.06); box-shadow: 0 0 30px -4px rgba(31,149,170,.8); }
 .half.people.chosen .door { box-shadow: 0 0 30px -4px rgba(159,196,255,.8); }
 .half.dim > * { opacity: .3; transition: opacity .3s ease; }
 .door { transition: transform .25s ease, box-shadow .25s ease; }
@@ -585,9 +585,9 @@ body.home .mini-foot { opacity: 1; }
 /* Why + How pages (Nov 2026) */
 .wh-list{display:flex;flex-direction:column;gap:16px}
 .wh{display:grid;grid-template-columns:56px minmax(0,1fr) 280px;gap:22px;align-items:center;padding:24px;border-radius:20px;border:1px solid var(--dbd);background:linear-gradient(170deg,rgba(24,34,40,.95),rgba(12,17,21,.95))}
-.wh-n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;color:#062320;background:linear-gradient(135deg,#7fe6d2,#4fc4b0)}
+.wh-n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;color:#062025;background:linear-gradient(135deg,#21A1B8,#1C8A9D)}
 .wh h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.6px;margin:0 0 8px}
-.wh-today{font-size:16px;line-height:1.55;color:var(--dtx2);margin:0}.wh-today b{color:#f3c58a}
+.wh-today{font-size:16px;line-height:1.55;color:var(--dtx2);margin:0}.wh-today b{color:#F3C58A}
 .wh .stat{margin:0}
 .stats.one{grid-template-columns:1fr;max-width:460px}
 .wh-result h2{max-width:720px;margin-left:auto;margin-right:auto}
@@ -596,28 +596,28 @@ body.home .mini-foot { opacity: 1; }
 .hw-k{font-size:13px;font-weight:700;color:var(--signal)}
 .hw h2{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:0}
 .hw p{font-size:15.5px;line-height:1.55;color:var(--dtx2);margin:0;flex:1}
-.hw-a{font-size:13px;font-weight:700;color:#f3c58a;padding-top:10px;border-top:1px solid var(--dbd)}
+.hw-a{font-size:13px;font-weight:700;color:#F3C58A;padding-top:10px;border-top:1px solid var(--dbd)}
 .hd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .hd-c{padding:22px;border-radius:18px;border:1px solid var(--dbd);background:rgba(255,255,255,.03)}
 .hd-c small{display:block;font-size:13px;font-weight:700;color:var(--dtx3);margin-bottom:8px}
 .hd-c p{font-size:15.5px;line-height:1.55;color:var(--dtx2);margin:0}
-.hd-c.me{border-color:rgba(95,212,190,.45);background:rgba(79,196,176,.08)}.hd-c.me small{color:var(--signal)}.hd-c.me p{color:var(--dtx)}
+.hd-c.me{border-color:rgba(31,149,170,.45);background:rgba(28,138,157,.08)}.hd-c.me small{color:var(--signal)}.hd-c.me p{color:var(--dtx)}
 .hw-pr ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .hw-pr li{padding:16px 18px;border-radius:14px;border:1px solid var(--dbd);font-size:15.5px;line-height:1.5;color:var(--dtx2)}.hw-pr li b{color:var(--dtx)}
 @media (max-width:820px){.wh{grid-template-columns:44px minmax(0,1fr)}.wh .stat{grid-column:1/-1}.hw-list,.hd{grid-template-columns:1fr}}
 
 /* Brand alignment with the Meddy Brand System (Nov 2026): tokens, sentence-case labels, one white pill, warn amber, glass cards */
-:root { --void: #0b1114; --dtx: #f2f6f7; --dtx2: rgba(242,246,247,.78); --dtx3: rgba(242,246,247,.6); --signal: #2bc4b0; }
+:root { --void: #0B1114; --dtx: #F2F6F7; --dtx2: rgba(242,246,247,.78); --dtx3: rgba(242,246,247,.6); --signal: #1C8A9D; }
 body { word-spacing: .05em; }
 .status, .sheet-head small, .half small, .soon, .p-hero small, .st-no, .fix span, .offer small, .f-body small, .why small.kick, .spot-copy small.kick, .sf-grid h4 { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
-.pill, .pill.blue, .door.blue { background: #ffffff; color: #0b1114; box-shadow: none; }
-.pill:hover, .pill:focus-visible { background: #e9f6f3; }
+.pill, .pill.blue, .door.blue { background: #FFFFFF; color: #0B1114; box-shadow: none; }
+.pill:hover, .pill:focus-visible { background: #E9F6F3; }
 .stat { border-color: rgba(242,179,92,.4); background: rgba(242,179,92,.08); border-radius: 18px; }
-.stat b, .wh-today b, .hw-a { color: #f2b35c; }
+.stat b, .wh-today b, .hw-a { color: #F2B35C; }
 .wh, .hw { background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.28); }
 .hd-c { border-radius: 18px; background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.12); }
 .hw-pr li { border-radius: 18px; background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.12); }
-.wh-n { background: #2bc4b0; color: #0b1114; }
+.wh-n { background: #1C8A9D; color: #0B1114; }
 
 /* offer groups with pricing */
 .o-sub { color: var(--dtx2); font-size: 16px; margin: -8px 0 22px; }
@@ -629,11 +629,12 @@ body { word-spacing: .05em; }
 .o-plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid var(--dbd); color: inherit; text-decoration: none; transition: border-color .2s, background .2s; }
 .o-plan:hover { border-color: var(--dbd2); background: rgba(255,255,255,.05); }
 .o-plan.rec { border-color: rgba(242,246,247,.45); background: rgba(255,255,255,.06); }
-.o-plan i { position: absolute; top: -11px; left: 16px; font-style: normal; font-size: 11.5px; font-weight: 800; background: #fff; color: #0b1114; border-radius: 999px; padding: 3px 10px; }
+.o-plan i { position: absolute; top: -11px; left: 16px; font-style: normal; font-size: 11.5px; font-weight: 800; background: #fff; color: #0B1114; border-radius: 999px; padding: 3px 10px; }
 .o-plan b { font-size: 17px; font-weight: 800; }
 .o-plan strong { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
 .o-plan strong small { font-size: 14px; font-weight: 600; color: var(--dtx2); letter-spacing: 0; }
 .o-plan p { font-size: 14px; color: var(--dtx2); line-height: 1.45; }
+.o-svc { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--dtx); }
 .o-note { margin-top: 14px; font-size: 14.5px; color: var(--dtx2); }
 .o-links { margin-top: 14px; display: flex; gap: 20px; flex-wrap: wrap; }
 .o-links a { color: var(--signal); font-weight: 700; font-size: 15px; text-decoration: none; }
@@ -659,7 +660,7 @@ body { word-spacing: .05em; }
 .topnav { display: flex; align-items: center; gap: 22px; margin-left: auto; margin-right: 18px; }
 .topnav a { color: var(--dtx2); font-size: 14.5px; font-weight: 600; text-decoration: none; padding: 8px 2px; }
 .topnav a:hover { color: var(--dtx); }
-.topnav a.pill { background: #fff; color: #0b1114; padding: 9px 16px; border-radius: 999px; font-weight: 700; }
+.topnav a.pill { background: #fff; color: #0B1114; padding: 9px 16px; border-radius: 999px; font-weight: 700; }
 .topnav a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 8px; }
 @media (max-width: 760px) {
   .bar { flex-wrap: wrap; row-gap: 6px; }
@@ -671,7 +672,180 @@ body { word-spacing: .05em; }
   .topnav .ns { display: inline; }
 }
 
-.story { display: block; width: 100%; height: auto; border-radius: 20px; background: #0b1114; box-shadow: 0 30px 60px rgba(0,0,0,.45); margin: 4px 0 10px; }
+.story { display: block; width: 100%; height: auto; border-radius: 20px; background: #0B1114; box-shadow: 0 30px 60px rgba(0,0,0,.45); margin: 4px 0 10px; }
+
+
+/* peacock fills: deep peacock with white text */
+.half.clinic{background:linear-gradient(160deg,#08343F,#03161C)!important}
+.half.clinic .door{background:#0B7083;color:#fff}
+.half.clinic .door:hover{background:#0D8299}
+.half.clinic.chosen .door{box-shadow:0 0 30px -4px rgba(11,112,131,.9)}
+.half.clinic .spot i{background:radial-gradient(circle at 40% 35%,#7CCFDD,#0B7083 60%,#043440)}
+#clinicPage .pill:not(.blue){background:#0B7083;color:#fff}
+#clinicPage .pill:not(.blue):hover{background:#0D8299}
+.bg-led{position:fixed;inset:0;pointer-events:none;opacity:0;background-repeat:repeat;background-position:center;
+ -webkit-mask-image:radial-gradient(circle at 50% var(--by),#000 calc(var(--r) * .5),transparent var(--r));mask-image:radial-gradient(circle at 50% var(--by),#000 calc(var(--r) * .5),transparent var(--r))}
+.led-c{filter:drop-shadow(0 0 2px rgba(38,190,214,.55)) drop-shadow(0 0 6px rgba(38,190,214,.22))}
+.led-p{filter:drop-shadow(0 0 2px rgba(165,192,255,.55)) drop-shadow(0 0 6px rgba(165,192,255,.22))}
+body.live .bg-led{animation:gridIn 1.8s cubic-bezier(.3,.6,.2,1) forwards,led 4.4s ease-in-out 1.8s infinite;opacity:1}
+body.live .led-p{animation-delay:0s,4s}
+@keyframes led{0%,6%{opacity:.18}20%,44%{opacity:.62}58%,100%{opacity:.18}}
+@media (prefers-reduced-motion:reduce){body.live .bg-led{animation:none;--r:100%;opacity:.75}}
+.bg-glow{background:radial-gradient(ellipse 34% 40% at 42% var(--by),rgba(47,179,201,.16),transparent 70%),radial-gradient(ellipse 34% 40% at 58% var(--by),rgba(111,159,232,.14),transparent 70%)!important}
+
+/* Why page: Meddy points at a TV; each problem is a channel (Nov 2026) */
+.tvw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:8px 28px;align-items:end;margin-top:8px}
+.tv-col{min-width:0}
+.tv{padding:14px;border-radius:30px;background:linear-gradient(160deg,#1B262C,#0E1519);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 70px rgba(0,0,0,.45),0 0 80px rgba(28,138,157,.12)}
+.tv-screen{position:relative;display:grid;min-height:330px;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(28,138,157,.22),transparent 70%),#081014;box-shadow:inset 0 0 60px rgba(0,0,0,.7)}
+.tv-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.ch{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 70px 44px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.ch.is-on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.ch-bug{position:absolute;top:16px;left:20px;font-size:12px;font-weight:700;color:var(--signal);letter-spacing:.5px}
+.ch-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ch-num{font-size:clamp(64px,9vw,108px);font-weight:800;letter-spacing:-3px;line-height:1;color:#F2B35C;text-shadow:0 0 40px rgba(242,179,92,.25)}
+.ch-txt{font-size:clamp(17px,1.9vw,21px);line-height:1.4;color:var(--dtx);max-width:440px;margin:14px 0 0}
+.ch-src{position:absolute;right:20px;bottom:14px;font-size:11.5px;color:var(--dtx3);text-decoration:underline;text-underline-offset:2px}
+.tv-static{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.tv-screen.flick .tv-static{animation:tvStatic .22s steps(3) 1}
+@keyframes tvStatic{0%{opacity:.85;background-position:0 0}50%{opacity:.6;background-position:-40px 30px}100%{opacity:0;background-position:20px -50px}}
+.tv-arw{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--dtx2);font-size:15px;cursor:pointer;display:grid;place-items:center}
+.tv-arw:hover,.tv-arw:focus-visible{background:rgba(255,255,255,.14);color:var(--dtx)}
+.tv-arw.prev{left:14px}.tv-arw.next{right:14px}
+.tv-feet{display:flex;justify-content:space-between;padding:0 18%;height:10px}.tv-feet i{width:60px;height:10px;border-radius:0 0 10px 10px;background:#141D22}
+.tv-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.tv-tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--dtx2);font:inherit;text-align:left;cursor:pointer;position:relative;overflow:hidden}
+.tv-tab span{font-size:12px;font-weight:700;color:var(--dtx3)}
+.tv-tab em{font-style:normal;font-size:14.5px;font-weight:700;line-height:1.3}
+.tv-tab.is-on{border-color:rgba(31,149,170,.55);background:rgba(28,138,157,.12);color:var(--dtx)}.tv-tab.is-on span{color:var(--signal)}
+.tv-tab::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--signal)}
+.tvw.playing .tv-tab.is-on::after{animation:tvBar var(--tv-dwell,6s) linear forwards}
+@keyframes tvBar{to{width:100%}}
+.tv-host{position:relative;display:flex;flex-direction:column;align-items:center}
+.say{position:relative;padding:20px 20px 18px;border-radius:22px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.3);text-align:left;margin-bottom:20px}
+.say::after{content:"";position:absolute;bottom:-11px;right:70px;width:20px;height:20px;transform:rotate(45deg);background:#1E2629;border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.say .kick{display:block;font-size:13px;font-weight:600;color:var(--signal);margin-bottom:6px}
+.say h2{font-size:21px;font-weight:800;letter-spacing:-.4px;line-height:1.2;margin:0 0 12px}
+.say-stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px;color:#F2B35C;line-height:1}
+.say-stat span{display:block;font-size:14px;line-height:1.4;color:var(--dtx);margin-top:6px}
+.say-stat a{display:inline-block;font-size:11.5px;color:var(--dtx3);text-decoration:underline;text-underline-offset:2px;margin-top:6px}
+.host-bot{width:210px;filter:drop-shadow(0 20px 40px rgba(28,138,157,.25));animation:heroFloat 4.5s ease-in-out infinite}
+@media (max-width:900px){
+  .tvw{grid-template-columns:1fr}
+  .tv-host{flex-direction:row;align-items:flex-end;gap:12px}
+  .say{flex:1;margin-bottom:24px}.say::after{right:-11px;bottom:auto;top:44px;transform:rotate(-45deg)}
+  .host-bot{width:120px;flex:none;animation:none;align-self:flex-start}
+}
+@media (max-width:600px){
+  .tv{padding:9px;border-radius:22px}.tv-screen{min-height:280px;border-radius:15px}
+  .ch{padding:46px 22px 40px}
+  .ch-title{position:static;width:auto;height:auto;clip:auto;white-space:normal;font-size:17px;font-weight:800;color:var(--dtx);margin:0 0 14px;letter-spacing:-.2px}
+  .ch-num{letter-spacing:-2px}
+  .tv-arw{display:none}
+  .tv-remote{grid-template-columns:repeat(3,auto);justify-content:center}
+  .tv-tab{align-items:center;padding:8px 16px;border-radius:999px}.tv-tab em{display:none}
+  .host-bot{width:96px}
+}
+@media (prefers-reduced-motion:reduce){.host-bot{animation:none}.ch,.ch.is-on{transition:none}.tv-screen.flick .tv-static{animation:none}}
+.qlinks{display:flex;flex-wrap:wrap;gap:8px;max-width:440px;margin-top:4px;cursor:default}
+.qlinks a{font-size:13.5px;font-weight:600;color:var(--dtx2);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--dbd2);background:rgba(255,255,255,.03)}
+.qlinks a:hover,.qlinks a:focus-visible{color:var(--dtx);background:rgba(255,255,255,.08)}
+.half.people .qlinks a{border-color:rgba(159,196,255,.28)}
+.peek{margin:auto 0 -70px;flex:0 1 auto;min-height:0;height:clamp(150px,32vh,340px);overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);mask-image:linear-gradient(to bottom,#000 35%,transparent 100%)}
+.peek img{display:block;width:min(100%,600px);border-radius:16px 16px 0 0;border:1px solid var(--dbd2);border-bottom:0;opacity:.55;box-shadow:0 -20px 60px -20px rgba(28,138,157,.45);transition:opacity .35s,transform .35s}
+.peek.phone img{width:min(46%,230px);border-radius:28px 28px 0 0;border-color:rgba(159,196,255,.3);box-shadow:0 -20px 60px -20px rgba(111,159,232,.4)}
+.half:hover .peek img{opacity:.8;transform:translateY(-8px)}
+@media (max-width:760px){.peek,.qlinks{display:none}}
+/* clinic page: sections stack like cards as you scroll */
+.stack{display:flex;flex-direction:column;gap:28px}
+.card-s{position:sticky;top:72px;border-radius:28px;padding:8px 34px 40px;background:linear-gradient(170deg,#0C171B,#070B0E);border:1px solid var(--dbd2);
+  box-shadow:0 -24px 60px -30px rgba(0,0,0,.9);transform-origin:50% 0;will-change:transform}
+.card-s > .p-sec:first-child,.card-s > header:first-child{margin-top:28px}
+.card-s .spot-sec{border:0;background:none;padding:0}
+@media (max-width:760px){.card-s{padding:4px 16px 28px;border-radius:22px;top:62px}}
+@media (prefers-reduced-motion:reduce){.card-s{position:static;transform:none!important}}
+/* How page */
+.hw-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative;margin-top:8px}
+.hw2{display:flex;flex-direction:column;gap:8px}
+.hw-media{border-radius:16px;overflow:hidden;border:1px solid var(--dbd2);aspect-ratio:16/9;background:#05080a;margin-bottom:8px}
+.hw-media video{width:100%;height:100%;object-fit:cover;display:block}
+.hw2 .hw-k{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--signal)}
+.hw2 .hw-k i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--signal);color:#04161A;font-size:12px}
+.hw2 h2{font-size:28px;font-weight:800;letter-spacing:-.8px;margin:0}
+.hw2 p{font-size:15.5px;line-height:1.5;color:var(--dtx2);margin:0}
+.hw2 .hw-a{align-self:flex-start;font-size:12.5px;font-weight:700;color:#F2B35C;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,179,92,.35);background:rgba(242,179,92,.06);margin-top:4px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--dbd);text-align:center}
+.cmp thead th{font-size:13px;font-weight:700;color:var(--dtx3)}
+.cmp tbody th{text-align:left;font-weight:600;color:var(--dtx)}
+.cmp .y{color:var(--signal);font-weight:800;font-size:18px}.cmp .n{color:#6B7782;font-size:16px}.cmp .n small{display:block;font-size:11.5px;font-weight:500}
+.cmp .me{background:rgba(28,138,157,.1)}.cmp thead th.me{color:var(--signal);border-radius:14px 14px 0 0}
+.cmp tbody tr:last-child .me{border-radius:0 0 14px 14px}
+.rules{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rules li{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;border:1px solid var(--dbd);background:rgba(255,255,255,.04)}
+.rules .r-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--signal);background:rgba(28,138,157,.12);margin-bottom:6px}
+.rules b{font-size:16px}.rules span{font-size:14.5px;line-height:1.5;color:var(--dtx2)}
+@media (max-width:820px){.hw-flow,.rules{grid-template-columns:1fr}.cmp{font-size:13.5px}.cmp th,.cmp td{padding:10px 8px}}
+.hw-goal{margin-top:14px;font-size:15px;color:var(--dtx2)}.hw-goal b{color:#F2B35C}.hw-goal a{font-size:12px;color:var(--dtx3);margin-left:6px;text-underline-offset:2px}
+.pillars{display:flex;flex-direction:column;gap:56px;margin-top:20px}
+.pl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+.pl:nth-child(even) .hw-media{order:2}
+.pl .hw-media{margin:0}
+.pl-txt{display:flex;flex-direction:column;gap:10px}
+.pl-cause{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#F2B35C;text-transform:uppercase;letter-spacing:1px}
+.pl-cause i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#F2B35C;color:#1A1205;font-size:12px}
+.pl h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.8px;margin:0;line-height:1.15}
+.pl-why{font-size:15px;color:var(--dtx2);margin:0;line-height:1.5}.pl-why a{font-size:12px;color:var(--dtx3);margin-left:4px;text-underline-offset:2px}
+.pl-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.pl-two div{padding:14px 16px;border-radius:14px;border:1px solid var(--dbd);background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:6px}
+.pl-two b{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--signal)}
+.pl-two div:first-child b{color:#9FC4FF}
+.pl-two span{font-size:14.5px;line-height:1.5;color:var(--dtx)}
+.soon-t{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#9FC4FF;border:1px solid rgba(159,196,255,.35);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:1px}
+.pl .hw-a{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--dtx3);padding:0;border:0;background:none}
+@media (max-width:820px){.pl{grid-template-columns:1fr;gap:16px}.pl:nth-child(even) .hw-media{order:0}.pl-two{grid-template-columns:1fr}}
+.pl-phones{position:relative;margin:0;display:flex;justify-content:center;align-items:flex-start;min-height:360px;padding:26px 0 34px}
+.pp-app{position:relative;width:min(52%,250px)}
+.pp-app img{width:100%;display:block;border-radius:26px;border:1px solid rgba(159,196,255,.3);box-shadow:0 24px 60px -24px rgba(111,159,232,.5)}
+.pp-wa{position:absolute;right:2%;bottom:6%;width:min(48%,240px);padding:12px 14px 14px;border-radius:14px;background:#1F2A30;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px -18px rgba(0,0,0,.8);font-size:13px;line-height:1.45}
+.pp-wa .wa-h{font-size:12px;font-weight:700;color:#7FD8C8;margin-bottom:4px}.pp-wa p{margin:0;color:#E6ECEF}
+.pp-wa .wa-b{margin-top:8px;text-align:center;padding:7px;border-radius:8px;background:#26363D;color:#7FD8FF;font-weight:600}
+.pl-phones .st{position:absolute;left:50%;transform:translateX(-50%);bottom:-28px;white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.pp-wa .st{bottom:auto;top:-26px;left:auto;right:0;transform:none}
+.st.soon{color:#9FC4FF;border:1px solid rgba(159,196,255,.35)}.st.live{color:var(--signal);border:1px solid rgba(31,149,170,.5)}
+.lang-note{display:block;margin-top:6px;font-size:12px;color:var(--dtx3)}
+@media (max-width:820px){.pl-phones{min-height:0;padding-bottom:34px}.pp-wa{right:0}}
+/* menu: centred */
+.split .half{align-items:center;text-align:center}
+.split .half p{margin-left:auto;margin-right:auto}
+.split .half .qlinks{justify-content:center}
+.split .half .door{align-self:center}
+.split .half .peek{align-self:stretch;display:flex;justify-content:center}
+.peek.phones{position:relative}
+.peek.phones img{position:absolute;top:0;width:min(30%,200px);border-radius:26px;border:1px solid rgba(159,196,255,.3);opacity:.55;box-shadow:0 -20px 60px -20px rgba(111,159,232,.4);transition:opacity .35s,transform .35s}
+.peek.phones .ph-c{left:50%;transform:translateX(-50%);z-index:2;opacity:.7}
+.peek.phones .ph-l{left:50%;transform:translateX(-128%) translateY(26px) rotate(-6deg);opacity:.35}
+.peek.phones .ph-r{left:50%;transform:translateX(28%) translateY(26px) rotate(6deg);opacity:.35}
+.half:hover .peek.phones .ph-c{transform:translateX(-50%) translateY(-8px);opacity:.9}
+.half:hover .peek.phones .ph-l{transform:translateX(-134%) translateY(14px) rotate(-8deg);opacity:.55}
+.half:hover .peek.phones .ph-r{transform:translateX(34%) translateY(14px) rotate(8deg);opacity:.55}
+.pl.card-s{padding:34px}
+@media (max-width:760px){.pl.card-s{padding:20px 16px}}
+.sp-form input[type=email], .sp-form textarea { font: inherit; font-size: 15px; padding: 12px 13px; border: 1.5px solid #D6DCE2; border-radius: 10px; background: #fff; color: #131820; resize: vertical; }
+.sp-form textarea:focus, .sp-form input[type=email]:focus { outline: none; border-color: #166C7B; box-shadow: 0 0 0 3px rgba(28,138,157,.2); }
+.sp-form .opt { font-weight: 500; color: #7A8794; margin-left: 4px; }
+.ct-alt { font-size: 13px; color: #5A6672; margin: 2px 0 0; } .ct-alt a { color: #156675; }
+.ab-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ab-c { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 18px; border: 1px solid rgba(31,149,170,.4); background: rgba(28,138,157,.08); text-decoration: none; color: var(--dtx); position: relative; }
+.ab-c.pt { border-color: rgba(159,196,255,.3); background: rgba(111,159,232,.07); }
+.ab-c b { font-size: 19px; } .ab-c span { font-size: 15px; line-height: 1.5; color: var(--dtx2); } .ab-c i { font-style: normal; font-size: 14px; font-weight: 700; color: var(--signal); margin-top: 4px; } .ab-c.pt i { color: #9FC4FF; }
+.ab-c .st { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: 999px; position: static; transform: none; align-self: flex-start; }
+.ab-co { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 0; }
+.ab-co div { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--dbd); background: rgba(255,255,255,.035); }
+.ab-co dt { font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--dtx3); margin-bottom: 6px; } .ab-co dd { margin: 0; font-size: 15px; } .ab-co a { color: var(--dtx); }
+.ab-cta { display: flex; align-items: center; gap: 20px; margin-top: 22px; flex-wrap: wrap; } .ab-cta a { color: var(--signal); font-weight: 700; text-decoration: none; }
+@media (max-width: 820px) { .ab-two, .ab-co { grid-template-columns: 1fr; } }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -680,7 +854,7 @@ body { word-spacing: .05em; }
 <h1 class="sr">Meddy: smart care, made simple</h1>
 <p class="sr">Why Meddy exists. What Meddy does: for clinics and hospitals, including a free Clinic Spotlight, and for patients and caretakers. How Meddy works. Get in touch from the footer.</p>
 
-<div class="bg-grid" id="bgGrid" aria-hidden="true"></div>
+<div class="bg-grid" id="bgGrid" aria-hidden="true"></div><div class="bg-led led-c" id="ledC" aria-hidden="true"></div><div class="bg-led led-p" id="ledP" aria-hidden="true"></div>
 <div class="bg-glow" aria-hidden="true"></div>
 
 <header class="bar">
@@ -691,7 +865,6 @@ body { word-spacing: .05em; }
     <a href="/pricing.html">Pricing</a>
     <a href="/#spotlight" class="pill" id="navSpot"><span class="nl">Free Clinic Spotlight</span><span class="ns">Free Spotlight</span></a>
   </nav>
-  <button class="mute" id="mute"></button>
 </header>
 
 <nav class="mini-foot" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>© 2026 Viyuha Technologies</span></nav>
@@ -729,7 +902,8 @@ body { word-spacing: .05em; }
     <h2>Clinics &amp; Hospitals</h2></div>
     <p>Meddy helps patients find your clinic, and keeps them coming back.</p>
     <button class="door" id="clinicOpen">Explore <span>→</span></button>
-    <button class="spot" id="spotBtn"><i></i><div><b>Get your free Clinic Spotlight</b><span>see how your clinic compares nearby</span></div></button>
+    <nav class="qlinks" aria-label="Jump to"><a href="#" data-nav="watch">Watch the 2-min story</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="about">About us</a><a href="/clinic-os.html">See the screens</a><a href="/pricing.html">Pricing</a></nav>
+    <div class="peek" aria-hidden="true"><img src="/os/board.webp" alt=""></div>
   </section>
   <section class="half people" id="halfPeople">
     <div class="h-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.5s-3.2-2-3.2-4.2A1.9 1.9 0 0 1 12 7.2a1.9 1.9 0 0 1 3.2 1.1c0 2.2-3.2 4.2-3.2 4.2z"/><path d="M2 14l3.5-2 5 2.5c.8.4.9 1.5.1 2l-.6.3M2 20l4-1.5 6 1.5 8.5-5c.9-.5.6-1.9-.4-2l-5.4 1.5"/></svg></div>
@@ -737,6 +911,8 @@ body { word-spacing: .05em; }
     <h2>Patients &amp; Caretakers</h2></div>
     <p>Understand your care and walk into your next appointment prepared, for yourself or someone you look after.</p>
     <button class="door blue" id="patientOpen">Explore <span>→</span></button>
+    <nav class="qlinks" aria-label="Jump to"><a href="#" data-nav="chats">Sample chats</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="waitlist">Join the waitlist</a></nav>
+    <div class="peek phones" aria-hidden="true"><img class="ph-l" src="/chat/meddy-chat-2-prescription.webp" alt=""><img class="ph-r" src="/chat/meddy-chat-5-meddy-card.webp" alt=""><img class="ph-c" src="/chat/meddy-chat-1a-preconsult.webp" alt=""></div>
   </section>
 </div>
 
@@ -745,6 +921,8 @@ body { word-spacing: .05em; }
 <div class="page" id="clinicPage" role="dialog" aria-modal="true" aria-label="Meddy for clinics and hospitals">
   <div class="page-bar"><button class="back dark" data-back>← Back</button><img class="logo" src="/meddy-logo-light.png" alt="Meddy"></div>
   <div class="page-in">
+    <div class="stack">
+    <section class="card-s">
     <header class="p-hero with-bot">
       <img class="hero-bot" src="/meddy-reach.png" alt="" aria-hidden="true">
       <small>For clinics &amp; hospitals</small>
@@ -780,6 +958,8 @@ body { word-spacing: .05em; }
       </article>
     </div>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec spot-sec" id="spotlight" data-guide>
       <div class="spot-copy">
         <small class="kick">Free · Clinic Spotlight</small>
@@ -800,6 +980,8 @@ body { word-spacing: .05em; }
       </figure>
     </section>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec" id="watch">
       <h2>Two minutes at an ortho clinic</h2>
       <p class="o-sub">Selvi has knee pain. Watch where a clinic loses her today, and how Meddy brings her in, through the consult and back for her review.</p>
@@ -819,11 +1001,14 @@ body { word-spacing: .05em; }
       </ol>
     </section>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec" id="offer">
       <h2>What we offer</h2>
       <p class="o-sub">Two kinds of help. Take one, or both.</p>
       <div class="o-grp">
         <div class="o-head"><h3>Run your clinic</h3><span>Monthly plans · WhatsApp booking and Clinic OS</span></div>
+        <p class="o-svc">Every plan: we set it up in your clinic, train your desk, and stay on call.</p>
         <div class="o-plans">
           <a class="o-plan" href="/pricing.html#plans"><b>Starter</b><strong>₹2,499<small> / month</small></strong><p>Patients book on WhatsApp in English, Tamil or Hindi and get a reminder before the visit. You see the day on one board.</p></a>
           <a class="o-plan rec" href="/pricing.html#plans"><i>Recommended</i><b>Growth</b><strong>₹5,999<small> / month</small></strong><p>Reminders and follow-ups bring patients back. Front desk board, patient records and a prescription pad.</p></a>
@@ -833,13 +1018,12 @@ body { word-spacing: .05em; }
         <div class="o-links"><a href="/clinic-os.html">See each station →</a><a href="/pricing.html">Compare every feature →</a></div>
       </div>
       <div class="o-grp">
-        <div class="o-head"><h3>Get found online</h3><span>One-time work · pick what you need</span></div>
+        <div class="o-head"><h3>Get found online</h3><span>One-time work · start with the free Spotlight</span></div>
         <ul class="o-list">
           <li><b>Clinic Spotlight audit</b><span>How you show up when patients nearby search</span><em>Free</em></li>
           <li><b>Google profile tune-up</b><span>Categories, photos, hours, booking link, review replies</span><em>₹4,999</em></li>
           <li><b>Local search setup</b><span>Same details on Google, Practo and Justdial</span><em>₹9,999</em></li>
-          <li><b>Website revamp</b><span>Your site rebuilt for phones, one tap to book</span><em><small>from</small> ₹14,999</em></li>
-          <li><b>New website</b><span>WhatsApp booking on every page</span><em><small>from</small> ₹24,999</em></li>
+                    <li><b>Website revamp or new website</b><span>Rebuilt for phones, WhatsApp booking on every page</span><em><small>quoted after your Spotlight</small></em></li>
         </ul>
         <div class="o-links"><a href="/get-found.html">What each one includes →</a></div>
       </div>
@@ -850,10 +1034,12 @@ body { word-spacing: .05em; }
       <h2>See where your clinic stands.</h2>
       <button class="pill spotOpen">Get your free Clinic Spotlight <span>→</span></button>
     </footer>
+    </section>
+    </div>
     <footer class="site-foot">
       <div class="sf-grid">
         <div class="sf-brand"><img src="/meddy-logo-light.png" alt="Meddy"><p>Smart care, made simple.</p><span>Built in Chennai</span></div>
-        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="touch">Get in touch</a></div>
+        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="about">About us</a><a href="#" data-nav="touch">Get in touch</a></div>
         <div><h4>Contact</h4><a href="mailto:hello@meddy.co.in">hello@meddy.co.in</a><span>Chennai, Tamil Nadu</span></div>
         <div><h4>Legal</h4><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/terms.html#medical">Medical disclaimer</a><a href="/privacy.html#grievance">Grievance officer</a></div>
       </div>
@@ -872,6 +1058,8 @@ body { word-spacing: .05em; }
 <div class="page pt" id="patientPage" role="dialog" aria-modal="true" aria-label="Meddy for patients and caretakers">
   <div class="page-bar"><button class="back dark" data-back>← Back</button><img class="logo" src="/meddy-logo-light.png" alt="Meddy"></div>
   <div class="page-in">
+    <div class="stack">
+    <section class="card-s">
     <header class="p-hero with-bot pt-hero">
       <img class="hero-bot pt-bot" src="/meddy-open.png" alt="" aria-hidden="true">
       <small>For patients &amp; caretakers</small>
@@ -907,6 +1095,8 @@ body { word-spacing: .05em; }
       </div>
     </section>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec pt-join" id="ptJoin">
       <div class="join-copy">
         <h2>Better care starts with the full picture.</h2>
@@ -920,6 +1110,8 @@ body { word-spacing: .05em; }
       </div>
     </section>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec pt-chat" id="ptChat">
       <div class="chat-head">
         <div>
@@ -942,6 +1134,8 @@ body { word-spacing: .05em; }
       <p class="chat-tip">Hover to enlarge. Click to open.</p>
     </section>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec pt-wait" id="waitlist">
       <div>
         <h2>Be the first to try Meddy.</h2>
@@ -964,10 +1158,12 @@ body { word-spacing: .05em; }
       <p>For clinics and hospitals, and for the people they care for.</p>
       <div class="end-links"><a href="#" data-nav="clinics">For clinics &amp; hospitals →</a><a href="#" data-nav="how">How Meddy works →</a></div>
     </footer>
+    </section>
+    </div>
     <footer class="site-foot">
       <div class="sf-grid">
         <div class="sf-brand"><img src="/meddy-logo-light.png" alt="Meddy"><p>Smart care, made simple.</p><span>Built in Chennai</span></div>
-        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="touch">Get in touch</a></div>
+        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="about">About us</a><a href="#" data-nav="touch">Get in touch</a></div>
         <div><h4>Contact</h4><a href="mailto:hello@meddy.co.in">hello@meddy.co.in</a><span>Chennai, Tamil Nadu</span></div>
         <div><h4>Legal</h4><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/terms.html#medical">Medical disclaimer</a><a href="/privacy.html#grievance">Grievance officer</a></div>
       </div>
@@ -987,31 +1183,51 @@ body { word-spacing: .05em; }
       <p>A patient's history sits across clinics, labs, pharmacies and WhatsApp. The doctor sees it for a few minutes, and the patient goes home unsure of the next step.</p>
     </header>
 
-    <section class="wh-list">
-      <article class="wh">
-        <span class="wh-n">1</span>
-        <div class="wh-b"><h2>The story is in pieces.</h2>
-          <p class="wh-today"><b>Today:</b> each new doctor starts from scratch, with the history in paper files and phone galleries.</p></div>
-        <div class="stat"><b>31%</b><span>of hospital discharge notes had every detail the next doctor needs</span><a href="https://evidence.nihr.ac.uk/alert/most-patients-leaving-hospital-in-india-are-given-inadequate-medical-information" target="_blank" rel="noopener">PLOS One, 2020 · 546 patients</a></div>
-      </article>
-      <article class="wh">
-        <span class="wh-n">2</span>
-        <div class="wh-b"><h2>The doctor has minutes.</h2>
-          <p class="wh-today"><b>Today:</b> the doctor spends a few minutes per patient, much of it catching up on history. Calls and registers take the rest of the day.</p></div>
-        <div class="stat"><b>78%</b><span>of doctors surveyed reported high burnout in the past year</span><a href="https://medicaldialogues.in/news/health/doctors/burnout-safety-concerns-91-percent-indian-doctors-discourage-children-from-pursuing-medicine-165956" target="_blank" rel="noopener">Survey of 1,208 doctors</a></div>
-      </article>
-      <article class="wh">
-        <span class="wh-n">3</span>
-        <div class="wh-b"><h2>Patients leave without understanding.</h2>
-          <p class="wh-today"><b>Today:</b> patients remember medicines by colour, and many skip the review visit.</p></div>
-        <div class="stat"><b>36.8%</b><span>of OPD patients poorly understood their own prescription</span><a href="https://medicaldialogues.in/amp/medicine/news/handwritten-prescriptions-pose-barrier-to-patient-understanding-indian-study-finds-150068" target="_blank" rel="noopener">Indian J Pharmacology, 2025</a></div>
-      </article>
-    </section>
-
-    <section class="p-sec why wh-result">
-      <small class="kick">The result</small>
-      <h2>Doctors decide with half the information.</h2>
-      <div class="stats one"><div class="stat"><b>~1 in 10</b><span>OPD prescriptions had an unacceptable deviation from treatment guidelines</span><a href="https://medicaldialogues.in/news/health/hospital-diagnostics/45-per-cent-of-doctors-give-incomplete-prescriptions-icmr-study-127200" target="_blank" rel="noopener">ICMR study, 13 hospitals, IJMR 2024</a></div></div>
+    <section class="tvw" id="whyTv" aria-label="Three problems, one at a time">
+      <div class="tv-col">
+        <div class="tv">
+          <div class="tv-screen">
+            <article class="ch is-on" id="ch1" role="tabpanel" aria-labelledby="tab1">
+              <span class="ch-bug">#1</span>
+              <h2 class="ch-title">The story is in pieces.</h2>
+              <b class="ch-num">31%</b>
+              <p class="ch-txt">of hospital discharge notes had every detail the next doctor needs</p>
+              <a class="ch-src" href="https://evidence.nihr.ac.uk/alert/most-patients-leaving-hospital-in-india-are-given-inadequate-medical-information" target="_blank" rel="noopener">PLOS One, 2020 · 546 patients</a>
+            </article>
+            <article class="ch" id="ch2" role="tabpanel" aria-labelledby="tab2">
+              <span class="ch-bug">#2</span>
+              <h2 class="ch-title">The doctor has minutes.</h2>
+              <b class="ch-num">78%</b>
+              <p class="ch-txt">of doctors surveyed reported high burnout in the past year</p>
+              <a class="ch-src" href="https://medicaldialogues.in/news/health/doctors/burnout-safety-concerns-91-percent-indian-doctors-discourage-children-from-pursuing-medicine-165956" target="_blank" rel="noopener">Survey of 1,208 doctors</a>
+            </article>
+            <article class="ch" id="ch3" role="tabpanel" aria-labelledby="tab3">
+              <span class="ch-bug">#3</span>
+              <h2 class="ch-title">Patients leave without understanding.</h2>
+              <b class="ch-num">36.8%</b>
+              <p class="ch-txt">of OPD patients poorly understood their own prescription</p>
+              <a class="ch-src" href="https://medicaldialogues.in/amp/medicine/news/handwritten-prescriptions-pose-barrier-to-patient-understanding-indian-study-finds-150068" target="_blank" rel="noopener">Indian J Pharmacology, 2025</a>
+            </article>
+            <div class="tv-static" aria-hidden="true"></div>
+            <button class="tv-arw prev" type="button" aria-label="Previous channel">&#9665;</button>
+            <button class="tv-arw next" type="button" aria-label="Next channel">&#9655;</button>
+          </div>
+        </div>
+        <div class="tv-feet" aria-hidden="true"><i></i><i></i></div>
+        <div class="tv-remote" role="tablist" aria-label="Channels">
+          <button class="tv-tab is-on" id="tab1" role="tab" aria-selected="true" aria-controls="ch1" type="button"><span>#1</span><em>The story is in pieces.</em></button>
+          <button class="tv-tab" id="tab2" role="tab" aria-selected="false" aria-controls="ch2" tabindex="-1" type="button"><span>#2</span><em>The doctor has minutes.</em></button>
+          <button class="tv-tab" id="tab3" role="tab" aria-selected="false" aria-controls="ch3" tabindex="-1" type="button"><span>#3</span><em>Patients leave without understanding.</em></button>
+        </div>
+      </div>
+      <div class="tv-host">
+        <div class="say">
+          <small class="kick">The result</small>
+          <h2>Doctors decide with half the information.</h2>
+          <div class="say-stat"><b>~2 min</b><span>is the average primary care consult in India, with the whole history to take in</span><a href="https://bmjopen.bmj.com/content/7/10/e017902" target="_blank" rel="noopener">BMJ Open, 2017 · 67 countries</a></div>
+        </div>
+        <img class="host-bot" src="/meddy-reach.png" alt="" aria-hidden="true">
+      </div>
     </section>
 
     <footer class="p-end">
@@ -1022,7 +1238,63 @@ body { word-spacing: .05em; }
     <footer class="site-foot">
       <div class="sf-grid">
         <div class="sf-brand"><img src="/meddy-logo-light.png" alt="Meddy"><p>Smart care, made simple.</p><span>Built in Chennai</span></div>
-        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="touch">Get in touch</a></div>
+        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="about">About us</a><a href="#" data-nav="touch">Get in touch</a></div>
+        <div><h4>Contact</h4><a href="mailto:hello@meddy.co.in">hello@meddy.co.in</a><span>Chennai, Tamil Nadu</span></div>
+        <div><h4>Legal</h4><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/terms.html#medical">Medical disclaimer</a><a href="/privacy.html#grievance">Grievance officer</a></div>
+      </div>
+      <p class="sf-note">Meddy does not give medical advice or diagnosis. In an emergency, call 108 or 112.</p>
+      <div class="sf-bar"><span>© 2026 Viyuha Technologies. All rights reserved.</span><span>Meddy is a product of Viyuha Technologies, Chennai.</span></div>
+    </footer>
+  </div>
+</div>
+
+<div class="page" id="aboutPage" role="dialog" aria-modal="true" aria-label="About Meddy">
+  <div class="page-bar"><button class="back dark" data-back>← Back to Meddy</button><img class="logo" src="/meddy-logo-light.png" alt="Meddy"></div>
+  <div class="page-in">
+    <div class="stack">
+    <section class="card-s">
+    <header class="p-hero">
+      <small>About us</small>
+      <h1>Smart care, made simple.</h1>
+      <p>Meddy is a healthcare company from Chennai. We build tools that carry one patient's story from the first message to the follow-up, so doctors get the full picture and patients leave with a clear next step.</p>
+    </header>
+    </section>
+    <section class="card-s">
+    <section class="p-sec ab-beliefs">
+      <h2>What we believe</h2>
+      <ul class="rules">
+        <li><span class="r-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><b>Doctors carry the system</b><span>A good system should carry them back: less typing, and the patient's history at hand.</span></li>
+        <li><span class="r-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>The story belongs to the patient</b><span>Their records should follow them from clinic to clinic, shared only with their consent.</span></li>
+        <li><span class="r-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><b>Care should be understood</b><span>Explained in plain words, in the language the patient chooses.</span></li>
+      </ul>
+    </section>
+    </section>
+    <section class="card-s">
+    <section class="p-sec">
+      <h2>What we build</h2>
+      <div class="ab-two">
+        <a class="ab-c" href="#" data-nav="clinics"><em class="st live">Live today</em><b>For clinics &amp; hospitals</b><span>WhatsApp booking, Clinic OS from the front desk to the pharmacy, and help getting found online.</span><i>For clinics →</i></a>
+        <a class="ab-c pt" href="#" data-nav="patients"><em class="st soon">Rolling out</em><b>For patients &amp; caretakers</b><span>The Meddy app and Meddy Card: your history in one place, and your care explained.</span><i>For patients →</i></a>
+      </div>
+    </section>
+    </section>
+    <section class="card-s">
+    <section class="p-sec">
+      <h2>The company</h2>
+      <dl class="ab-co">
+        <div><dt>Company</dt><dd>Viyuha Technologies</dd></div>
+        <div><dt>Based in</dt><dd>Chennai, Tamil Nadu</dd></div>
+        <div><dt>Write to us</dt><dd><a href="mailto:hello@meddy.co.in">hello@meddy.co.in</a></dd></div>
+        <div><dt>Grievance officer</dt><dd><a href="/privacy.html#grievance">Contact details</a></dd></div>
+      </dl>
+      <div class="ab-cta"><a class="pill" href="#" data-nav="touch">Get in touch <span>→</span></a><a href="#" data-nav="how">How Meddy works →</a></div>
+    </section>
+    </section>
+    </div>
+    <footer class="site-foot">
+      <div class="sf-grid">
+        <div class="sf-brand"><img src="/meddy-logo-light.png" alt="Meddy"><p>Smart care, made simple.</p><span>Built in Chennai</span></div>
+        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="about">About us</a><a href="#" data-nav="touch">Get in touch</a></div>
         <div><h4>Contact</h4><a href="mailto:hello@meddy.co.in">hello@meddy.co.in</a><span>Chennai, Tamil Nadu</span></div>
         <div><h4>Legal</h4><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/terms.html#medical">Medical disclaimer</a><a href="/privacy.html#grievance">Grievance officer</a></div>
       </div>
@@ -1035,51 +1307,86 @@ body { word-spacing: .05em; }
 <div class="page" id="howPage" role="dialog" aria-modal="true" aria-label="How Meddy works">
   <div class="page-bar"><button class="back dark" data-back>← Back to Meddy</button><img class="logo" src="/meddy-logo-light.png" alt="Meddy"></div>
   <div class="page-in">
+    <div class="stack">
+    <section class="card-s">
     <header class="p-hero">
       <small>How Meddy works</small>
-      <h1>One story, carried through every visit.</h1>
-      <p>Meddy answers each gap where it happens: before the visit, in the room, and after.</p>
+      <h1>Good doctors. An overloaded system.</h1>
+      <p>We believe most errors start in the system around the doctor, not in the doctor: too little time, a history in pieces, and a patient who goes home unsure. Meddy supports both sides of the visit, so the doctor's judgement gets what it needs.</p>
+      <p class="hw-goal"><b>~2 minutes</b> is the average primary care consult in India. <a href="https://bmjopen.bmj.com/content/7/10/e017902" target="_blank" rel="noopener">BMJ Open, 2017 · 67 countries</a><br>The goal: every consult gets the full picture, and every patient leaves with a clear next step.</p>
     </header>
 
-    <section class="hw-list">
-      <article class="hw"><span class="hw-k">Before the visit</span><h2>Gather</h2>
-        <p>Bookings from WhatsApp, calls and walk-ins land on one board, each with a token. The nurse records vitals and history before the doctor sees the patient.</p>
-        <span class="hw-a">Answers: the story is in pieces</span></article>
-      <article class="hw"><span class="hw-k">In the room</span><h2>Prepare</h2>
-        <p>History, vitals and past visits on one screen. The doctor writes as always; Meddy reads the handwriting and flags what to check. The doctor decides.</p>
-        <span class="hw-a">Answers: the doctor has minutes</span></article>
-      <article class="hw"><span class="hw-k">After the visit</span><h2>Explain</h2>
-        <p>Next steps in plain Tamil, Hindi or English on WhatsApp. Meddy sends reminders, so patients come back for their review.</p>
-        <span class="hw-a">Answers: patients leave without understanding</span></article>
+    </section>
+    <section class="pillars" aria-label="Three causes, three answers">
+      <article class="pl card-s">
+        <figure class="pl-phones" aria-label="Meddy explains a prescription; the clinic's WhatsApp reminder">
+          <div class="pp-app"><img src="/chat/meddy-chat-2-prescription.webp" alt="Meddy explains when to take Pantoprazole and why" loading="lazy"><em class="st soon">Meddy app · rolling out</em></div>
+          <div class="pp-wa"><div class="wa-h">Ortho Hospital</div><p>Hello Selvi, Dr. Arun asked to see you again around 21 Nov for your review visit. Tap Book a time to choose a slot.</p><div class="wa-b">Book a time</div><em class="st live">WhatsApp · live today</em></div>
+        </figure>
+        <div class="pl-txt">
+          <span class="pl-cause"><i>1</i> Low health literacy</span>
+          <h2>Patients who understand their care</h2>
+          <p class="pl-why">Over a third of OPD patients don't fully understand their own prescription. <a href="https://medicaldialogues.in/amp/medicine/news/handwritten-prescriptions-pose-barrier-to-patient-understanding-indian-study-finds-150068" target="_blank" rel="noopener">Indian J Pharmacology, 2025</a></p>
+          <div class="pl-two"><div><b>For patients</b><span>Meddy explains their medicines and next step in plain words, in the language they choose. The clinic's WhatsApp reminders bring them back for the review.<small class="lang-note">English, Tamil and Hindi today; more coming.</small></span></div><div><b>For doctors</b><span>The booking already says why the patient is coming, in the patient's words.</span></div></div>
+          <span class="hw-a">Answers: patients leave without understanding</span>
+        </div>
+      </article>
+      <article class="pl card-s">
+        <div class="hw-media"><video muted loop playsinline preload="none" poster="/videos/how-brief.jpg" data-auto><source src="/videos/how-brief.mp4" type="video/mp4"></video></div>
+        <div class="pl-txt">
+          <span class="pl-cause"><i>2</i> Fragmented health data</span>
+          <h2>One record that follows the patient</h2>
+          <p class="pl-why">A patient's history sits across clinics, labs and pharmacies. In one study, only 31% of discharge notes reached the next doctor with every detail. <a href="https://evidence.nihr.ac.uk/alert/most-patients-leaving-hospital-in-india-are-given-inadequate-medical-information" target="_blank" rel="noopener">PLOS One, 2020</a></p>
+          <div class="pl-two"><div><b>For patients</b><span>Their history, allergies and medicines in one Meddy Card, shared with a new doctor only when they say yes. <em class="soon-t">Rolling out</em></span></div><div><b>For doctors</b><span>Past visits, medicines and open items on one screen, with Meddy's brief of what's still pending.</span></div></div>
+          <span class="hw-a">Answers: the story is in pieces</span>
+        </div>
+      </article>
+      <article class="pl card-s">
+        <div class="hw-media"><video muted loop playsinline preload="none" poster="/videos/how-prepare.jpg" data-auto><source src="/videos/how-prepare.mp4" type="video/mp4"></video></div>
+        <div class="pl-txt">
+          <span class="pl-cause"><i>3</i> Overloaded OPDs</span>
+          <h2>Minutes back for the doctor</h2>
+          <p class="pl-why">Long queues and short consults wear doctors down: 78% of doctors surveyed reported high burnout in the past year. <a href="https://medicaldialogues.in/news/health/doctors/burnout-safety-concerns-91-percent-indian-doctors-discourage-children-from-pursuing-medicine-165956" target="_blank" rel="noopener">Survey of 1,208 doctors</a></p>
+          <div class="pl-two"><div><b>For patients</b><span>Book on WhatsApp day or night, and wait by token, not in a crowd.</span></div><div><b>For doctors</b><span>Vitals and history taken before the consult. Write as always: Meddy types it up and flags what to check.</span></div></div>
+          <span class="hw-a">Answers: the doctor has minutes</span>
+        </div>
+      </article>
     </section>
 
+    <section class="card-s">
     <section class="p-sec hw-diff">
       <h2>Meddy, compared</h2>
-      <div class="hd">
-        <div class="hd-c"><small>A general AI chatbot</small><p>It knows medicine in general and starts each chat with no record of your patient. It will also answer questions a doctor should handle.</p></div>
-        <div class="hd-c"><small>Clinic software</small><p>Your staff type records into it. Calls and WhatsApp stay outside, and its job ends at the bill.</p></div>
-        <div class="hd-c me"><small>Meddy</small><p>Works from this patient's own records, never diagnoses or suggests a dose, and carries the visit from the first message to the follow-up.</p></div>
-      </div>
+      <table class="cmp">
+        <thead><tr><th></th><th>General AI chatbot</th><th>Clinic software</th><th class="me">Meddy</th></tr></thead>
+        <tbody>
+          <tr><th>Works from this patient's own record</th><td class="n">✕</td><td class="y">✓</td><td class="y me">✓</td></tr>
+          <tr><th>Calls and WhatsApp in the same place</th><td class="n">✕</td><td class="n">✕</td><td class="y me">✓</td></tr>
+          <tr><th>Leaves diagnosis and doses to the doctor</th><td class="n">✕</td><td class="y">✓</td><td class="y me">✓</td></tr>
+          <tr><th>Carries the visit to the follow-up</th><td class="n">✕</td><td class="n">✕ <small>ends at the bill</small></td><td class="y me">✓</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="p-sec hw-pr">
       <h2>Our rules</h2>
-      <ul>
-        <li><b>The doctor decides.</b> Meddy prepares the file and flags what to check, and never diagnoses.</li>
-        <li><b>One record per patient.</b> It follows the patient from clinic to clinic.</li>
-        <li><b>Private by default.</b> A clinic sees only its own patients, and Meddy shares data only with the patient's consent.</li>
+      <ul class="rules">
+        <li><span class="r-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>The doctor decides</b><span>Meddy prepares and flags. It never diagnoses.</span></li>
+        <li><span class="r-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>One record per patient</b><span>It follows the patient from clinic to clinic.</span></li>
+        <li><span class="r-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Private by default</b><span>A clinic sees only its own patients. Sharing needs the patient's consent.</span></li>
       </ul>
     </section>
 
     <footer class="p-end">
-      <h2>See it in your clinic.</h2>
+      <h2>Start with your clinic.</h2>
       <p>We check how patients find you and whether they come back, and show you where you lose them.</p>
       <button class="pill spotOpen">Get your free Clinic Spotlight <span>→</span></button>
     </footer>
+    </section>
+    </div>
     <footer class="site-foot">
       <div class="sf-grid">
         <div class="sf-brand"><img src="/meddy-logo-light.png" alt="Meddy"><p>Smart care, made simple.</p><span>Built in Chennai</span></div>
-        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="touch">Get in touch</a></div>
+        <div><h4>Explore</h4><a href="#" data-nav="clinics">For clinics &amp; hospitals</a><a href="#" data-nav="patients">For patients &amp; caretakers</a><a href="#" data-nav="spotlight">Clinic Spotlight</a><a href="/pricing.html">Pricing for clinics</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="how">How it works</a><a href="#" data-nav="about">About us</a><a href="#" data-nav="touch">Get in touch</a></div>
         <div><h4>Contact</h4><a href="mailto:hello@meddy.co.in">hello@meddy.co.in</a><span>Chennai, Tamil Nadu</span></div>
         <div><h4>Legal</h4><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/terms.html#medical">Medical disclaimer</a><a href="/privacy.html#grievance">Grievance officer</a></div>
       </div>
@@ -1148,16 +1455,17 @@ body { word-spacing: .05em; }
       '<path d="M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',          // heart
       '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>'                                    // thermometer
     ];
-    var C = 72, cols = 4, rows = 3, W = C * cols, H = C * rows, s = 22, out = "";
-    for (var k = 0; k < cols * rows; k++) {
-      var x = (k % cols) * C + (C - s) / 2, y = Math.floor(k / cols) * C + (C - s) / 2;
-      out += '<g transform="translate(' + x + " " + y + ") scale(" + (s / 24) + ')">' + I[(k * 5) % I.length] + "</g>";
-    }
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' +
-      '<path d="' + Array.from({ length: cols }, function (_, i) { return "M" + (i * C + .5) + " 0V" + H; }).join("") +
-      Array.from({ length: rows }, function (_, i) { return "M0 " + (i * C + .5) + "H" + W; }).join("") + '" stroke="rgba(110,200,185,.10)" stroke-width="1"/>' +
-      '<g fill="none" stroke="rgba(110,200,185,.16)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + out + "</g></svg>";
-    $("bgGrid").style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    var LINE="rgba(160,180,205,.08)", PATIENT={0:1,2:1,4:1,5:1,10:1};
+    function tile(pick, color, lines){
+      var C=72,cols=4,rows=3,W=C*cols,H=C*rows,sz=22,out="";
+      for (var k=0;k<cols*rows;k++){var ic=(k*5)%I.length;if(!pick(ic))continue;var x=(k%cols)*C+(C-sz)/2,y=Math.floor(k/cols)*C+(C-sz)/2;
+        out+='<g transform="translate('+x+' '+y+') scale('+(sz/24)+')">'+I[ic]+'</g>';}
+      var g=lines?'<path d="'+Array.from({length:cols},function(_,i){return "M"+(i*C+.5)+" 0V"+H}).join("")+Array.from({length:rows},function(_,i){return "M0 "+(i*C+.5)+"H"+W}).join("")+'" stroke="'+LINE+'" stroke-width="1"/>':"";
+      return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+g+
+        '<g fill="none" stroke="'+color+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+out+'</g></svg>')+'")';}
+    $("bgGrid").style.backgroundImage=tile(function(){return false},"none",true);
+    $("ledC").style.backgroundImage=tile(function(ic){return !PATIENT[ic]},"rgba(50,196,220,.62)");
+    $("ledP").style.backgroundImage=tile(function(ic){return PATIENT[ic]},"rgba(172,198,255,.7)");
   })();
 
   // ======================= SOUND =======================
@@ -1165,9 +1473,8 @@ body { word-spacing: .05em; }
   var ICON_ON = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
   var ICON_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
   function paintMute() { $("mute").innerHTML = muted ? ICON_OFF : ICON_ON; $("mute").setAttribute("aria-label", muted ? "Turn sound on" : "Mute sound"); $("mute").title = muted ? "Sound off" : "Sound on"; }
-  paintMute();
-  $("mute").addEventListener("click", function () { muted = !muted; store("meddy_muted", muted ? "1" : "0"); paintMute(); });
   function audio() {
+    return null; // sounds removed from the site (Dec 2026)
     if (muted) return null;
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) { return null; }
     return ac;
@@ -1385,9 +1692,45 @@ body { word-spacing: .05em; }
     if (id === "why") { openPage("whyPage"); return; }
     if (id === "how") { openPage("howPage"); return; }
     if (id === "touch") panelKind = "touch";
-    if (id === "touch") sheet("Get in touch", "We'd love to hear from you",
-      '<div class="ph"><b>Get in touch</b>Doctors, patients, partners, press, or people who want to build with us: all welcome.' +
-      '<div class="hello-row"><a href="mailto:' + EMAIL + '">Email ' + EMAIL + "</a></div></div>");
+    if (id === "touch") { sheet("Get in touch", "We'd love to hear from you",
+      '<p class="sp-intro">Doctors, patients, partners, press, or people who want to build with us: all welcome. We reply on WhatsApp.</p>' +
+      '<form class="sp-form" id="ctForm" novalidate>' +
+      '<label>Your name<input type="text" name="name" autocomplete="name" maxlength="80"></label>' +
+      '<fieldset class="roles"><legend>I am</legend>' + [["clinic", "From a clinic or hospital"], ["patient", "A patient or caretaker"], ["partner", "A partner or press"], ["other", "Something else"]].map(function (r, i) {
+        return '<label><input type="radio" name="kind" value="' + r[0] + '"' + (i === 0 ? " checked" : "") + '><span>' + r[1] + "</span></label>"; }).join("") + "</fieldset>" +
+      '<label>Mobile number<span class="tel"><b>+91</b><input type="tel" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" maxlength="14"></span></label>' +
+      '<label><span>Email <small class="opt">· optional</small></span><input type="email" name="email" autocomplete="email" maxlength="120"></label>' +
+      '<label>Message<textarea name="message" rows="4" maxlength="1500" placeholder="How can we help?"></textarea></label>' +
+      '<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<label class="consent"><input type="checkbox" name="consent"><span>I agree that Meddy may use these details to reply to my message. See the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>' +
+      '<div class="sp-err" id="ctErr" role="alert"></div>' +
+      '<button type="submit" class="sp-send">Send message</button>' +
+      '<p class="ct-alt">Or email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> · <a href="#" data-nav="about" id="ctAbout">About us</a></p></form>');
+      contactForm(); }
+  }
+
+  // ======================= CONTACT FORM =======================
+  function contactForm() {
+    var f = $("ctForm"), err = $("ctErr"); if (!f) return;
+    $("ctAbout").addEventListener("click", function (e) { e.preventDefault(); $("panel").classList.remove("open"); openPage("aboutPage"); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = f.querySelector(".sp-send"), kind = (f.querySelector("[name=kind]:checked") || {}).value || "other";
+      var body = { name: f.name.value.trim(), kind: kind, mobile: f.mobile.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), consent: f.consent.checked, company: f.company.value };
+      if (body.name.length < 2) { err.textContent = "Please enter your name."; f.name.focus(); return; }
+      if (!/^[6-9]\d{9}$/.test(body.mobile.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, ""))) { err.textContent = "Please enter a valid 10-digit mobile number."; f.mobile.focus(); return; }
+      if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) { err.textContent = "That email doesn't look right. Leave it empty if you prefer."; f.email.focus(); return; }
+      if (body.message.length < 5) { err.textContent = "Please write a short message."; f.message.focus(); return; }
+      if (!body.consent) { err.textContent = "Please tick the box so we can reply."; return; }
+      err.textContent = ""; btn.disabled = true; btn.textContent = "Sending…";
+      fetch(API + "/public/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.d.detail || "Could not send your message.");
+          $("pBody").innerHTML = '<div class="sp-done"><b>Thank you, ' + escH(body.name.replace(/^dr\.?\s+/i, "").split(" ")[0]) + '.</b><p>We\'ve got your message and will reply on WhatsApp, usually within a working day.</p></div>';
+        })
+        .catch(function (e2) { err.textContent = (e2.message || "Could not send your message.") + " You can also email " + EMAIL + "."; btn.disabled = false; btn.textContent = "Send message"; });
+    });
   }
 
   // ======================= SPOTLIGHT FORM =======================
@@ -1513,11 +1856,13 @@ body { word-spacing: .05em; }
   Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault(); var t = a.getAttribute("data-nav");
-      ["clinicPage", "whyPage", "howPage", "patientPage"].forEach(function (id) { if (id !== { clinics: "clinicPage", why: "whyPage", how: "howPage", patients: "patientPage" }[t]) $(id).classList.remove("open"); });
+      ["clinicPage", "whyPage", "howPage", "patientPage", "aboutPage"].forEach(function (id) { if (id !== { clinics: "clinicPage", why: "whyPage", how: "howPage", patients: "patientPage", about: "aboutPage" }[t]) $(id).classList.remove("open"); });
+      var jump = { watch: ["clinicPage", "watch"], chats: ["patientPage", "ptChat"], waitlist: ["patientPage", "waitlist"] }[t];
+      if (jump) { $("split").classList.remove("open"); openPage(jump[0]); setTimeout(function () { var el = $(jump[1]); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 380); return; }
       if (t === "clinics") openPage("clinicPage");
       else if (t === "patients") openPage("patientPage");
       else if (t === "spotlight") { if (!$("clinicPage").classList.contains("open")) { $("whyPage").classList.remove("open"); $("howPage").classList.remove("open"); openPage("clinicPage"); } setTimeout(function () { $("spotlight").scrollIntoView({ behavior: "smooth" }); }, 80); }
-      else if (t === "why" || t === "how") { $("clinicPage").classList.remove("open"); openPage(t + "Page"); }
+      else if (t === "why" || t === "how" || t === "about") { $("clinicPage").classList.remove("open"); $("panel").classList.remove("open"); openPage(t + "Page"); }
       else if (t === "touch") openSection("touch");
     });
   });
@@ -1643,20 +1988,21 @@ body { word-spacing: .05em; }
     if ($("panel").classList.contains("open")) { $("panel").classList.remove("open"); if (anyOpen()) return; }
     else if ($("clinicPage").classList.contains("open")) { $("clinicPage").classList.remove("open"); $("clinicOpen").focus(); return; }
     else if ($("patientPage").classList.contains("open")) { $("patientPage").classList.remove("open"); if ($("split").classList.contains("open")) { $("patientOpen").focus(); return; } }
+    else if ($("aboutPage").classList.contains("open")) $("aboutPage").classList.remove("open");
     else if ($("whyPage").classList.contains("open")) $("whyPage").classList.remove("open");
     else if ($("howPage").classList.contains("open")) $("howPage").classList.remove("open");
     else if ($("split").classList.contains("open")) $("split").classList.remove("open");
     else return;
     if (!anyOpen()) restoreHome();
   }
-  function anyOpen() { return ["split", "clinicPage", "whyPage", "howPage", "patientPage"].some(function (id) { return $(id).classList.contains("open"); }); }
+  function anyOpen() { return ["split", "clinicPage", "whyPage", "howPage", "patientPage", "aboutPage"].some(function (id) { return $(id).classList.contains("open"); }); }
   Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function (b) { b.addEventListener("click", closeAll); });
   Array.prototype.forEach.call(document.querySelectorAll(".spotOpen"), function (b) { b.addEventListener("click", openSpotlight); });
   $("clinicOpen").addEventListener("click", function () { pickSide("clinic"); });
   // whole half is tappable, not just the button
   $("halfClinic").addEventListener("click", function (e) { if (!e.target.closest("button")) pickSide("clinic"); });
   $("halfPeople").addEventListener("click", function (e) { if (!e.target.closest("button")) pickSide("people"); });
-  $("spotBtn").addEventListener("click", openSpotlight);
+  if ($("spotBtn")) $("spotBtn").addEventListener("click", openSpotlight);
   // deep links from the clinic sub pages: /#clinics opens the clinic page, /#spotlight the form
   if (location.hash === "#spotlight") setTimeout(openSpotlight, 400);
   else if (location.hash === "#clinics") setTimeout(function () { pickSide("clinic"); }, 400);
@@ -1668,7 +2014,7 @@ body { word-spacing: .05em; }
   var panelKind = "";
   $("backBtn").addEventListener("click", function () {
     if (panelKind !== "touch") { closeAll(); return; }
-    ["panel", "split", "clinicPage", "patientPage", "whyPage", "howPage"].forEach(function (id) { $(id).classList.remove("open"); });
+    ["panel", "split", "clinicPage", "patientPage", "whyPage", "howPage", "aboutPage"].forEach(function (id) { $(id).classList.remove("open"); });
     restoreHome();
   });
   $("splitBack").addEventListener("click", closeAll);
@@ -1688,6 +2034,72 @@ body { word-spacing: .05em; }
     }
     row.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); setTimeout(upd, 50);
   });
+})();
+</script>
+<script>
+/* Why page TV: channels, auto-advance, swipe. Copy stays in the HTML. */
+(function () {
+  var root = document.getElementById("whyTv"); if (!root) return;
+  var page = document.getElementById("whyPage");
+  var tabs = [].slice.call(root.querySelectorAll(".tv-tab")), chs = [].slice.call(root.querySelectorAll(".ch"));
+  var screen = root.querySelector(".tv-screen");
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var DWELL = 6000, cur = 0, timer = null, held = false, stopped = calm;
+  root.style.setProperty("--tv-dwell", DWELL + "ms");
+  function show(n, focus) {
+    n = (n + chs.length) % chs.length; if (n === cur) return;
+    if (!calm) { screen.classList.remove("flick"); void screen.offsetWidth; screen.classList.add("flick"); }
+    chs[cur].classList.remove("is-on"); tabs[cur].classList.remove("is-on"); tabs[cur].setAttribute("aria-selected", "false"); tabs[cur].tabIndex = -1;
+    cur = n;
+    chs[cur].classList.add("is-on"); tabs[cur].classList.add("is-on"); tabs[cur].setAttribute("aria-selected", "true"); tabs[cur].tabIndex = 0;
+    if (focus) tabs[cur].focus();
+    restart();
+  }
+  function visible() { return page.classList.contains("open") && !document.hidden; }
+  function restart() {
+    clearTimeout(timer); root.classList.remove("playing");
+    if (stopped || held || !visible()) return;
+    void root.offsetWidth; root.classList.add("playing");
+    timer = setTimeout(function () { show(cur + 1); }, DWELL);
+  }
+  function user(n, focus) { stopped = true; show(n, focus); clearTimeout(timer); root.classList.remove("playing"); }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { user(i); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); user(cur + 1, true); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); user(cur - 1, true); }
+    });
+  });
+  root.querySelector(".tv-arw.prev").addEventListener("click", function () { user(cur - 1); });
+  root.querySelector(".tv-arw.next").addEventListener("click", function () { user(cur + 1); });
+  root.addEventListener("mouseenter", function () { held = true; restart(); });
+  root.addEventListener("mouseleave", function () { held = false; restart(); });
+  root.addEventListener("focusin", function () { held = true; restart(); });
+  root.addEventListener("focusout", function () { held = false; restart(); });
+  var x0 = null;
+  screen.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  screen.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) user(cur + (dx < 0 ? 1 : -1));
+  });
+  new MutationObserver(restart).observe(page, { attributes: true, attributeFilter: ["class"] });
+  document.addEventListener("visibilitychange", restart);
+})();
+</script>
+
+<script>
+(function () {
+  function stack(page) {
+    var cards = [].slice.call(page.querySelectorAll('.card-s')); if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function pin() { var h = page.clientHeight; cards.forEach(function (c) { c.style.top = Math.min(72, h - c.offsetHeight - 16) + 'px'; }); }
+    function tick() { cards.forEach(function (c, i) { var n = cards[i + 1]; if (!n) return; var r = c.getBoundingClientRect(), rn = n.getBoundingClientRect();
+      var k = Math.max(0, Math.min(1, (r.bottom - rn.top) / r.height)); c.style.transform = 'scale(' + (1 - .05 * k) + ')'; c.style.filter = 'brightness(' + (1 - .45 * k) + ')'; }); }
+    pin(); tick(); page.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true }); addEventListener('resize', function () { pin(); tick(); });
+    new MutationObserver(function () { if (page.classList.contains('open')) { pin(); tick(); } }).observe(page, { attributes: true, attributeFilter: ['class'] });
+  }
+  ['clinicPage', 'patientPage', 'howPage', 'aboutPage'].forEach(function (id) { stack(document.getElementById(id)); });
+  var io = 'IntersectionObserver' in window && new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .4 });
+  [].forEach.call(document.querySelectorAll('video[data-auto]'), function (v) { if (io && !matchMedia('(prefers-reduced-motion: reduce)').matches) io.observe(v); });
 })();
 </script>
 </body>
