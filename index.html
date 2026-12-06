@@ -805,6 +805,17 @@ body.live .led-p{animation-delay:0s,4s}
 .soon-t{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#9FC4FF;border:1px solid rgba(159,196,255,.35);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:1px}
 .pl .hw-a{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--dtx3);padding:0;border:0;background:none}
 @media (max-width:820px){.pl{grid-template-columns:1fr;gap:16px}.pl:nth-child(even) .hw-media{order:0}.pl-two{grid-template-columns:1fr}}
+.pl-phones{position:relative;margin:0;display:flex;justify-content:center;align-items:flex-start;min-height:360px}
+.pp-app{position:relative;width:min(52%,250px)}
+.pp-app img{width:100%;display:block;border-radius:26px;border:1px solid rgba(159,196,255,.3);box-shadow:0 24px 60px -24px rgba(111,159,232,.5)}
+.pp-wa{position:absolute;right:2%;bottom:6%;width:min(48%,240px);padding:12px 14px 14px;border-radius:14px;background:#1F2A30;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px -18px rgba(0,0,0,.8);font-size:13px;line-height:1.45}
+.pp-wa .wa-h{font-size:12px;font-weight:700;color:#7FD8C8;margin-bottom:4px}.pp-wa p{margin:0;color:#E6ECEF}
+.pp-wa .wa-b{margin-top:8px;text-align:center;padding:7px;border-radius:8px;background:#26363D;color:#7FD8FF;font-weight:600}
+.pl-phones .st{position:absolute;left:50%;transform:translateX(-50%);bottom:-28px;white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.pp-wa .st{bottom:auto;top:-26px}
+.st.soon{color:#9FC4FF;border:1px solid rgba(159,196,255,.35)}.st.live{color:var(--signal);border:1px solid rgba(31,149,170,.5)}
+.lang-note{display:block;margin-top:6px;font-size:12px;color:var(--dtx3)}
+@media (max-width:820px){.pl-phones{min-height:0;padding-bottom:34px}.pp-wa{right:0}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1174,7 +1185,7 @@ body.live .led-p{animation-delay:0s,4s}
         <div class="say">
           <small class="kick">The result</small>
           <h2>Doctors decide with half the information.</h2>
-          <div class="say-stat"><b>~1 in 10</b><span>OPD prescriptions had an unacceptable deviation from treatment guidelines</span><a href="https://medicaldialogues.in/news/health/hospital-diagnostics/45-per-cent-of-doctors-give-incomplete-prescriptions-icmr-study-127200" target="_blank" rel="noopener">ICMR study, 13 hospitals, IJMR 2024</a></div>
+          <div class="say-stat"><b>~2 min</b><span>is the average primary care consult in India, with the whole history to take in</span><a href="https://bmjopen.bmj.com/content/7/10/e017902" target="_blank" rel="noopener">BMJ Open, 2017 · 67 countries</a></div>
         </div>
         <img class="host-bot" src="/meddy-reach.png" alt="" aria-hidden="true">
       </div>
@@ -1203,19 +1214,22 @@ body.live .led-p{animation-delay:0s,4s}
   <div class="page-in">
     <header class="p-hero">
       <small>How Meddy works</small>
-      <h1>Fewer medical errors, fixed where they start.</h1>
-      <p>We see three causes behind most errors in Indian OPDs: patients who can't follow their care, a history in pieces, and doctors with minutes. Meddy works on all three, with the patient and the doctor at once.</p>
-      <p class="hw-goal">The goal: <b>~1 in 10</b> OPD prescriptions in India deviate from treatment guidelines. We want that number down. <a href="https://medicaldialogues.in/news/health/hospital-diagnostics/45-per-cent-of-doctors-give-incomplete-prescriptions-icmr-study-127200" target="_blank" rel="noopener">ICMR study, IJMR 2024</a></p>
+      <h1>Good doctors. An overloaded system.</h1>
+      <p>We believe most errors start in the system around the doctor, not in the doctor: too little time, a history in pieces, and a patient who goes home unsure. Meddy supports both sides of the visit, so the doctor's judgement gets what it needs.</p>
+      <p class="hw-goal"><b>~2 minutes</b> is the average primary care consult in India. <a href="https://bmjopen.bmj.com/content/7/10/e017902" target="_blank" rel="noopener">BMJ Open, 2017 · 67 countries</a><br>The goal: every consult gets the full picture, and every patient leaves with a clear next step.</p>
     </header>
 
     <section class="pillars" aria-label="Three causes, three answers">
       <article class="pl">
-        <div class="hw-media"><video muted loop playsinline preload="none" poster="/videos/how-explain.jpg" data-auto><source src="/videos/how-explain.mp4" type="video/mp4"></video></div>
+        <figure class="pl-phones" aria-label="Meddy explains a prescription; the clinic's WhatsApp reminder">
+          <div class="pp-app"><img src="/chat/meddy-chat-2-prescription.webp" alt="Meddy explains when to take Pantoprazole and why" loading="lazy"><em class="st soon">Meddy app · rolling out</em></div>
+          <div class="pp-wa"><div class="wa-h">Ortho Hospital</div><p>Hello Selvi, Dr. Arun asked to see you again around 21 Nov for your review visit. Tap Book a time to choose a slot.</p><div class="wa-b">Book a time</div><em class="st live">WhatsApp · live today</em></div>
+        </figure>
         <div class="pl-txt">
           <span class="pl-cause"><i>1</i> Low health literacy</span>
           <h2>Patients who understand their care</h2>
           <p class="pl-why">Over a third of OPD patients don't fully understand their own prescription. <a href="https://medicaldialogues.in/amp/medicine/news/handwritten-prescriptions-pose-barrier-to-patient-understanding-indian-study-finds-150068" target="_blank" rel="noopener">Indian J Pharmacology, 2025</a></p>
-          <div class="pl-two"><div><b>For patients</b><span>Their visit, medicines and next step explained in Tamil, Hindi or English on WhatsApp, with reminders to come back.</span></div><div><b>For doctors</b><span>The booking already says why the patient is coming, in the patient's words.</span></div></div>
+          <div class="pl-two"><div><b>For patients</b><span>Meddy explains their medicines and next step in plain words, in the language they choose. The clinic's WhatsApp reminders bring them back for the review.<small class="lang-note">English, Tamil and Hindi today; more coming.</small></span></div><div><b>For doctors</b><span>The booking already says why the patient is coming, in the patient's words.</span></div></div>
           <span class="hw-a">Answers: patients leave without understanding</span>
         </div>
       </article>
@@ -1224,7 +1238,7 @@ body.live .led-p{animation-delay:0s,4s}
         <div class="pl-txt">
           <span class="pl-cause"><i>2</i> Fragmented health data</span>
           <h2>One record that follows the patient</h2>
-          <p class="pl-why">Only 31% of discharge notes carried everything the next doctor needs. <a href="https://evidence.nihr.ac.uk/alert/most-patients-leaving-hospital-in-india-are-given-inadequate-medical-information" target="_blank" rel="noopener">PLOS One, 2020</a></p>
+          <p class="pl-why">A patient's history sits across clinics, labs and pharmacies. In one study, only 31% of discharge notes reached the next doctor with every detail. <a href="https://evidence.nihr.ac.uk/alert/most-patients-leaving-hospital-in-india-are-given-inadequate-medical-information" target="_blank" rel="noopener">PLOS One, 2020</a></p>
           <div class="pl-two"><div><b>For patients</b><span>Their history, allergies and medicines in one Meddy Card, shared with a new doctor only when they say yes. <em class="soon-t">Rolling out</em></span></div><div><b>For doctors</b><span>Past visits, medicines and open items on one screen, with Meddy's brief of what's still pending.</span></div></div>
           <span class="hw-a">Answers: the story is in pieces</span>
         </div>
@@ -1234,7 +1248,7 @@ body.live .led-p{animation-delay:0s,4s}
         <div class="pl-txt">
           <span class="pl-cause"><i>3</i> Overloaded OPDs</span>
           <h2>Minutes back for the doctor</h2>
-          <p class="pl-why">78% of doctors surveyed reported high burnout in the past year. <a href="https://medicaldialogues.in/news/health/doctors/burnout-safety-concerns-91-percent-indian-doctors-discourage-children-from-pursuing-medicine-165956" target="_blank" rel="noopener">Survey of 1,208 doctors</a></p>
+          <p class="pl-why">Long queues and short consults wear doctors down: 78% of doctors surveyed reported high burnout in the past year. <a href="https://medicaldialogues.in/news/health/doctors/burnout-safety-concerns-91-percent-indian-doctors-discourage-children-from-pursuing-medicine-165956" target="_blank" rel="noopener">Survey of 1,208 doctors</a></p>
           <div class="pl-two"><div><b>For patients</b><span>Book on WhatsApp day or night, and wait by token, not in a crowd.</span></div><div><b>For doctors</b><span>Vitals and history taken before the consult. Write as always: Meddy types it up and flags what to check.</span></div></div>
           <span class="hw-a">Answers: the doctor has minutes</span>
         </div>
