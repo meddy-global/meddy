@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="canonical" href="https://meddy.co.in/get-found.html">
-<title>Get found online · Meddy for clinics</title>
-<meta name="description" content="Google profile tune-up, local search setup and clinic websites with WhatsApp booking. Start with a free Clinic Spotlight audit.">
+<title>Get found on Google: a free guide for clinics · Meddy</title>
+<meta name="description" content="A free guide for clinics: complete your Google profile and show up when patients nearby search. What it costs to hire someone, and a free Clinic Spotlight to see what to fix first.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -140,6 +140,31 @@ footer a { color: var(--dtx2); }
   .st.flip .tx { order: 0; }
   .sv { grid-template-columns: 1fr; gap: 12px; } .sv .amt { text-align: left; }
 }
+
+/* guide (6 Dec 2026) */
+.guide { margin-top: 64px; scroll-margin-top: 80px; }
+.guide .eyebrow { margin-bottom: 6px; }
+.guide > h2 { font-size: clamp(24px, 3.4vw, 30px); font-weight: 800; letter-spacing: -.6px; }
+.guide > p.sub { color: var(--dtx2); margin-top: 6px; max-width: 62ch; }
+ol.steps { list-style: none; counter-reset: st; margin-top: 20px; display: grid; gap: 10px; max-width: 820px; }
+ol.steps li { counter-increment: st; position: relative; background: var(--card); border: 1px solid var(--dbd); border-radius: 16px; padding: 16px 18px 16px 58px; font-size: 15.5px; color: var(--dtx2); }
+ol.steps li::before { content: counter(st); position: absolute; left: 18px; top: 15px; width: 26px; height: 26px; border-radius: 50%; background: var(--card2); color: var(--dtx); font-weight: 800; font-size: 13.5px; display: grid; place-items: center; }
+ol.steps li b { color: var(--dtx); }
+ol.steps li .meddy { display: block; margin-top: 6px; font-size: 13.5px; color: var(--glow); }
+.want { margin-top: 16px; max-width: 820px; background: var(--card2); border: 1px solid var(--dbd2); border-radius: 16px; padding: 16px 18px; }
+.want b { font-size: 16px; }
+.want p { color: var(--dtx2); font-size: 15px; margin: 4px 0 12px; }
+.want-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.want-btn { font: inherit; font-weight: 800; font-size: 14.5px; color: #04201c; background: var(--signal); border: 0; border-radius: 12px; padding: 10px 16px; cursor: pointer; }
+.want-btn[disabled] { opacity: .6; cursor: default; }
+.want-done { font-weight: 800; color: var(--signal); }
+.cost { margin-top: 18px; max-width: 820px; width: 100%; border-collapse: collapse; font-size: 15px; }
+.cost th, .cost td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--dbd); vertical-align: top; }
+.cost th { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--dtx3); font-weight: 700; }
+.cost td.n { white-space: nowrap; font-weight: 800; }
+.cost td a { color: var(--dtx2); font-size: 13.5px; }
+.meddy-note { margin-top: 20px; max-width: 820px; font-size: 15px; color: var(--dtx2); border-left: 3px solid var(--signal); padding: 6px 0 6px 14px; }
+.meddy-note b { color: var(--dtx); }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -148,20 +173,82 @@ footer a { color: var(--dtx2); }
 <main>
   <div class="hero">
     <h1>Patients can't choose a clinic they can't find.</h1>
-    <p>One-time work that helps patients nearby find your clinic on Google, then book. Start with the free Spotlight and fix only what it shows.</p>
+    <p>Two free guides to fix your Google presence yourself. Get the free Clinic Spotlight first to see which one your clinic needs.</p>
   </div>
-  <div class="svc">
-    <article class="sv"><div><h2>Clinic Spotlight audit</h2><div class="when">Start here</div></div><ul><li>Your Google profile, website and search position checked against clinics nearby</li><li>What to fix first, in plain words</li></ul><div class="amt">Free</div></article>
-    <article class="sv"><div><h2>Google profile tune-up</h2><div class="when">When your profile is thin</div></div><ul><li>Categories and services set for your specialty</li><li>Photos, hours and booking link</li><li>Replies to your recent reviews</li></ul><div class="amt">₹4,999 <small>once</small></div></article>
-    <article class="sv"><div><h2>Local search setup</h2><div class="when">When patients nearby can’t find you</div></div><ul><li>Matching name, address, phone and hours on Google, Practo and Justdial</li><li>Pages for your main treatments</li></ul><div class="amt">₹9,999 <small>once</small></div></article>
-    <article class="sv"><div><h2>Website revamp</h2><div class="when">When you have a site that’s slow or hard to book from</div></div><ul><li>Your current site rebuilt to load fast on phones</li><li>One tap to call, message or book</li><li>Final price agreed after we see your site</li></ul><div class="amt"><small>from</small> ₹14,999</div></article>
-    <article class="sv"><div><h2>New website</h2><div class="when">When you have no site</div></div><ul><li>A new site for your clinic</li><li>WhatsApp booking on every page</li><li>Final price agreed once the pages are settled</li></ul><div class="amt"><small>from</small> ₹24,999</div></article>
-  </div>
-  <p class="note">Pay for a year of any plan upfront and we tune up your Google profile free.</p>
+  <p class="meddy-note"><b>Already on a Meddy plan?</b> We set up your Google profile at your setup visit.</p>
+
+  <section class="guide" id="profile" aria-labelledby="g1">
+    <div class="eyebrow">Guide 1 · about 2 hours, then 15 minutes a week</div>
+    <h2 id="g1">Complete your Google profile</h2>
+    <p class="sub">Your Google profile is the first thing a patient sees when they search for you. Fill in all of it.</p>
+    <ol class="steps">
+      <li><b>Claim and verify it.</b> Search your clinic on Google Maps and tap “Own this business?”, or add it at business.google.com. Google usually asks for a short video: the signboard outside, the street, and proof inside that you run the clinic, such as your registration certificate. Google takes about 5 working days to review it.</li>
+      <li><b>Pick the right categories.</b> Set your main specialty as the primary category, worded the way patients search, such as “Dermatologist”. Add 2 to 4 more for services you offer. Check what the top 3 clinics near you use.</li>
+      <li><b>Fill in every field.</b> Hours, including holidays. A phone number someone answers. Your website and a booking link (a WhatsApp link works). A description of up to 750 characters: who you treat, what you treat, your doctors’ qualifications and the languages you speak. Then add your services.</li>
+      <li><b>Add 10 or more photos.</b> The front with the signboard, reception, the waiting area, each doctor and the consultation room. Take them on a phone in daylight, and keep patients out of the frame.</li>
+      <li><b>Reply to every review within 2 days.</b> Thank the patient. Leave out their condition and treatment, even if they mentioned it. For a complaint, apologise and give a number to call.</li>
+      <li><b>Ask every patient for a review.</b> Ask the same way after each visit. Google doesn’t allow gifts or discounts for reviews, or asking only the patients you expect to be happy.<span class="meddy">Meddy’s Growth plan sends this request on WhatsApp after each visit.</span></li>
+      <li><b>Post once a week, check once a month.</b> Share a timing change, a health camp or the answer to a common question. Each month, look for edits that Google or the public made to your profile, and accept or reject them.</li>
+    </ol>
+    <div class="want"><b>Want Meddy to do this for you?</b><p>We’re building Meddy to run your whole clinic. If enough clinics ask, we’ll consider adding this to the plan.</p><div class="want-row"><button type="button" class="want-btn" data-topic="gbp_incomplete">Count me in</button></div></div>
+  </section>
+
+  <section class="guide" id="nearby" aria-labelledby="g2">
+    <div class="eyebrow">Guide 2 · about half a day, then 30 minutes a month</div>
+    <h2 id="g2">Show up when patients nearby search</h2>
+    <p class="sub">Google ranks clinics nearby on how well your details match the search, on distance, and on how well known you are, which includes your reviews. You control the first and the last.</p>
+    <ol class="steps">
+      <li><b>Use the same details everywhere.</b> Write your name, address, phone and hours the same way on Google, Practo, Justdial, Lybrate, your website and your WhatsApp profile. Keep them in one note and copy from it.</li>
+      <li><b>Remove duplicate listings.</b> Search your clinic name and phone number on Google Maps. If a second listing shows up, open it, tap “Suggest an edit”, then “Close or remove”, and mark it as a duplicate.</li>
+      <li><b>Update Practo and Justdial.</b> Log in to each one, match the details in your note, and add your timings and photos.</li>
+      <li><b>Give each main treatment its own web page.</b> Name it the way patients search, such as “Acne treatment in Anna Nagar”. Put a 2-line answer at the top, then the doctor’s name and qualification, timings and a booking link.</li>
+      <li><b>Make your website quick on a phone.</b> Test it at pagespeed.web.dev and aim for under 3 seconds. Put a tap-to-call button and your address on every page.</li>
+      <li><b>Tell Google and Bing about your site.</b> Verify it in Google Search Console and Bing Webmaster Tools, and submit your sitemap. Your web developer can do this in about 15 minutes.</li>
+      <li><b>Check your position each month.</b> Search your specialty and area on your phone, once at the clinic and once from 2 km away, and note where you appear. A free Clinic Spotlight does this for you.</li>
+    </ol>
+    <div class="want"><b>Want Meddy to do this for you?</b><p>We’re building Meddy to run your whole clinic. If enough clinics ask, we’ll consider adding this to the plan.</p><div class="want-row"><button type="button" class="want-btn" data-topic="low_visibility">Count me in</button></div></div>
+  </section>
+
+  <section class="guide" id="cost" aria-labelledby="g3">
+    <h2 id="g3">What it costs to hire someone</h2>
+    <p class="sub">Prices we found published online in December 2026, per clinic.</p>
+    <table class="cost">
+      <thead><tr><th>Work</th><th>Price</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Google profile setup, one time</td><td class="n">₹3,000–6,000</td><td><a href="https://www.gonukkad.com/blog/best-google-business-profile-ranking-service-kese-choose-kare" target="_blank" rel="noopener">GoNukkad</a></td></tr>
+        <tr><td>Local SEO package, agencies in India</td><td class="n">₹5,000–25,000 a month</td><td><a href="https://www.w3era.com/blog/local-seo/local-seo-packages-whats-included/" target="_blank" rel="noopener">W3era</a></td></tr>
+        <tr><td>Local SEO for a single clinic</td><td class="n">₹15,000–35,000 a month</td><td><a href="https://www.lilachbullock.com/how-much-does-seo-cost-in-india/" target="_blank" rel="noopener">Lilach Bullock</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Walk away from anyone who promises you the #1 spot. Google decides the ranking, and no agency controls it.</p>
+  </section>
+
+  <section class="guide" id="websites" aria-labelledby="g4">
+    <h2 id="g4">Websites we build</h2>
+    <p class="sub">Meddy builds clinic websites with WhatsApp booking. We quote after your free Spotlight.</p>
+    <div class="svc">
+      <article class="sv"><div><h2>Website revamp</h2><div class="when">When you have a site that’s slow or hard to book from</div></div><ul><li>Your current site rebuilt to load fast on phones</li><li>One tap to call, message or book</li><li>Final price agreed after we see your site</li></ul><div class="amt"><small>from</small> ₹14,999</div></article>
+      <article class="sv"><div><h2>New website</h2><div class="when">When you have no site</div></div><ul><li>A new site for your clinic</li><li>WhatsApp booking on every page</li><li>Final price agreed once the pages are settled</li></ul><div class="amt"><small>from</small> ₹24,999</div></article>
+    </div>
+  </section>
+
   <div class="end"><a class="cta" href="/#spotlight">Get your free Clinic Spotlight</a><a class="cta ghost" href="/pricing.html">See monthly plans</a></div>
-  <p class="fine">Prices per clinic in Indian rupees, plus GST.</p>
+  <p class="fine">Website prices per clinic in Indian rupees, plus GST.</p>
 
 </main>
 <footer><span>© 2026 Viyuha Technologies</span><a href="/pricing.html">Pricing for clinics</a><a href="mailto:clinics@meddy.co.in">clinics@meddy.co.in</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
+<script>
+// "Want Meddy to do this for you?" (6 Dec 2026, SP2-1): an anonymous count, nothing personal is sent.
+(function () {
+  var API = "https://meddy-backend-production.up.railway.app";
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".want-btn"); if (!b) return;
+    b.disabled = true;
+    fetch(API + "/public/interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic: b.getAttribute("data-topic") }) })
+      .then(function (r) { if (!r.ok) throw r; var d = document.createElement("span"); d.className = "want-done"; d.textContent = "Counted. Thanks."; b.replaceWith(d); })
+      .catch(function () { b.disabled = false; b.textContent = "Try again"; });
+  });
+})();
+</script>
 </body>
 </html>
