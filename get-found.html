@@ -4,213 +4,251 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="canonical" href="https://meddy.co.in/get-found.html">
-<title>Get found on Google: a free guide for clinics · Meddy</title>
-<meta name="description" content="A free guide for clinics: complete your Google profile and show up when patients nearby search. What it costs to hire someone, and a free Clinic Spotlight to see what to fix first.">
+<title>Fix your clinic's Google listing: a free guide · Meddy</title>
+<meta name="description" content="A free, step-by-step guide for clinics: add a booking link, write your description, reply to reviews, and show up when patients nearby search. Tick steps off as you go.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --void: #07090c; --card: rgba(255,255,255,.035); --card2: rgba(255,255,255,.06);
-  --dtx: #eef3f7; --dtx2: #9fb0bd; --dtx3: #66788a;
-  --dbd: rgba(27,133,152,.16); --dbd2: rgba(27,133,152,.32);
-  --signal: #1F95AA; --glow: #8cc8ff;
+  --void: #07090c; --t1: rgba(255,255,255,.035); --t2: rgba(255,255,255,.065); --t3: rgba(255,255,255,.1);
+  --dtx: #eef3f7; --dtx2: #9fb0bd; --dtx3: #66788a; --dbd: rgba(27,133,152,.16); --dbd2: rgba(27,133,152,.32);
+  --signal: #1F95AA; --ink: #0b1114; --paper: #f3f6f7; --paper2: #e6ecee; --miss: #b0712a; --missline: #e0a45a;
   --font: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--font); background: var(--void); color: var(--dtx); line-height: 1.55; -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(28,138,157,.10), transparent 70%); background-repeat: no-repeat; }
+body { font-family: var(--font); background: var(--void); color: var(--dtx); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 a { color: var(--signal); }
-.top { position: sticky; top: 0; z-index: 10; background: rgba(7,9,12,.86); backdrop-filter: blur(10px); padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--dbd); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 10; background: rgba(7,9,12,.92); padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
 .top img { height: 22px; display: block; }
-.top a.back { color: var(--dtx2); font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--dbd2); border-radius: 10px; padding: 8px 12px; }
-.top a.back:hover { color: #fff; border-color: var(--signal); }
-main { max-width: 1120px; margin: 0 auto; padding: 48px 16px 80px; }
-.hero { text-align: center; max-width: 680px; margin: 0 auto 26px; }
-.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--dtx3); }
-h1 { font-size: clamp(32px, 5.4vw, 48px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.08; margin: 10px 0 12px; }
-.hero p { color: var(--dtx2); font-size: 16.5px; }
+.top a.back { color: var(--dtx2); font-size: 14px; font-weight: 700; text-decoration: none; }
+.top a.back:hover { color: #fff; }
+main { max-width: 1200px; margin: 0 auto; padding: 48px 28px 96px; }
 
-/* billing toggle */
-.toggle { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 22px 0 30px; flex-wrap: wrap; }
-.seg { display: inline-flex; padding: 4px; border: 1px solid var(--dbd2); border-radius: 999px; background: var(--card); }
-.seg button { font: inherit; font-size: 14px; font-weight: 700; color: var(--dtx2); background: none; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: #fff; color: #0b1114; }
-.seg button:focus-visible, .cta:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-.save { font-size: 13px; color: var(--dtx2); }
-.save b { color: var(--dtx); }
+/* hero */
+h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; max-width: 19ch; }
+.lede { color: var(--dtx2); font-size: 18px; margin-top: 14px; max-width: 54ch; }
+.you { margin-top: 28px; background: var(--t2); border-radius: 20px; padding: 18px 22px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; max-width: 780px; }
+.you .score { font-size: 40px; font-weight: 800; letter-spacing: -.03em; color: var(--signal); line-height: 1; white-space: nowrap; }
+.you p { font-size: 15.5px; color: var(--dtx2); flex: 1; min-width: 220px; }
+.you p b { color: var(--dtx); }
+.you .go { font-weight: 800; font-size: 14.5px; color: #04201c; background: var(--signal); border-radius: 999px; padding: 11px 18px; text-decoration: none; white-space: nowrap; }
 
-/* plans */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-.plan { position: relative; background: var(--card); border: 1px solid var(--dbd); border-radius: 22px; padding: 24px 22px 22px; display: flex; flex-direction: column; }
-.plan.rec { background: var(--card2); border-color: rgba(242,246,247,.45); }
-.tag { position: absolute; top: -12px; left: 22px; font-size: 11.5px; font-weight: 800; letter-spacing: .4px; background: #fff; color: #0b1114; border-radius: 999px; padding: 4px 10px; }
-.plan h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
-.plan .for { color: var(--dtx2); font-size: 14px; margin-top: 2px; }
-.price { margin: 16px 0 2px; display: flex; align-items: baseline; gap: 6px; }
-.price b { font-size: 38px; font-weight: 800; letter-spacing: -1px; }
-.price span { color: var(--dtx2); font-size: 14px; }
-.alt { font-size: 13px; color: var(--dtx3); min-height: 20px; }
-.lead { font-size: 14.5px; color: var(--dtx2); margin: 14px 0 6px; }
-.grp { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--dtx3); margin: 14px 0 6px; }
-.grp.ai { color: var(--glow); }
-.plan ul { list-style: none; display: grid; gap: 7px; }
-.plan li { font-size: 14.5px; padding-left: 22px; position: relative; }
-.plan li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 10px; height: 6px; border-left: 2px solid var(--dtx2); border-bottom: 2px solid var(--dtx2); transform: rotate(-45deg); }
-.plan .ai + ul li::before { border-color: var(--glow); }
-.cta { margin-top: auto; display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; border-radius: 14px; padding: 13px 16px; color: #04201c; background: var(--signal); }
-.cta.ghost { background: none; color: var(--signal); border: 1px solid var(--signal); }
-.cta:hover { filter: brightness(1.08); }
-.spacer { height: 20px; }
+/* layout */
+.grid { display: grid; grid-template-columns: 380px 1fr; gap: 64px; margin-top: 72px; align-items: start; }
 
-.pilot { margin: 22px auto 0; max-width: 760px; text-align: center; font-size: 15px; color: var(--dtx2); background: var(--card); border: 1px solid var(--dbd); border-radius: 16px; padding: 14px 18px; }
-.pilot b { color: var(--dtx); }
+/* the example listing */
+.phone { position: sticky; top: 84px; background: var(--paper); color: var(--ink); border-radius: 36px; padding: 14px; box-shadow: 0 0 0 10px #151b20; }
+.ph { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 84px 84px; gap: 4px; border-radius: 22px; overflow: hidden; position: relative; }
+.ph div { background: #c9d6da; display: flex; align-items: flex-end; padding: 8px; font-size: 11px; font-weight: 700; color: #3c4d54; }
+.ph div:first-child { grid-row: span 2; background: #aebfc5; }
+.ph div:nth-child(3) { background: #d8e2e5; }
+.ph.miss div { background: #dfe5e7; color: var(--miss); }
+.li { padding: 14px 8px 6px; }
+.li h3 { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.row { font-size: 13.5px; color: #41535a; margin-top: 4px; display: flex; gap: 6px; align-items: center; }
+.row.miss { color: var(--miss); }
+.stars { color: #9a6a0e; font-weight: 700; }
+.btns { display: flex; gap: 8px; margin: 14px 0 12px; position: relative; }
+.btns span { flex: 1; text-align: center; font-size: 12.5px; font-weight: 700; padding: 9px 0; border-radius: 999px; background: var(--paper2); color: #23545e; }
+.btns span.miss, .desc.miss { background: transparent; outline: 2px dashed var(--missline); color: var(--miss); }
+.desc { font-size: 13px; color: #41535a; background: var(--paper2); border-radius: 12px; padding: 10px 12px; position: relative; }
+.rv { margin-top: 10px; font-size: 12.5px; color: #41535a; background: var(--paper2); border-radius: 12px; padding: 10px 12px; position: relative; }
+.rv i { display: block; font-style: normal; margin-top: 6px; padding-left: 10px; border-left: 3px solid var(--missline); color: var(--miss); }
+.rv.ok i { border-color: #8bb7c0; color: #23545e; }
+.pin { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--signal); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; transition: transform .15s; }
+.pin.in { position: static; width: 20px; height: 20px; font-size: 11px; }
+.pin.hot { transform: scale(1.25); box-shadow: 0 0 0 5px rgba(31,149,170,.35); }
+.legend { font-size: 12px; color: #5e6f76; margin-top: 10px; text-align: center; }
 
-section { margin-top: 64px; }
-section > h2 { font-size: clamp(24px, 3.4vw, 30px); font-weight: 800; letter-spacing: -.6px; }
-section > p.sub { color: var(--dtx2); margin-top: 6px; }
-.rows { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.row { background: var(--card); border: 1px solid var(--dbd); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-.row h3 { font-size: 16.5px; font-weight: 800; }
-.row p { font-size: 14px; color: var(--dtx2); flex: 1; }
-.row .amt { font-weight: 800; font-size: 17px; }
-.row .amt small { font-weight: 600; color: var(--dtx3); font-size: 13px; }
-.note { margin-top: 12px; font-size: 14px; color: var(--dtx2); }
-.rows.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* steps */
+.band { margin-top: 56px; scroll-margin-top: 84px; }
+.band:first-child { margin-top: 0; }
+.anchor { display: block; position: relative; top: -84px; visibility: hidden; }
+.band h2 { font-size: 28px; font-weight: 800; letter-spacing: -.025em; }
+.band .sub { color: var(--dtx2); margin-top: 4px; }
+.steps { margin-top: 18px; display: grid; gap: 6px; }
+details.st { background: var(--t1); border-radius: 16px; }
+details.st[open] { background: var(--t2); }
+details.st summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; align-items: start; }
+details.st summary::-webkit-details-marker { display: none; }
+.tick { width: 26px; height: 26px; border-radius: 8px; border: 0; background: var(--t3); cursor: pointer; position: relative; margin-top: 1px; }
+.tick[aria-pressed="true"] { background: var(--signal); }
+.tick[aria-pressed="true"]::after { content: ""; position: absolute; left: 9px; top: 4px; width: 6px; height: 12px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.st h3 { font-size: 16.5px; font-weight: 700; }
+.st.done h3 { color: var(--dtx3); text-decoration: line-through; }
+.st .why { font-size: 14.5px; color: var(--dtx2); margin-top: 2px; }
+.st .yours { display: block; font-size: 13.5px; color: var(--missline); margin-top: 4px; }
+.st .how { padding: 0 18px 18px 60px; font-size: 15px; color: var(--dtx2); }
+.st .how ol { display: grid; gap: 8px; margin-left: 18px; }
+.st .how .meddy { margin-top: 10px; font-size: 14px; color: #8cc8ff; }
+.meta { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+.mins { font-size: 13px; color: var(--dtx3); }
+.first { font-size: 12.5px; font-weight: 800; color: var(--ink); background: #fff; border-radius: 999px; padding: 3px 10px; }
+.pn { font-size: 12px; font-weight: 800; color: var(--signal); min-width: 10px; text-align: right; }
+.progress { margin-top: 12px; font-size: 14px; color: var(--dtx2); }
+.progress b { color: var(--dtx); }
 
-.custom { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; background: var(--card2); border: 1px solid var(--dbd2); border-radius: 22px; padding: 26px; align-items: start; }
-.custom p { color: var(--dtx2); margin-top: 8px; font-size: 15px; }
-.custom ul { list-style: none; display: grid; gap: 7px; margin-bottom: 18px; }
-.custom li { font-size: 14.5px; padding-left: 22px; position: relative; }
-.custom li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 10px; height: 6px; border-left: 2px solid var(--dtx2); border-bottom: 2px solid var(--dtx2); transform: rotate(-45deg); }
+.share { margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { font-weight: 800; font-size: 15px; border: 0; border-radius: 999px; padding: 13px 22px; background: var(--signal); color: #04201c; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.ghost { background: var(--t2); color: var(--dtx); }
+.btn[disabled] { opacity: .6; cursor: default; }
+.want { margin-top: 24px; background: var(--t2); border-radius: 20px; padding: 22px; }
+.want b { font-size: 18px; }
+.want p { color: var(--dtx2); margin: 6px 0 14px; max-width: 56ch; }
+.want-done { font-weight: 800; color: var(--signal); }
 
-.faq { margin-top: 16px; display: grid; gap: 10px; max-width: 820px; }
-details { background: var(--card); border: 1px solid var(--dbd); border-radius: 16px; padding: 0 18px; }
-summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 16px; padding: 16px 28px 16px 0; position: relative; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; position: absolute; right: 0; top: 13px; font-size: 22px; color: var(--dtx2); }
-details[open] summary::after { content: "–"; }
-details p { color: var(--dtx2); font-size: 15px; padding: 0 0 16px; }
-
-.fine { margin-top: 40px; font-size: 13px; color: var(--dtx3); text-align: center; }
-footer { border-top: 1px solid var(--dbd); margin-top: 40px; padding: 18px 16px; font-size: 13px; color: var(--dtx3); display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-footer a { color: var(--dtx2); }
-
-@media (max-width: 960px) {
-  .plans, .rows, .rows.five { grid-template-columns: 1fr; }
-  .plans { max-width: 520px; margin: 0 auto; gap: 24px; }
-  .custom { grid-template-columns: 1fr; }
-}
-@media (max-width: 960px) and (min-width: 600px) { .rows, .rows.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-.hero { text-align: left; margin: 0 0 8px; max-width: 760px; }
-.hero h1 { margin-top: 0; }
-.st { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center; margin-top: 96px; }
-.st.flip { grid-template-columns: 7fr 5fr; }
-.st.flip .tx { order: 2; }
-.st h2 { font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-.st p { color: var(--dtx2); font-size: 16.5px; margin-top: 10px; max-width: 46ch; }
-.st .plan-in { margin-top: 14px; font-size: 13.5px; font-weight: 700; color: var(--dtx); background: var(--card2); border-radius: 999px; padding: 6px 12px; display: inline-block; }
-.shot { border-radius: 16px; overflow: hidden; background: #0b1114; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
-.shot img { display: block; width: 100%; height: auto; }
-.chat { max-width: 340px; margin: 0 auto; border-radius: 28px; background: #0b1418; padding: 0 0 16px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); font-size: 14.5px; }
-.chat .bar { background: #12262a; padding: 12px 16px; font-weight: 700; }
-.chat .bar small { display: block; font-weight: 500; color: var(--dtx3); font-size: 12px; }
-.msg { margin: 10px 14px 0; padding: 9px 12px; border-radius: 12px; max-width: 82%; line-height: 1.4; }
-.msg.in { background: #1c2a2f; }
-.msg.out { background: #1f5a4f; margin-left: auto; }
-.btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 14px 0; }
-.btns span { border: 1px solid var(--dbd2); color: var(--signal); border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: 13.5px; }
-.also { margin-top: 96px; padding: 26px; border-radius: 22px; background: var(--card2); }
-.also h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
-.also p { color: var(--dtx2); margin-top: 8px; }
-.end { margin-top: 64px; display: flex; gap: 14px; flex-wrap: wrap; }
-.end .cta { margin: 0; padding: 13px 22px; }
-.svc { margin-top: 40px; display: grid; gap: 14px; }
-.sv { display: grid; grid-template-columns: 280px 1fr 170px; gap: 24px; align-items: start; padding: 24px; border-radius: 22px; background: var(--card); }
-.sv:nth-child(even) { background: var(--card2); }
-.sv h2 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+/* cost + websites */
+section.more { margin-top: 120px; }
+section.more > h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; letter-spacing: -.03em; }
+section.more > p.sub { color: var(--dtx2); margin-top: 6px; max-width: 60ch; }
+.cost { margin-top: 18px; max-width: 820px; width: 100%; border-collapse: collapse; font-size: 15px; }
+.cost th, .cost td { text-align: left; padding: 12px 10px 12px 0; vertical-align: top; }
+.cost th { font-size: 13px; color: var(--dtx3); font-weight: 700; }
+.cost tr + tr td, .cost tbody tr:first-child td { box-shadow: 0 -1px 0 var(--t2); }
+.cost td.n { white-space: nowrap; font-weight: 800; }
+.cost td a { color: var(--dtx2); font-size: 13.5px; }
+.note { margin-top: 12px; font-size: 14.5px; color: var(--dtx2); }
+.svc { margin-top: 24px; display: grid; gap: 14px; }
+.sv { display: grid; grid-template-columns: 280px 1fr 170px; gap: 24px; align-items: start; padding: 24px; border-radius: 22px; background: var(--t1); }
+.sv:nth-child(even) { background: var(--t2); }
+.sv h3 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
 .sv .when { font-size: 13.5px; color: var(--dtx2); margin-top: 4px; }
 .sv ul { list-style: none; display: grid; gap: 7px; }
 .sv li { font-size: 15px; padding-left: 22px; position: relative; }
 .sv li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 10px; height: 6px; border-left: 2px solid var(--signal); border-bottom: 2px solid var(--signal); transform: rotate(-45deg); }
 .sv .amt { text-align: right; font-weight: 800; font-size: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sv .amt small { font-size: 13px; color: var(--dtx2); font-weight: 600; }
-@media (max-width: 860px) {
-  .st, .st.flip { grid-template-columns: 1fr; gap: 20px; margin-top: 64px; }
-  .st.flip .tx { order: 0; }
-  .sv { grid-template-columns: 1fr; gap: 12px; } .sv .amt { text-align: left; }
-}
+.end { margin-top: 64px; display: flex; gap: 14px; flex-wrap: wrap; }
+.fine { margin-top: 40px; font-size: 13px; color: var(--dtx3); text-align: center; }
+footer { margin-top: 40px; padding: 18px 16px; font-size: 13px; color: var(--dtx3); display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; box-shadow: 0 -1px 0 var(--t2); }
+footer a { color: var(--dtx2); }
 
-/* guide (6 Dec 2026) */
-.guide { margin-top: 64px; scroll-margin-top: 80px; }
-.guide .eyebrow { margin-bottom: 6px; }
-.guide > h2 { font-size: clamp(24px, 3.4vw, 30px); font-weight: 800; letter-spacing: -.6px; }
-.guide > p.sub { color: var(--dtx2); margin-top: 6px; max-width: 62ch; }
-ol.steps { list-style: none; counter-reset: st; margin-top: 20px; display: grid; gap: 10px; max-width: 820px; }
-ol.steps li { counter-increment: st; position: relative; background: var(--card); border: 1px solid var(--dbd); border-radius: 16px; padding: 16px 18px 16px 58px; font-size: 15.5px; color: var(--dtx2); }
-ol.steps li::before { content: counter(st); position: absolute; left: 18px; top: 15px; width: 26px; height: 26px; border-radius: 50%; background: var(--card2); color: var(--dtx); font-weight: 800; font-size: 13.5px; display: grid; place-items: center; }
-ol.steps li b { color: var(--dtx); }
-ol.steps li .meddy { display: block; margin-top: 6px; font-size: 13.5px; color: var(--glow); }
-.want { margin-top: 16px; max-width: 820px; background: var(--card2); border: 1px solid var(--dbd2); border-radius: 16px; padding: 16px 18px; }
-.want b { font-size: 16px; }
-.want p { color: var(--dtx2); font-size: 15px; margin: 4px 0 12px; }
-.want-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.want-btn { font: inherit; font-weight: 800; font-size: 14.5px; color: #04201c; background: var(--signal); border: 0; border-radius: 12px; padding: 10px 16px; cursor: pointer; }
-.want-btn[disabled] { opacity: .6; cursor: default; }
-.want-done { font-weight: 800; color: var(--signal); }
-.cost { margin-top: 18px; max-width: 820px; width: 100%; border-collapse: collapse; font-size: 15px; }
-.cost th, .cost td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--dbd); vertical-align: top; }
-.cost th { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--dtx3); font-weight: 700; }
-.cost td.n { white-space: nowrap; font-weight: 800; }
-.cost td a { color: var(--dtx2); font-size: 13.5px; }
-.meddy-note { margin-top: 20px; max-width: 820px; font-size: 15px; color: var(--dtx2); border-left: 3px solid var(--signal); padding: 6px 0 6px 14px; }
-.meddy-note b { color: var(--dtx); }
+@media (max-width: 900px) {
+  main { padding: 28px 18px 72px; }
+  .grid { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
+  .phone { position: static; max-width: 360px; margin: 0 auto; width: 100%; }
+  .mins { display: none; }
+  details.st:not([open]) .why { display: none; }   /* phones: one line per step until opened */
+  details.st summary { padding: 14px 16px; }
+  .st .how { padding-left: 18px; }
+  .sv { grid-template-columns: 1fr; gap: 12px; } .sv .amt { text-align: left; }
+  section.more { margin-top: 80px; }
+}
+@media print {
+  :root { --dtx: #000; --dtx2: #222; --dtx3: #555; }
+  body { background: #fff; color: #000; }
+  .top, .phone, .share, .want, .you .go, section.more, .end, .fine, footer { display: none !important; }
+  .grid { display: block; margin-top: 16px; }
+  details.st, details.st[open] { background: none; border: 1px solid #bbb; break-inside: avoid; }
+  .tick { border: 1.5px solid #000; background: #fff; }
+  .first { border: 1px solid #000; }
+}
+@media (prefers-reduced-motion: reduce) { .pin { transition: none; } }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="top"><a href="/" aria-label="Meddy home"><img src="/meddy-logo-light.png" alt="Meddy"></a><a class="back" href="/#clinics">← For clinics</a></header>
 <main>
-  <div class="hero">
-    <h1>Patients can't choose a clinic they can't find.</h1>
-    <p>Two free guides to fix your Google presence yourself. Get the free Clinic Spotlight first to see which one your clinic needs.</p>
+  <h1>Fix your Google listing, one part at a time.</h1>
+  <p class="lede">Each numbered part of the example listing matches a step. Tick steps off as you go, or send the list to whoever runs your front desk.</p>
+
+  <!-- Without a Spotlight link: an invitation. With one (?t=…): the clinic's own score and where to start. -->
+  <div class="you" id="you">
+    <div class="score">? of 8</div>
+    <p><b>Want your own score?</b> A free Clinic Spotlight checks your listing against clinics nearby and marks the steps to do first.</p>
+    <a class="go" href="/#spotlight">Get your free Clinic Spotlight →</a>
   </div>
-  <p class="meddy-note"><b>Already on a Meddy plan?</b> We set up your Google profile at your setup visit.</p>
 
-  <section class="guide" id="profile" aria-labelledby="g1">
-    <div class="eyebrow">Guide 1 · about 2 hours, then 15 minutes a week</div>
-    <h2 id="g1">Complete your Google profile</h2>
-    <p class="sub">Your Google profile is the first thing a patient sees when they search for you. Fill in all of it.</p>
-    <ol class="steps">
-      <li><b>Claim and verify it.</b> Search your clinic on Google Maps and tap “Own this business?”, or add it at business.google.com. Google usually asks for a short video: the signboard outside, the street, and proof inside that you run the clinic, such as your registration certificate. Google takes about 5 working days to review it.</li>
-      <li><b>Pick the right categories.</b> Set your main specialty as the primary category, worded the way patients search, such as “Dermatologist”. Add 2 to 4 more for services you offer. Check what the top 3 clinics near you use.</li>
-      <li><b>Fill in every field.</b> Hours, including holidays. A phone number someone answers. Your website and a booking link (a WhatsApp link works). A description of up to 750 characters: who you treat, what you treat, your doctors’ qualifications and the languages you speak. Then add your services.</li>
-      <li><b>Add 10 or more photos.</b> The front with the signboard, reception, the waiting area, each doctor and the consultation room. Take them on a phone in daylight, and keep patients out of the frame.</li>
-      <li><b>Reply to every review within 2 days.</b> Thank the patient. Leave out their condition and treatment, even if they mentioned it. For a complaint, apologise and give a number to call.</li>
-      <li><b>Ask every patient for a review.</b> Ask the same way after each visit. Google doesn’t allow gifts or discounts for reviews, or asking only the patients you expect to be happy.<span class="meddy">Meddy’s Growth plan sends this request on WhatsApp after each visit.</span></li>
-      <li><b>Post once a week, check once a month.</b> Share a timing change, a health camp or the answer to a common question. Each month, look for edits that Google or the public made to your profile, and accept or reject them.</li>
-    </ol>
-    <div class="want"><b>Want Meddy to do this for you?</b><p>We’re building Meddy to run your whole clinic. If enough clinics ask, we’ll consider adding this to the plan.</p><div class="want-row"><button type="button" class="want-btn" data-topic="gbp_incomplete">Count me in</button></div></div>
-  </section>
+  <span id="profile" class="anchor"></span>
+  <div class="grid">
+    <aside class="phone" aria-label="Example clinic listing" id="listing">
+      <div class="ph" data-part="photos"><div>Front, with signboard</div><div>Reception</div><div>Doctor</div><span class="pin" data-pin="5" style="right:8px;top:8px">5</span></div>
+      <div class="li">
+        <h3 id="lname">Sunrise Skin Clinic</h3>
+        <div class="row"><span class="stars" id="lrating">4.6 ★</span> <span id="lcount">128 reviews</span></div>
+        <div class="row" data-part="categories"><span id="lcat">Dermatologist · Anna Nagar</span> <span class="pin in" data-pin="4">4</span></div>
+        <div class="row" data-part="details"><span id="lhours">Open · Closes 8:30 pm</span> <span class="pin in" data-pin="6">6</span></div>
+        <div class="btns"><span>Call</span><span>Directions</span><span class="miss" data-part="booking">Book</span><span class="pin" data-pin="1" style="right:-6px;top:-12px">1</span></div>
+        <div class="desc miss" data-part="description">No description yet<span class="pin" data-pin="2" style="right:-8px;top:-10px">2</span></div>
+        <div class="rv" data-part="replies">★★★★★ “Doctor explained everything clearly.”<i>No reply from the clinic</i><span class="pin" data-pin="3" style="right:-8px;top:-10px">3</span></div>
+      </div>
+      <p class="legend" id="legend">Example clinic. Dashed parts are missing.</p>
+    </aside>
 
-  <section class="guide" id="nearby" aria-labelledby="g2">
-    <div class="eyebrow">Guide 2 · about half a day, then 30 minutes a month</div>
-    <h2 id="g2">Show up when patients nearby search</h2>
-    <p class="sub">Google ranks clinics nearby on how well your details match the search, on distance, and on how well known you are, which includes your reviews. You control the first and the last.</p>
-    <ol class="steps">
-      <li><b>Use the same details everywhere.</b> Write your name, address, phone and hours the same way on Google, Practo, Justdial, Lybrate, your website and your WhatsApp profile. Keep them in one note and copy from it.</li>
-      <li><b>Remove duplicate listings.</b> Search your clinic name and phone number on Google Maps. If a second listing shows up, open it, tap “Suggest an edit”, then “Close or remove”, and mark it as a duplicate.</li>
-      <li><b>Update Practo and Justdial.</b> Log in to each one, match the details in your note, and add your timings and photos.</li>
-      <li><b>Give each main treatment its own web page.</b> Name it the way patients search, such as “Acne treatment in Anna Nagar”. Put a 2-line answer at the top, then the doctor’s name and qualification, timings and a booking link.</li>
-      <li><b>Make your website quick on a phone.</b> Test it at pagespeed.web.dev and aim for under 3 seconds. Put a tap-to-call button and your address on every page.</li>
-      <li><b>Tell Google and Bing about your site.</b> Verify it in Google Search Console and Bing Webmaster Tools, and submit your sitemap. Your web developer can do this in about 15 minutes.</li>
-      <li><b>Check your position each month.</b> Search your specialty and area on your phone, once at the clinic and once from 2 km away, and note where you appear. A free Clinic Spotlight does this for you.</li>
-    </ol>
-    <div class="want"><b>Want Meddy to do this for you?</b><p>We’re building Meddy to run your whole clinic. If enough clinics ask, we’ll consider adding this to the plan.</p><div class="want-row"><button type="button" class="want-btn" data-topic="low_visibility">Count me in</button></div></div>
-  </section>
+    <div>
+      <section class="band" id="today">
+        <h2>Today</h2><p class="sub">Four fixes, under 15 minutes each.</p>
+        <div class="steps">
+          <details class="st" data-id="booking" data-pin="1" open><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Add a booking link</h3><p class="why">A patient who finds you at 10 pm can book then, instead of calling tomorrow.</p></div><span class="meta"><span class="mins">5 min</span><span class="pn">1</span></span></summary>
+            <div class="how"><ol><li>Open your listing on Google Maps and tap Edit profile.</li><li>Under Contact, paste your booking link. A WhatsApp link works.</li><li>Save. Google shows a Book button within a day or two.</li></ol></div></details>
+          <details class="st" data-id="description" data-pin="2"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Write your description</h3><p class="why">Who you treat, what you treat, your doctors and the languages you speak.</p></div><span class="meta"><span class="mins">15 min</span><span class="pn">2</span></span></summary>
+            <div class="how"><ol><li>Edit profile → About → Description. You have up to 750 characters.</li><li>Lead with your specialty and area: “Skin and hair clinic in Anna Nagar.”</li><li>Add each doctor's name and qualification, your languages, and what you treat most.</li></ol></div></details>
+          <details class="st" data-id="replies" data-pin="3"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Reply to your reviews</h3><p class="why">Patients read the replies as much as the reviews.</p></div><span class="meta"><span class="mins">10 min</span><span class="pn">3</span></span></summary>
+            <div class="how"><ol><li>Open Reviews on your listing and reply to each one, newest first.</li><li>Thank the patient. Leave out their condition and treatment, even if they mentioned it.</li><li>For a complaint, apologise and give a number to call. Keep the rest off Google.</li></ol><p>From now on, reply within 2 days.</p></div></details>
+          <details class="st" data-id="details" data-pin="6"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Check hours, phone and website</h3><p class="why">A wrong number or old timing sends patients to the next clinic.</p></div><span class="meta"><span class="mins">10 min</span><span class="pn">6</span></span></summary>
+            <div class="how"><ol><li>Set your hours, including lunch breaks and holidays.</li><li>Use a phone number someone answers in clinic hours.</li><li>Add your website, and details such as languages, wheelchair access and payment methods.</li></ol></div></details>
+        </div>
+      </section>
 
-  <section class="guide" id="cost" aria-labelledby="g3">
-    <h2 id="g3">What it costs to hire someone</h2>
+      <span id="nearby" class="anchor"></span>
+      <section class="band" id="week">
+        <h2>This week</h2><p class="sub">About two hours in all.</p>
+        <div class="steps">
+          <details class="st" data-id="verify"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Claim and verify your listing</h3><p class="why">Skip this if you can already edit your listing.</p></div><span class="meta"><span class="mins">20 min</span><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Search your clinic on Google Maps and tap “Own this business?”, or add it at business.google.com.</li><li>Google usually asks for a short video: the signboard outside, the street, and proof inside that you run the clinic, such as your registration certificate.</li><li>Google takes about 5 working days to review it.</li></ol></div></details>
+          <details class="st" data-id="categories" data-pin="4"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Pick the right categories</h3><p class="why">Your specialty, worded the way patients search.</p></div><span class="meta"><span class="mins">15 min</span><span class="pn">4</span></span></summary>
+            <div class="how"><ol><li>Set your main specialty as the primary category, such as “Dermatologist”.</li><li>Add 2 to 4 more for services you offer.</li><li>Check what the top 3 clinics near you use.</li></ol></div></details>
+          <details class="st" data-id="photos" data-pin="5"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Add 10 or more photos</h3><p class="why">Patients want to see the place before they walk in.</p></div><span class="meta"><span class="mins">30 min</span><span class="pn">5</span></span></summary>
+            <div class="how"><ol><li>Take them on a phone in daylight: the front with the signboard, reception, the waiting area, each doctor, the consultation room.</li><li>Keep patients out of the frame.</li><li>Upload them under Photos on your listing.</li></ol></div></details>
+          <details class="st" data-id="same"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Use the same details everywhere</h3><p class="why">One name, address, phone and hours on every site that lists you.</p></div><span class="meta"><span class="mins">20 min</span><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Write your details once in a note on your phone.</li><li>Copy from that note into Google, Practo, Justdial, Lybrate, your website and your WhatsApp profile.</li></ol></div></details>
+          <details class="st" data-id="duplicates"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Remove duplicate listings</h3><p class="why">Two listings split your reviews and confuse patients.</p></div><span class="meta"><span class="mins">10 min</span><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Search your clinic name and phone number on Google Maps.</li><li>If a second listing shows up, open it, tap “Suggest an edit”, then “Close or remove”, and mark it as a duplicate.</li></ol></div></details>
+          <details class="st" data-id="practo"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Update Practo and Justdial</h3><p class="why">Patients check these too, and Google reads them.</p></div><span class="meta"><span class="mins">30 min</span><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Log in to each one and match the details in your note.</li><li>Add your timings and photos.</li></ol></div></details>
+        </div>
+      </section>
+
+      <section class="band" id="monthly">
+        <h2>Every week and month</h2><p class="sub">About 15 minutes a week keeps the listing fresh.</p>
+        <div class="steps">
+          <details class="st" data-id="ask"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Ask every patient for a review</h3><p class="why">A steady trickle of new reviews beats a burst once a year.</p></div><span class="meta"><span class="mins">daily</span><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Ask the same way after each visit, with a link they can tap.</li><li>Google doesn't allow gifts or discounts for reviews, or asking only the patients you expect to be happy.</li></ol><p class="meddy">Meddy's Growth plan sends this request on WhatsApp after each visit.</p></div></details>
+          <details class="st" data-id="post"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Post an update</h3><p class="why">A timing change, a health camp, or the answer to a common question.</p></div><span class="meta"><span class="mins">weekly</span><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>On your listing, tap Add update.</li><li>Keep it short, with one photo.</li></ol></div></details>
+          <details class="st" data-id="edits"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Check edits to your listing</h3><p class="why">Google and the public can suggest changes to your details.</p></div><span class="meta"><span class="mins">monthly</span><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Open your listing and look for updates from Google.</li><li>Accept what's right, reject what's wrong.</li></ol></div></details>
+          <details class="st" data-id="position"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Check where you appear nearby</h3><p class="why">Know your place before and after the work.</p></div><span class="meta"><span class="mins">monthly</span><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Search your specialty and area on your phone, once at the clinic and once from 2 km away.</li><li>Note where you appear. A free Clinic Spotlight does this for you.</li></ol></div></details>
+        </div>
+      </section>
+
+      <section class="band" id="website">
+        <h2>With your web developer</h2><p class="sub">An afternoon of their time.</p>
+        <div class="steps">
+          <details class="st" data-id="pages"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>One web page per main treatment</h3><p class="why">Each page is another way for a patient to find you.</p></div><span class="meta"><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Name it the way patients search, such as “Acne treatment in Anna Nagar”.</li><li>Put a 2-line answer at the top, then the doctor's name and qualification, timings and a booking link.</li></ol></div></details>
+          <details class="st" data-id="speed"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Make the website quick on a phone</h3><p class="why">Many patients leave a page that takes more than 3 seconds.</p></div><span class="meta"><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Test it at pagespeed.web.dev.</li><li>Put a tap-to-call button and your address on every page.</li></ol></div></details>
+          <details class="st" data-id="console"><summary><button type="button" class="tick" aria-pressed="false" aria-label="Done"></button><div><h3>Tell Google and Bing about your site</h3><p class="why">About 15 minutes for your developer.</p></div><span class="meta"><span class="pn"></span></span></summary>
+            <div class="how"><ol><li>Verify the site in Google Search Console and Bing Webmaster Tools.</li><li>Submit your sitemap in both.</li></ol></div></details>
+        </div>
+      </section>
+
+      <p class="progress" id="progress" aria-live="polite"></p>
+      <div class="share">
+        <a class="btn" id="wa" href="https://wa.me/?text=" target="_blank" rel="noopener">Send to my staff on WhatsApp</a>
+        <button type="button" class="btn ghost" id="print">Print the checklist</button>
+      </div>
+      <div class="want"><b>Want Meddy to do this for you?</b><p>We’re building Meddy to run your whole clinic. If enough clinics ask, we’ll consider adding this to the plan.</p><button type="button" class="btn" id="vote">Count me in</button></div>
+    </div>
+  </div>
+
+  <section class="more" id="cost" aria-labelledby="c1">
+    <h2 id="c1">What it costs to hire someone</h2>
     <p class="sub">Prices we found published online in December 2026, per clinic.</p>
     <table class="cost">
       <thead><tr><th>Work</th><th>Price</th><th>Source</th></tr></thead>
@@ -221,31 +259,141 @@ ol.steps li .meddy { display: block; margin-top: 6px; font-size: 13.5px; color: 
       </tbody>
     </table>
     <p class="note">Walk away from anyone who promises you the #1 spot. Google decides the ranking, and no agency controls it.</p>
+    <p class="note">Already on a Meddy plan? We set up your Google profile at your setup visit.</p>
   </section>
 
-  <section class="guide" id="websites" aria-labelledby="g4">
-    <h2 id="g4">Websites we build</h2>
+  <section class="more" id="websites" aria-labelledby="w1">
+    <h2 id="w1">Websites we build</h2>
     <p class="sub">Meddy builds clinic websites with WhatsApp booking. We quote after your free Spotlight.</p>
     <div class="svc">
-      <article class="sv"><div><h2>Website revamp</h2><div class="when">When you have a site that’s slow or hard to book from</div></div><ul><li>Your current site rebuilt to load fast on phones</li><li>One tap to call, message or book</li><li>Final price agreed after we see your site</li></ul><div class="amt"><small>from</small> ₹14,999</div></article>
-      <article class="sv"><div><h2>New website</h2><div class="when">When you have no site</div></div><ul><li>A new site for your clinic</li><li>WhatsApp booking on every page</li><li>Final price agreed once the pages are settled</li></ul><div class="amt"><small>from</small> ₹24,999</div></article>
+      <article class="sv"><div><h3>Website revamp</h3><div class="when">When you have a site that’s slow or hard to book from</div></div><ul><li>Your current site rebuilt to load fast on phones</li><li>One tap to call, message or book</li><li>Final price agreed after we see your site</li></ul><div class="amt"><small>from</small> ₹14,999</div></article>
+      <article class="sv"><div><h3>New website</h3><div class="when">When you have no site</div></div><ul><li>A new site for your clinic</li><li>WhatsApp booking on every page</li><li>Final price agreed once the pages are settled</li></ul><div class="amt"><small>from</small> ₹24,999</div></article>
     </div>
   </section>
 
-  <div class="end"><a class="cta" href="/#spotlight">Get your free Clinic Spotlight</a><a class="cta ghost" href="/pricing.html">See monthly plans</a></div>
+  <div class="end"><a class="btn" href="/#spotlight">Get your free Clinic Spotlight</a><a class="btn ghost" href="/pricing.html">See monthly plans</a></div>
   <p class="fine">Website prices per clinic in Indian rupees, plus GST.</p>
-
 </main>
 <footer><span>© 2026 Viyuha Technologies</span><a href="/pricing.html">Pricing for clinics</a><a href="mailto:clinics@meddy.co.in">clinics@meddy.co.in</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
+
 <script>
-// "Want Meddy to do this for you?" (6 Dec 2026, SP2-1): an anonymous count, nothing personal is sent.
 (function () {
   var API = "https://meddy-backend-production.up.railway.app";
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".want-btn"); if (!b) return;
-    b.disabled = true;
-    fetch(API + "/public/interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic: b.getAttribute("data-topic") }) })
-      .then(function (r) { if (!r.ok) throw r; var d = document.createElement("span"); d.className = "want-done"; d.textContent = "Counted. Thanks."; b.replaceWith(d); })
+  var KEY = "meddy_guide_ticks_v1";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var steps = all("details.st");
+
+  // ---- tick boxes, kept on this device only ----
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function paint() {
+    var n = 0;
+    steps.forEach(function (d) {
+      var on = !!done[d.getAttribute("data-id")]; if (on) n++;
+      d.classList.toggle("done", on);
+      d.querySelector(".tick").setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("#progress").innerHTML = n ? "<b>" + n + " of " + steps.length + "</b> steps done on this phone." : "";
+  }
+  steps.forEach(function (d) {
+    d.querySelector(".tick").addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var id = d.getAttribute("data-id"); done[id] = !done[id]; if (!done[id]) delete done[id]; save(); paint();
+    });
+    // one step open at a time; light up its part of the listing
+    d.addEventListener("toggle", function () {
+      if (d.open) steps.forEach(function (o) { if (o !== d) o.open = false; });
+      all(".pin").forEach(function (p) { p.classList.remove("hot"); });
+      var open = steps.filter(function (o) { return o.open; })[0], pin = open && open.getAttribute("data-pin");
+      if (pin) { var p = $('.pin[data-pin="' + pin + '"]'); if (p) p.classList.add("hot"); }
+    });
+  });
+  paint();
+  var first = steps.filter(function (o) { return o.open; })[0]; if (first) first.dispatchEvent(new Event("toggle"));
+
+  // ---- share and print ----
+  $("#wa").href = "https://wa.me/?text=" + encodeURIComponent("Google listing checklist for our clinic, step by step: https://meddy.co.in/get-found.html");
+  $("#print").addEventListener("click", function () { steps.forEach(function (d) { d.open = true; }); window.print(); });
+
+  // ---- Spotlight link (?t=…): this clinic's own score and where to start ----
+  var token = new URLSearchParams(location.search).get("t");
+  if (token && /^[A-Za-z0-9_\-]{20,64}$/.test(token)) {
+    history.replaceState(null, "", location.pathname + location.hash);   // keep the code out of copied links
+  } else { token = null; }
+
+  // What each Spotlight finding means here: step id, the part of the listing, why it's flagged.
+  var PROFILE = { "the listing isn't claimed": "verify", "no description": "description", "no extra categories": "categories",
+    "no opening hours": "details", "no phone number": "details", "no website link": "details", "no booking link": "booking",
+    "few details (languages, accessibility, payments)": "details" };
+  var TITLE = {}; steps.forEach(function (d) { TITLE[d.getAttribute("data-id")] = d.querySelector("h3").textContent; });
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function personalise(p) {
+    var gbp = ((p.audit || {}).tier1_gbp) || {}, prof = gbp.google_profile || {}, flags = {};
+    function flag(id, why) { if (!flags[id]) flags[id] = why; }
+    (prof.missing || []).forEach(function (m) { if (PROFILE[m]) flag(PROFILE[m], "Your Spotlight: " + m + "."); });
+    var ph = gbp.photos || {}; if (ph.count != null && ph.count < 10) flag("photos", "Your Spotlight: " + ph.count + " photos on your listing.");
+    var rr = gbp.review_replies || {}; if (rr.sample && rr.share != null && rr.share < .5) flag("replies", "Your Spotlight: you replied to " + (rr.answered || 0) + " of your " + rr.sample + " newest reviews.");
+    var pc = gbp.primary_category || {}; if (pc.mismatch) flag("categories", "Your Spotlight: your main category is “" + pc.value + "”.");
+    var dup = gbp.duplicate_listings || {}; if (dup.value > 0) flag("duplicates", "Your Spotlight: " + dup.value + " possible duplicate listing" + (dup.value > 1 ? "s" : "") + ".");
+    var ranks = ((p.audit || {}).tier3_rankings) || {};
+    Object.keys(ranks).forEach(function (k) { if (ranks[k] && ranks[k].position == null && ranks[k].evidence === "flag") flag("position", "Your Spotlight: you don't appear in the top results for “" + k + "”."); });
+
+    // mark and lift the flagged steps; open the first one
+    all(".band .steps").forEach(function (list) {
+      all("details.st", list).filter(function (d) { return flags[d.getAttribute("data-id")]; }).reverse().forEach(function (d) { list.insertBefore(d, list.firstChild); });
+    });
+    steps.forEach(function (d) {
+      var id = d.getAttribute("data-id"), meta = d.querySelector(".meta"), why = d.querySelector(".why");
+      if (!flags[id]) return;
+      var tag = document.createElement("span"); tag.className = "first"; tag.textContent = "Do first"; meta.insertBefore(tag, meta.firstChild);
+      var y = document.createElement("span"); y.className = "yours"; y.textContent = flags[id]; why.parentNode.appendChild(y);
+    });
+    steps.forEach(function (d) { d.open = false; });
+    var top = steps.filter(function (d) { return flags[d.getAttribute("data-id")]; })
+                   .sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; })[0];
+    if (top) { top.open = true; top.dispatchEvent(new Event("toggle")); }
+
+    // the listing shows this clinic, with its own gaps dashed
+    var c = p.clinic || {}, rv = ((gbp.rating_and_reviews || {}).value) || {};
+    if (c.clinic_name) $("#lname").textContent = c.clinic_name;
+    if (rv.rating != null) $("#lrating").textContent = rv.rating + " ★";
+    if (rv.review_count != null) $("#lcount").textContent = rv.review_count + " reviews";
+    $("#lcat").textContent = (pc.value || c.specialty || "") + (c.sublocality ? " · " + c.sublocality : "");
+    var part = function (n) { return $('[data-part="' + n + '"]'); };
+    part("booking").classList.toggle("miss", !!flags.booking);
+    var desc = part("description"); desc.classList.toggle("miss", !!flags.description);
+    desc.firstChild.textContent = flags.description ? "No description yet" : "Description added";
+    part("photos").classList.toggle("miss", !!flags.photos);
+    part("details").classList.toggle("miss", !!flags.details);
+    part("categories").classList.toggle("miss", !!flags.categories);
+    var rvEl = part("replies"); rvEl.classList.toggle("ok", !flags.replies);
+    rvEl.querySelector("i").textContent = flags.replies ? "No reply from the clinic" : "Replied by the clinic";
+    $("#legend").textContent = "Your listing, as your Spotlight found it. Dashed parts need work.";
+
+    var when = p.prepared_at ? new Date(p.prepared_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "";
+    var score = prof.value || (prof.score != null ? prof.score + " of " + (prof.out_of || 8) : "");
+    var start = all("details.st").filter(function (d) { return flags[d.getAttribute("data-id")]; }).slice(0, 3).map(function (d) { return TITLE[d.getAttribute("data-id")]; });
+    $("#you").innerHTML = (score ? '<div class="score">' + esc(score) + "</div>" : "") +
+      "<p><b>" + esc(c.clinic_name || "Your clinic") + ", from your Spotlight" + (when ? " on " + esc(when) : "") + ".</b><br>" +
+      (start.length ? "Start with: " + esc(start.join(", ").toLowerCase()) + "." : "Your listing is in good shape. Keep the monthly steps going.") + "</p>";
+  }
+
+  if (token) {
+    fetch(API + "/p/" + encodeURIComponent(token))
+      .then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (d) { personalise((d && d.proposal) || {}); })
+      .catch(function () { /* the general guide stays as it is */ });
+  }
+
+  // ---- "Want Meddy to do this for you?" ----
+  $("#vote").addEventListener("click", function () {
+    var b = this; b.disabled = true;
+    var body = { topic: "gbp_incomplete" }; if (token) body.token = token;
+    fetch(API + "/public/interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw r; var s = document.createElement("span"); s.className = "want-done"; s.textContent = "Counted. Thanks."; b.replaceWith(s); })
       .catch(function () { b.disabled = false; b.textContent = "Try again"; });
   });
 })();
