@@ -805,17 +805,33 @@ body.live .led-p{animation-delay:0s,4s}
 .soon-t{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#9FC4FF;border:1px solid rgba(159,196,255,.35);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:1px}
 .pl .hw-a{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--dtx3);padding:0;border:0;background:none}
 @media (max-width:820px){.pl{grid-template-columns:1fr;gap:16px}.pl:nth-child(even) .hw-media{order:0}.pl-two{grid-template-columns:1fr}}
-.pl-phones{position:relative;margin:0;display:flex;justify-content:center;align-items:flex-start;min-height:360px}
+.pl-phones{position:relative;margin:0;display:flex;justify-content:center;align-items:flex-start;min-height:360px;padding:26px 0 34px}
 .pp-app{position:relative;width:min(52%,250px)}
 .pp-app img{width:100%;display:block;border-radius:26px;border:1px solid rgba(159,196,255,.3);box-shadow:0 24px 60px -24px rgba(111,159,232,.5)}
 .pp-wa{position:absolute;right:2%;bottom:6%;width:min(48%,240px);padding:12px 14px 14px;border-radius:14px;background:#1F2A30;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px -18px rgba(0,0,0,.8);font-size:13px;line-height:1.45}
 .pp-wa .wa-h{font-size:12px;font-weight:700;color:#7FD8C8;margin-bottom:4px}.pp-wa p{margin:0;color:#E6ECEF}
 .pp-wa .wa-b{margin-top:8px;text-align:center;padding:7px;border-radius:8px;background:#26363D;color:#7FD8FF;font-weight:600}
 .pl-phones .st{position:absolute;left:50%;transform:translateX(-50%);bottom:-28px;white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
-.pp-wa .st{bottom:auto;top:-26px}
+.pp-wa .st{bottom:auto;top:-26px;left:auto;right:0;transform:none}
 .st.soon{color:#9FC4FF;border:1px solid rgba(159,196,255,.35)}.st.live{color:var(--signal);border:1px solid rgba(31,149,170,.5)}
 .lang-note{display:block;margin-top:6px;font-size:12px;color:var(--dtx3)}
 @media (max-width:820px){.pl-phones{min-height:0;padding-bottom:34px}.pp-wa{right:0}}
+/* menu: centred */
+.split .half{align-items:center;text-align:center}
+.split .half p{margin-left:auto;margin-right:auto}
+.split .half .qlinks{justify-content:center}
+.split .half .door{align-self:center}
+.split .half .peek{align-self:stretch;display:flex;justify-content:center}
+.peek.phones{position:relative}
+.peek.phones img{position:absolute;top:0;width:min(30%,200px);border-radius:26px;border:1px solid rgba(159,196,255,.3);opacity:.55;box-shadow:0 -20px 60px -20px rgba(111,159,232,.4);transition:opacity .35s,transform .35s}
+.peek.phones .ph-c{left:50%;transform:translateX(-50%);z-index:2;opacity:.7}
+.peek.phones .ph-l{left:50%;transform:translateX(-128%) translateY(26px) rotate(-6deg);opacity:.35}
+.peek.phones .ph-r{left:50%;transform:translateX(28%) translateY(26px) rotate(6deg);opacity:.35}
+.half:hover .peek.phones .ph-c{transform:translateX(-50%) translateY(-8px);opacity:.9}
+.half:hover .peek.phones .ph-l{transform:translateX(-134%) translateY(14px) rotate(-8deg);opacity:.55}
+.half:hover .peek.phones .ph-r{transform:translateX(34%) translateY(14px) rotate(8deg);opacity:.55}
+.pl.card-s{padding:34px}
+@media (max-width:760px){.pl.card-s{padding:20px 16px}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -835,7 +851,6 @@ body.live .led-p{animation-delay:0s,4s}
     <a href="/pricing.html">Pricing</a>
     <a href="/#spotlight" class="pill" id="navSpot"><span class="nl">Free Clinic Spotlight</span><span class="ns">Free Spotlight</span></a>
   </nav>
-  <button class="mute" id="mute"></button>
 </header>
 
 <nav class="mini-foot" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>© 2026 Viyuha Technologies</span></nav>
@@ -883,7 +898,7 @@ body.live .led-p{animation-delay:0s,4s}
     <p>Understand your care and walk into your next appointment prepared, for yourself or someone you look after.</p>
     <button class="door blue" id="patientOpen">Explore <span>→</span></button>
     <nav class="qlinks" aria-label="Jump to"><a href="#" data-nav="chats">Sample chats</a><a href="#" data-nav="why">Why Meddy</a><a href="#" data-nav="waitlist">Join the waitlist</a></nav>
-    <div class="peek phone" aria-hidden="true"><img src="/chat/meddy-chat-1a-preconsult.webp" alt=""></div>
+    <div class="peek phones" aria-hidden="true"><img class="ph-l" src="/chat/meddy-chat-2-prescription.webp" alt=""><img class="ph-r" src="/chat/meddy-chat-5-meddy-card.webp" alt=""><img class="ph-c" src="/chat/meddy-chat-1a-preconsult.webp" alt=""></div>
   </section>
 </div>
 
@@ -1029,6 +1044,8 @@ body.live .led-p{animation-delay:0s,4s}
 <div class="page pt" id="patientPage" role="dialog" aria-modal="true" aria-label="Meddy for patients and caretakers">
   <div class="page-bar"><button class="back dark" data-back>← Back</button><img class="logo" src="/meddy-logo-light.png" alt="Meddy"></div>
   <div class="page-in">
+    <div class="stack">
+    <section class="card-s">
     <header class="p-hero with-bot pt-hero">
       <img class="hero-bot pt-bot" src="/meddy-open.png" alt="" aria-hidden="true">
       <small>For patients &amp; caretakers</small>
@@ -1064,6 +1081,8 @@ body.live .led-p{animation-delay:0s,4s}
       </div>
     </section>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec pt-join" id="ptJoin">
       <div class="join-copy">
         <h2>Better care starts with the full picture.</h2>
@@ -1077,6 +1096,8 @@ body.live .led-p{animation-delay:0s,4s}
       </div>
     </section>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec pt-chat" id="ptChat">
       <div class="chat-head">
         <div>
@@ -1099,6 +1120,8 @@ body.live .led-p{animation-delay:0s,4s}
       <p class="chat-tip">Hover to enlarge. Click to open.</p>
     </section>
 
+    </section>
+    <section class="card-s">
     <section class="p-sec pt-wait" id="waitlist">
       <div>
         <h2>Be the first to try Meddy.</h2>
@@ -1121,6 +1144,8 @@ body.live .led-p{animation-delay:0s,4s}
       <p>For clinics and hospitals, and for the people they care for.</p>
       <div class="end-links"><a href="#" data-nav="clinics">For clinics &amp; hospitals →</a><a href="#" data-nav="how">How Meddy works →</a></div>
     </footer>
+    </section>
+    </div>
     <footer class="site-foot">
       <div class="sf-grid">
         <div class="sf-brand"><img src="/meddy-logo-light.png" alt="Meddy"><p>Smart care, made simple.</p><span>Built in Chennai</span></div>
@@ -1212,6 +1237,8 @@ body.live .led-p{animation-delay:0s,4s}
 <div class="page" id="howPage" role="dialog" aria-modal="true" aria-label="How Meddy works">
   <div class="page-bar"><button class="back dark" data-back>← Back to Meddy</button><img class="logo" src="/meddy-logo-light.png" alt="Meddy"></div>
   <div class="page-in">
+    <div class="stack">
+    <section class="card-s">
     <header class="p-hero">
       <small>How Meddy works</small>
       <h1>Good doctors. An overloaded system.</h1>
@@ -1219,8 +1246,9 @@ body.live .led-p{animation-delay:0s,4s}
       <p class="hw-goal"><b>~2 minutes</b> is the average primary care consult in India. <a href="https://bmjopen.bmj.com/content/7/10/e017902" target="_blank" rel="noopener">BMJ Open, 2017 · 67 countries</a><br>The goal: every consult gets the full picture, and every patient leaves with a clear next step.</p>
     </header>
 
+    </section>
     <section class="pillars" aria-label="Three causes, three answers">
-      <article class="pl">
+      <article class="pl card-s">
         <figure class="pl-phones" aria-label="Meddy explains a prescription; the clinic's WhatsApp reminder">
           <div class="pp-app"><img src="/chat/meddy-chat-2-prescription.webp" alt="Meddy explains when to take Pantoprazole and why" loading="lazy"><em class="st soon">Meddy app · rolling out</em></div>
           <div class="pp-wa"><div class="wa-h">Ortho Hospital</div><p>Hello Selvi, Dr. Arun asked to see you again around 21 Nov for your review visit. Tap Book a time to choose a slot.</p><div class="wa-b">Book a time</div><em class="st live">WhatsApp · live today</em></div>
@@ -1233,7 +1261,7 @@ body.live .led-p{animation-delay:0s,4s}
           <span class="hw-a">Answers: patients leave without understanding</span>
         </div>
       </article>
-      <article class="pl">
+      <article class="pl card-s">
         <div class="hw-media"><video muted loop playsinline preload="none" poster="/videos/how-brief.jpg" data-auto><source src="/videos/how-brief.mp4" type="video/mp4"></video></div>
         <div class="pl-txt">
           <span class="pl-cause"><i>2</i> Fragmented health data</span>
@@ -1243,7 +1271,7 @@ body.live .led-p{animation-delay:0s,4s}
           <span class="hw-a">Answers: the story is in pieces</span>
         </div>
       </article>
-      <article class="pl">
+      <article class="pl card-s">
         <div class="hw-media"><video muted loop playsinline preload="none" poster="/videos/how-prepare.jpg" data-auto><source src="/videos/how-prepare.mp4" type="video/mp4"></video></div>
         <div class="pl-txt">
           <span class="pl-cause"><i>3</i> Overloaded OPDs</span>
@@ -1255,6 +1283,7 @@ body.live .led-p{animation-delay:0s,4s}
       </article>
     </section>
 
+    <section class="card-s">
     <section class="p-sec hw-diff">
       <h2>Meddy, compared</h2>
       <table class="cmp">
@@ -1282,6 +1311,8 @@ body.live .led-p{animation-delay:0s,4s}
       <p>We check how patients find you and whether they come back, and show you where you lose them.</p>
       <button class="pill spotOpen">Get your free Clinic Spotlight <span>→</span></button>
     </footer>
+    </section>
+    </div>
     <footer class="site-foot">
       <div class="sf-grid">
         <div class="sf-brand"><img src="/meddy-logo-light.png" alt="Meddy"><p>Smart care, made simple.</p><span>Built in Chennai</span></div>
@@ -1372,9 +1403,8 @@ body.live .led-p{animation-delay:0s,4s}
   var ICON_ON = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
   var ICON_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
   function paintMute() { $("mute").innerHTML = muted ? ICON_OFF : ICON_ON; $("mute").setAttribute("aria-label", muted ? "Turn sound on" : "Mute sound"); $("mute").title = muted ? "Sound off" : "Sound on"; }
-  paintMute();
-  $("mute").addEventListener("click", function () { muted = !muted; store("meddy_muted", muted ? "1" : "0"); paintMute(); });
   function audio() {
+    return null; // sounds removed from the site (Dec 2026)
     if (muted) return null;
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) { return null; }
     return ac;
@@ -1960,7 +1990,7 @@ body.live .led-p{animation-delay:0s,4s}
     pin(); tick(); page.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true }); addEventListener('resize', function () { pin(); tick(); });
     new MutationObserver(function () { if (page.classList.contains('open')) { pin(); tick(); } }).observe(page, { attributes: true, attributeFilter: ['class'] });
   }
-  stack(document.getElementById('clinicPage'));
+  ['clinicPage', 'patientPage', 'howPage'].forEach(function (id) { stack(document.getElementById(id)); });
   var io = 'IntersectionObserver' in window && new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .4 });
   [].forEach.call(document.querySelectorAll('video[data-auto]'), function (v) { if (io && !matchMedia('(prefers-reduced-motion: reduce)').matches) io.observe(v); });
 })();
