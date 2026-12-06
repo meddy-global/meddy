@@ -812,6 +812,7 @@ body.live .led-p{animation-delay:0s,4s}
 .card-s .spot-sec{border:0;background:none;padding:0}
 @media (max-width:760px){.card-s{padding:4px 16px 28px;border-radius:22px;top:62px}}
 @media (prefers-reduced-motion:reduce){.card-s{position:static;transform:none!important}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){#clinicPage .spot-sec,#clinicPage #watch,#clinicPage #watch + .p-sec,#clinicPage #offer,#clinicPage .p-end{position:static}}
 /* How page */
 .hw-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative;margin-top:8px}
 .hw2{display:flex;flex-direction:column;gap:8px}
@@ -938,8 +939,7 @@ body.live .led-p{animation-delay:0s,4s}
   #clinicPage .stage-card .fix { opacity: 1; margin-top: 12px; }
   #clinicPage .stage-card:focus-visible { outline: 2px solid #3fcfbb; outline-offset: 2px; }
   /* sections on the ground, spaced apart */
-  #clinicPage .p-sec { padding: 44px 0 0; margin: 0; }
-  #clinicPage .spot-sec { padding: 44px 0 0; gap: 22px; }
+  #clinicPage .spot-sec { gap: 22px; }
   #clinicPage .spot-copy .kick { color: var(--peacock-light); font-size: 13px; font-weight: 600; margin-bottom: 8px; }
   #clinicPage .spot-copy .lede, #clinicPage .o-sub { font-size: 16px; line-height: 24px; color: var(--ink-2); }
   /* how it works: four steps down a line */
@@ -963,7 +963,18 @@ body.live .led-p{animation-delay:0s,4s}
   #clinicPage .o-list em small { display: block; max-width: 96px; white-space: normal; line-height: 16px; }
   #clinicPage .o-list span { grid-column: 1 / -1; grid-row: 2; }
   /* the close: a peacock band */
-  #clinicPage .p-end { margin: 44px 0 0; padding: 32px 20px; border: 0; border-radius: 28px; background: var(--teal-deep); text-align: center; }
+  #clinicPage .p-end { text-align: center; }
+  /* after the leak list: the desktop's stacked cards, one per section. The grouping cards step aside so each section stacks on its own */
+  #clinicPage .card-s:not(:first-child) { display: contents; }
+  #clinicPage .stack { gap: 0; }
+  #clinicPage .spot-sec, #clinicPage #watch, #clinicPage #watch + .p-sec, #clinicPage #offer, #clinicPage .p-end {
+    position: sticky; top: 76px; margin: 16px 12px 0; padding: 26px 18px 28px; border-radius: 24px; transform-origin: 50% 0;
+    background: linear-gradient(170deg, #0C171B, #070B0E); border: 1px solid var(--dbd2); box-shadow: 0 -18px 40px -24px rgba(0,0,0,.7); }
+  #clinicPage .spot-sec { margin-top: 44px; }
+  #clinicPage .p-end { background: var(--teal-deep); border-color: transparent; }
+  #clinicPage #offer .o-grp { background: rgba(255,255,255,.04); }
+  /* the floating "Tap me for a free Spotlight" Meddy covers card text on phones; every card already has the button */
+  #clinicPage .guide { display: none !important; }
   #clinicPage .site-foot { padding-left: 20px; padding-right: 20px; margin-top: 52px; }
   #clinicPage .sf-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
   #clinicPage .sf-brand { grid-column: 1 / -1; }
@@ -2170,6 +2181,15 @@ body.live .led-p{animation-delay:0s,4s}
       c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
       sync(); if (mq.addEventListener) mq.addEventListener("change", sync);
     });
+    // phones: the sections after the leak list stack like the desktop cards (same pin and shrink as the desktop script)
+    var cards = [].slice.call(page.querySelectorAll(".spot-sec, #watch, #watch + .p-sec, #offer, .p-end")), still = matchMedia("(prefers-reduced-motion: reduce)");
+    function pin() { cards.forEach(function (c) { c.style.top = mq.matches ? Math.min(76, page.clientHeight - c.offsetHeight - 16) + "px" : ""; if (!mq.matches) { c.style.transform = ""; c.style.filter = ""; } }); }
+    function tick() { if (!mq.matches || still.matches) return; cards.forEach(function (c, i) { var n = cards[i + 1]; if (!n) return; var r = c.getBoundingClientRect(), rn = n.getBoundingClientRect();
+      var k = Math.max(0, Math.min(1, (r.bottom - rn.top) / r.height)); c.style.transform = "scale(" + (1 - .05 * k) + ")"; c.style.filter = "brightness(" + (1 - .45 * k) + ")"; }); }
+    page.addEventListener("scroll", function () { requestAnimationFrame(tick); }, { passive: true });
+    addEventListener("resize", function () { pin(); tick(); }); if (mq.addEventListener) mq.addEventListener("change", function () { pin(); tick(); });
+    new MutationObserver(function () { if (page.classList.contains("open")) { pin(); tick(); } }).observe(page, { attributes: true, attributeFilter: ["class"] });
+    pin();
     page.addEventListener("scroll", function () { bar.classList.toggle("solid", mq.matches && page.scrollTop > hero.offsetHeight - 70); }, { passive: true });
   })();
   // mobile menu tabs: All / Clinics / Patients filter the two cards
