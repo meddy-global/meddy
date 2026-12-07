@@ -46,7 +46,7 @@ ol li b { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; backgro
   <section>
     <h2>What changes at your clinic</h2>
     <ol>
-      <li><b>1</b><span>Patients book on WhatsApp, in Tamil or English, and get an answer at once.</span></li>
+      <li><b>1</b><span>Patients book on WhatsApp, in Tamil, English or Hindi, and get an answer at once.</span></li>
       <li><b>2</b><span>Each patient gets a token and sees their turn on the waiting-hall TV.</span></li>
       <li><b>3</b><span>Every visit is in one record, found in seconds, not searched for on a shelf.</span></li>
     </ol>
@@ -63,7 +63,8 @@ ol li b { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; backgro
   var API = "https://meddy-backend-production.up.railway.app";
   // One entry per specialty video on the site (/videos/<slug>-story.mp4 + .jpg poster). Add a line when a new one is ready.
   var VIDEOS = {
-    ortho: { title: "Two minutes at an ortho clinic, with Meddy", label: "Two minutes at an ortho clinic, before and after Meddy. Invented patients." }
+    ortho: { title: "Two minutes at an ortho clinic, with Meddy", label: "Two minutes at an ortho clinic, before and after Meddy. Invented patients." },
+    pulmo: { title: "Two minutes at a chest clinic, with Meddy", label: "Two minutes at a chest clinic, before and after Meddy. Invented patients." }
   };
   var p = new URLSearchParams(location.search);
   var token = p.get("t") || "";
