@@ -181,7 +181,7 @@ footer a { color: var(--dtx2); }
 
   <!-- Without a Spotlight link: an invitation. With one (?t=…): the clinic's own score and where to start. -->
   <div class="you" id="you">
-    <div class="score">? of 8</div>
+    <div class="score">? of 7</div>
     <p><b>Want your own score?</b> A free Clinic Spotlight checks your listing against clinics nearby and marks the steps to do first.</p>
     <a class="go" href="/#spotlight">Get your free Clinic Spotlight →</a>
   </div>
@@ -358,6 +358,8 @@ footer a { color: var(--dtx2); }
     var gbp = ((p.audit || {}).tier1_gbp) || {}, prof = gbp.google_profile || {}, flags = {};
     function flag(id, why) { if (!flags[id]) flags[id] = why; }
     (prof.missing || []).forEach(function (m) { if (PROFILE[m]) flag(PROFILE[m], "Your Spotlight: " + m + "."); });
+    // not claimed is its own finding now (7 scored checks), so read it from the facts too
+    if ((prof.facts || {}).claimed === false) flag("verify", "Your Spotlight: the listing isn't claimed.");
     var ph = gbp.photos || {}; if (ph.count != null && ph.count < 10) flag("photos", "Your Spotlight: " + ph.count + " photos on your listing.");
     var rr = gbp.review_replies || {}; if (rr.sample && rr.share != null && rr.share < .5) flag("replies", "Your Spotlight: you replied to " + (rr.answered || 0) + " of your " + rr.sample + " newest reviews.");
     var pc = gbp.primary_category || {}; if (pc.mismatch) flag("categories", "Your Spotlight: your main category is “" + pc.value + "”.");
@@ -398,7 +400,7 @@ footer a { color: var(--dtx2); }
     $("#legend").textContent = "Your listing, as your Spotlight found it. Dashed parts need work.";
 
     var when = p.prepared_at ? new Date(p.prepared_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "";
-    var score = prof.value || (prof.score != null ? prof.score + " of " + (prof.out_of || 8) : "");
+    var score = prof.value || (prof.score != null ? prof.score + " of " + (prof.out_of || 7) : "");
     var start = all("details.st").filter(function (d) { return flags[d.getAttribute("data-id")]; }).slice(0, 3).map(function (d) { return TITLE[d.getAttribute("data-id")]; });
     $("#you").innerHTML = (score ? '<div class="score">' + esc(score) + "</div>" : "") +
       "<p><b>" + esc(c.clinic_name || "Your clinic") + ", from your Spotlight" + (when ? " on " + esc(when) : "") + ".</b><br>" +
