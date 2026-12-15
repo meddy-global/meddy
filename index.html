@@ -678,8 +678,11 @@ body { word-spacing: .05em; }
 .o-plans { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
 .o-plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid var(--dbd); color: inherit; text-decoration: none; transition: border-color .2s, background .2s; }
 .o-plan:hover { border-color: var(--dbd2); background: rgba(255,255,255,.05); }
-.o-plan.rec { border-color: rgba(242,246,247,.45); background: rgba(255,255,255,.06); }
-.o-plan i { position: absolute; top: -11px; left: 16px; font-style: normal; font-size: 11.5px; font-weight: 800; background: #fff; color: #0B1114; border-radius: 999px; padding: 3px 10px; }
+/* tiers (Dec 2026): no card is singled out; each tier gets its own brand colour as a soft gradient from the top */
+.o-plan.t1 { --tc: 11,95,115; } .o-plan.t2 { --tc: 37,179,204; } .o-plan.t3 { --tc: 159,196,255; }
+.o-plan[class*=" t"] { background: linear-gradient(160deg, rgba(var(--tc),.26) 0%, rgba(var(--tc),.07) 55%, rgba(255,255,255,.02) 100%); border-color: rgba(var(--tc),.38); }
+.o-plan[class*=" t"]:hover { border-color: rgba(var(--tc),.6); }
+.o-plan .o-tax { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--dtx2); margin-top: -4px; }
 .o-plan b { font-size: 17px; font-weight: 800; }
 .o-plan strong { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
 .o-plan strong small { font-size: 14px; font-weight: 600; color: var(--dtx2); letter-spacing: 0; }
@@ -957,9 +960,8 @@ body.live .led-p{animation-delay:0s,4s}
   #clinicPage .o-plan { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; padding: 14px 16px; }
   #clinicPage .o-plan b { grid-column: 1; grid-row: 1; }
   #clinicPage .o-plan strong { grid-column: 2; grid-row: 1; font-size: 22px; }
-  #clinicPage .o-plan p { grid-column: 1 / -1; font-size: 14px; line-height: 20px; }
-  #clinicPage .o-plan.rec { margin-top: 8px; }
-  #clinicPage .o-plan i { background: var(--pearl); color: var(--on-pearl); }
+  #clinicPage .o-plan .o-tax { grid-column: 2; grid-row: 2; margin-top: -2px; text-align: right; }
+  #clinicPage .o-plan p { grid-column: 1 / -1; grid-row: 3; font-size: 14px; line-height: 20px; }
   #clinicPage .o-list li { grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px; }
   #clinicPage .o-list b { grid-column: 1; grid-row: 1; }
   #clinicPage .o-list em { grid-column: 2; grid-row: 1; align-self: baseline; text-align: right; }
@@ -1235,9 +1237,9 @@ body.live .led-p{animation-delay:0s,4s}
         <div class="o-head"><h3>Run your clinic</h3><span>Monthly plans · WhatsApp booking and Clinic OS</span></div>
         <p class="o-svc">Every plan: we set it up in your clinic, train your desk, and stay on call.</p>
         <div class="o-plans">
-          <a class="o-plan" href="/pricing.html#plans"><b>Starter</b><strong>₹2,499<small> / month</small></strong><p>Patients book on WhatsApp in English, Tamil or Hindi and get a reminder before the visit. You see the day on one board.</p></a>
-          <a class="o-plan rec" href="/pricing.html#plans"><i>Recommended</i><b>Growth</b><strong>₹5,999<small> / month</small></strong><p>Reminders and follow-ups bring patients back. Front desk board, patient records and a prescription pad.</p></a>
-          <a class="o-plan" href="/pricing.html#plans"><b>Pro</b><strong>₹9,999<small> / month</small></strong><p>The whole clinic on Clinic OS: nurse, consult, pharmacy and billing, with Meddy in every consult.</p></a>
+          <a class="o-plan t1" href="/pricing.html#plans"><b>Starter</b><strong>₹2,499<small> / month</small></strong><em class="o-tax">Exclusive of taxes</em><p>Patients book on WhatsApp in English, Tamil or Hindi and get a reminder before the visit. You see the day on one board.</p></a>
+          <a class="o-plan t2" href="/pricing.html#plans"><b>Growth</b><strong>₹5,999<small> / month</small></strong><em class="o-tax">Exclusive of taxes</em><p>Reminders and follow-ups bring patients back. Front desk board, patient records and a prescription pad.</p></a>
+          <a class="o-plan t3" href="/pricing.html#plans"><b>Pro</b><strong>₹9,999<small> / month</small></strong><em class="o-tax">Exclusive of taxes</em><p>The whole clinic on Clinic OS: nurse, consult, pharmacy and billing, with Meddy in every consult.</p></a>
         </div>
         <p class="o-note">14-day money-back pilot from the day you go live. Yearly plans get 2 months free. Extra doctor ₹999 a month.</p>
         <div class="o-links"><a href="/clinic-os.html">See each station →</a><a href="/pricing.html">Compare every feature →</a></div>
@@ -1252,7 +1254,7 @@ body.live .led-p{animation-delay:0s,4s}
         </ul>
         <div class="o-links"><a href="/get-found.html">Read the free guide →</a></div>
       </div>
-      <p class="o-fine">Prices per clinic, plus GST.</p>
+      <p class="o-fine">Prices per clinic, exclusive of taxes (GST is added to the bill).</p>
     </section>
 
     <footer class="p-end">
