@@ -42,8 +42,18 @@ h1 { font-size: clamp(32px, 5.4vw, 48px); font-weight: 800; letter-spacing: -1.2
 /* plans */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .plan { position: relative; background: var(--card); border: 1px solid var(--dbd); border-radius: 22px; padding: 24px 22px 22px; display: flex; flex-direction: column; }
-.plan.rec { background: var(--card2); border-color: rgba(242,246,247,.45); }
-.tag { position: absolute; top: -12px; left: 22px; font-size: 11.5px; font-weight: 800; letter-spacing: .4px; background: #fff; color: #0B1114; border-radius: 999px; padding: 4px 10px; }
+/* tiers (Dec 2026): no card is singled out; each tier gets its own brand colour as a soft gradient from the top */
+.plan.t1 { --tc: 11,95,115; } .plan.t2 { --tc: 37,179,204; } .plan.t3 { --tc: 159,196,255; }
+.plan[class*=" t"] { background: linear-gradient(170deg, rgba(var(--tc),.24) 0%, rgba(var(--tc),.06) 38%, rgba(255,255,255,.025) 100%); border-color: rgba(var(--tc),.38); }
+/* Growth, all screens (Rupa, 15 Dec): filled with a lighter patient navy (Rupa: option 2), patient-accent edge */
+.plan.t2 { --gro: 46,62,85; background: linear-gradient(170deg, rgba(var(--gro),1) 0%, rgba(var(--gro),.55) 100%); border-color: rgba(159,196,255,.45); }
+.plan.t2 .for, .plan.t2 .lead, .plan.t2 .tax, .plan.t2 .alt, .plan.t2 .price span, .plan.t2 .grp:not(.ai) { color: rgba(242,246,247,.82); }
+.plan.t2 .cta.ghost { color: #f2f6f7; border-color: rgba(242,246,247,.7); }
+/* Pro, all screens (Rupa, 15 Dec): filled with the clinic blue behind Meddy in the hero, (her pick A) */
+.plan.t3 { --pro: 11,95,115; background: linear-gradient(170deg, rgba(var(--pro),1) 0%, rgba(var(--pro),.55) 100%); border-color: rgba(var(--pro),1); }
+.plan.t3 .for, .plan.t3 .lead, .plan.t3 .tax, .plan.t3 .alt, .plan.t3 .price span, .plan.t3 .grp:not(.ai) { color: rgba(242,246,247,.82); }
+.plan.t3 .cta.ghost { color: #f2f6f7; border-color: rgba(242,246,247,.7); }
+.tax { font-size: 13px; font-weight: 600; color: var(--dtx2); margin-bottom: 2px; }
 .plan h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
 .plan .for { color: var(--dtx2); font-size: 14px; margin-top: 2px; }
 .price { margin: 16px 0 2px; display: flex; align-items: baseline; gap: 6px; }
@@ -166,10 +176,11 @@ footer a { color: var(--dtx2); }
   </div>
 
   <div class="plans" id="plans">
-    <article class="plan">
+    <article class="plan t1">
       <h2>Starter</h2>
       <div class="for">Get booked</div>
       <div class="price"><b data-m="₹2,499" data-y="₹24,990">₹2,499</b><span data-m="/ month" data-y="/ year">/ month</span></div>
+      <div class="tax">Exclusive of taxes</div>
       <div class="alt" data-m="or ₹24,990 a year" data-y="₹2,083 a month, paid yearly">or ₹24,990 a year</div>
       <p class="svc">We set it up in your clinic, train your desk, and stay on call.</p>
       <p class="lead">Patients book on WhatsApp and get a reminder before their visit. You see the day at a glance.</p>
@@ -181,11 +192,11 @@ footer a { color: var(--dtx2); }
       <a class="cta ghost" href="mailto:clinics@meddy.co.in?subject=Meddy%20demo%20(Starter)">Book a demo</a>
     </article>
 
-    <article class="plan rec" aria-label="Growth, recommended">
-      <span class="tag">Recommended</span>
+    <article class="plan t2">
       <h2>Growth</h2>
       <div class="for">Keep patients coming back</div>
       <div class="price"><b data-m="₹5,999" data-y="₹59,990">₹5,999</b><span data-m="/ month" data-y="/ year">/ month</span></div>
+      <div class="tax">Exclusive of taxes</div>
       <div class="alt" data-m="or ₹59,990 a year" data-y="₹4,999 a month, paid yearly">or ₹59,990 a year</div>
       <p class="svc">We set it up in your clinic, train your desk, and stay on call.</p>
       <p class="lead">Everything in Starter. Your patients get follow-ups and next-visit nudges, so more of them come back.</p>
@@ -196,13 +207,14 @@ footer a { color: var(--dtx2); }
       <div class="grp ai">Meddy AI</div>
       <ul><li>A 3-line recap of each returning patient before you see them</li></ul>
       <div class="spacer"></div>
-      <a class="cta" href="mailto:clinics@meddy.co.in?subject=Meddy%20demo%20(Growth)">Book a demo</a>
+      <a class="cta ghost" href="mailto:clinics@meddy.co.in?subject=Meddy%20demo%20(Growth)">Book a demo</a>
     </article>
 
-    <article class="plan">
+    <article class="plan t3">
       <h2>Pro</h2>
       <div class="for">Your whole clinic, with Meddy</div>
       <div class="price"><b data-m="₹9,999" data-y="₹99,990">₹9,999</b><span data-m="/ month" data-y="/ year">/ month</span></div>
+      <div class="tax">Exclusive of taxes</div>
       <div class="alt" data-m="or ₹99,990 a year" data-y="₹8,333 a month, paid yearly">or ₹99,990 a year</div>
       <p class="svc">We set it up in your clinic, train your desk, and stay on call.</p>
       <p class="lead">Everything in Growth. You run the whole clinic on Clinic OS, with Meddy AI in every consult.</p>
@@ -284,7 +296,7 @@ footer a { color: var(--dtx2); }
     </div>
   </section>
 
-  <p class="fine">Prices per clinic in Indian rupees, plus GST. Cancel with 30 days' notice.</p>
+  <p class="fine">Prices per clinic in Indian rupees, exclusive of taxes (GST is added to the bill). Cancel with 30 days' notice.</p>
 </main>
 <footer><span>© 2026 Viyuha Technologies</span><a href="mailto:clinics@meddy.co.in">clinics@meddy.co.in</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
 <script>
