@@ -682,6 +682,9 @@ body { word-spacing: .05em; }
 .o-plan.t1 { --tc: 11,95,115; } .o-plan.t2 { --tc: 37,179,204; } .o-plan.t3 { --tc: 159,196,255; }
 .o-plan[class*=" t"] { background: linear-gradient(160deg, rgba(var(--tc),.26) 0%, rgba(var(--tc),.07) 55%, rgba(255,255,255,.02) 100%); border-color: rgba(var(--tc),.38); }
 .o-plan[class*=" t"]:hover { border-color: rgba(var(--tc),.6); }
+/* Pro, all screens (Rupa, 15 Dec): filled with the clinic blue behind Meddy in the hero */
+.o-plan.t3 { --pro: 11,95,115; background: linear-gradient(160deg, rgba(var(--pro),1) 0%, rgba(var(--pro),.62) 100%); border-color: rgba(var(--pro),1); }
+.o-plan.t3 p, .o-plan.t3 .o-tax, .o-plan.t3 strong small { color: rgba(242,246,247,.82); }
 .o-plan .o-tax { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--dtx2); margin-top: -4px; }
 .o-plan b { font-size: 17px; font-weight: 800; }
 .o-plan strong { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }

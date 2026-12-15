@@ -45,6 +45,10 @@ h1 { font-size: clamp(32px, 5.4vw, 48px); font-weight: 800; letter-spacing: -1.2
 /* tiers (Dec 2026): no card is singled out; each tier gets its own brand colour as a soft gradient from the top */
 .plan.t1 { --tc: 11,95,115; } .plan.t2 { --tc: 37,179,204; } .plan.t3 { --tc: 159,196,255; }
 .plan[class*=" t"] { background: linear-gradient(170deg, rgba(var(--tc),.24) 0%, rgba(var(--tc),.06) 38%, rgba(255,255,255,.025) 100%); border-color: rgba(var(--tc),.38); }
+/* Pro, all screens (Rupa, 15 Dec): filled with the clinic blue behind Meddy in the hero */
+.plan.t3 { --pro: 11,95,115; background: linear-gradient(170deg, rgba(var(--pro),1) 0%, rgba(var(--pro),.55) 100%); border-color: rgba(var(--pro),1); }
+.plan.t3 .for, .plan.t3 .lead, .plan.t3 .tax, .plan.t3 .alt, .plan.t3 .price span, .plan.t3 .grp:not(.ai) { color: rgba(242,246,247,.82); }
+.plan.t3 .cta.ghost { color: #f2f6f7; border-color: rgba(242,246,247,.7); }
 .tax { font-size: 13px; font-weight: 600; color: var(--dtx2); margin-bottom: 2px; }
 .plan h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
 .plan .for { color: var(--dtx2); font-size: 14px; margin-top: 2px; }
