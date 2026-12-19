@@ -38,7 +38,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 50px; padding-top: 18px;
 <header class="top"><a href="/" aria-label="Meddy home"><img src="/meddy-logo-light.png" alt="Meddy"></a><a class="back" href="/">← Back to Meddy</a></header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: 15 December 2026 · Applies to meddy.co.in, to Meddy's WhatsApp services for clinics, and to Clinic OS</p>
+<p class="meta">Last updated: 19 December 2026 · Applies to meddy.co.in, to your Clinic Spotlight (spotlight.meddy.co.in), to Meddy's WhatsApp services for clinics, and to Clinic OS</p>
 
 <div class="summary"><b>In short</b>
 <ul>
@@ -61,6 +61,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 50px; padding-top: 18px;
   <tr><td>You join the patient waitlist</td><td>Your name, mobile number, city, and your consent (with date and time). No age, gender or health details.</td><td>To tell you when Meddy reaches your city</td></tr>
   <tr><td>You send us a message (Get in touch)</td><td>Your name, mobile number, email if you give it, who you are (clinic, patient, partner or other), what you write, and your consent (with date and time)</td><td>To reply to you, on WhatsApp, phone or email. If you write from a clinic, also to talk to you about Meddy's services</td></tr>
   <tr><td>You email us</td><td>Your email address and what you write</td><td>To reply to you</td></tr>
+  <tr><td>You ask for your Spotlight link or fix-it guide by email</td><td>Your email address</td><td>To email you the link or the guide you asked for</td></tr>
   <tr id="trials"><td>You start a Meddy trial from your Spotlight</td><td>Doctor's name, mobile number, email, and your consent (with date and time)</td><td>To set up your private trial, send your sign-in passcode, and contact you about it</td></tr>
   <tr><td>A doctor invites you to their clinic's trial</td><td>Your name, email, the role the doctor chose (such as front desk), and your consent when you first sign in (with date and time)</td><td>To let you into that trial and email you its sign-in link. Nothing else</td></tr>
   <tr><td>You visit the site</td><td>Basic technical data your browser sends (such as IP address and browser type), kept in server logs</td><td>To keep the site secure and working</td></tr>
@@ -111,6 +112,21 @@ footer { border-top: 1px solid var(--rule); margin-top: 50px; padding-top: 18px;
   <li>Your consent is recorded with the date when you register on WhatsApp, at the clinic's QR code, or at the front desk.</li>
 </ul>
 
+<h2 id="spotlight-opens">2D. When you open your Clinic Spotlight</h2>
+<p>Each Spotlight is made for one clinic, so when it is opened we record that open, to know it reached you and to follow up. For each open we keep:</p>
+<ul>
+  <li>The time, and how it was opened (the letter's QR code, a link, the digital letter or the emailed link).</li>
+  <li>The type of device (computer, tablet or phone), its operating system and browser, whether it was opened inside an app (such as WhatsApp), the screen size and the browser's language.</li>
+  <li>A random code kept in your browser, so we can tell a new device from one that opened it before. It holds nothing about you.</li>
+  <li>How far you went: seconds on each screen, the furthest screen, how much of the video played, and which buttons you tapped (for example, starting a trial).</li>
+</ul>
+<ul>
+  <li>The page itself sends <b>no IP address</b>; only our usual server logs keep one (section 2).</li>
+  <li>Only Meddy's team sees these records. When a Spotlight is first opened, or opened on a new device, a short note goes to our team's chat (Slack).</li>
+  <li>We keep them with your Spotlight details (<a href="#keep">section 6</a>).</li>
+  <li>When our own team opens a Spotlight to check it, nothing is recorded.</li>
+</ul>
+
 <h2>3. Our legal basis</h2>
 <p>On this website, we process your personal data on the basis of your <b>consent</b>, which you give by ticking the box on the request form. For WhatsApp conversations with a clinic, the clinic relies on your consent when you choose to message it and book a visit; we process the data on its behalf. You can withdraw consent at any time by emailing us (see section 9). Withdrawing consent does not affect anything we did before you withdrew it.</p>
 
@@ -128,6 +144,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 50px; padding-top: 18px;
 <ul>
   <li>Cloud hosting and database providers (for example, Vercel, Railway and Supabase), which store data for us.</li>
   <li>Google, when we look up your clinic's public listing and website performance.</li>
+  <li>Resend, which delivers the emails we send (for example your Spotlight link or fix-it guide).</li>
+  <li>Slack, our team's chat, which carries the short notes about Spotlight opens (section 2D).</li>
   <li>Meta Platforms (the WhatsApp Business Platform), which carries WhatsApp messages between you and us or a clinic.</li>
   <li>Anthropic, which provides the AI inside Clinic OS, for the clinic: it reads a doctor's handwritten notes, reads medicine photos, writes record summaries and visit briefs for the doctor, and answers a doctor's questions (section 2C). Under its commercial terms, it does not use this data to train its models.</li>
   <li>The clinic you message, which receives your booking details.</li>
@@ -144,8 +162,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 50px; padding-top: 18px;
 </ul>
 <p>If a request concerns an imminent threat to someone's life, we may act faster, but we record it the same day and ask for the written request afterwards. We review these rules once a year and whenever the law changes.</p>
 
-<h2>6. How long we keep it</h2>
-<p>We keep Spotlight request details and Get in touch messages for as long as we are in conversation with you, and for up to <b>12 months</b> after our last contact, unless you become a client (in which case your client agreement applies) or you ask us to delete them sooner. Clinic OS usage records are kept for <b>13 months</b> (<a href="#usage">section 2B</a>).</p>
+<h2 id="keep">6. How long we keep it</h2>
+<p>We keep Spotlight request details, Spotlight open records (<a href="#spotlight-opens">section 2D</a>) and Get in touch messages for as long as we are in conversation with you, and for up to <b>12 months</b> after our last contact, unless you become a client (in which case your client agreement applies) or you ask us to delete them sooner. Clinic OS usage records are kept for <b>13 months</b> (<a href="#usage">section 2B</a>).</p>
 <p><b>Trials.</b> A trial holds invented patients only. The trial clinic and everything in it are deleted <b>within 1 day after the trial ends</b>. People a doctor invited are deleted at the same time (name, email, role, login and consent), or at once if they leave the trial. We keep the trial's dates, how it was used and which roles joined, with no names or emails. The doctor's sign-up details are kept with the Spotlight details, as above. Questions or a discrepancy: write to our <a href="#grievance">Grievance Officer</a>.</p>
 
 <h2>7. How we protect it</h2>
@@ -178,7 +196,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 50px; padding-top: 18px;
 </div>
 
 <h2>10. Cookies</h2>
-<p>This site does not use advertising or tracking cookies. It remembers small preferences in your own browser (such as whether sound is muted), which never leave your device. Clinic OS also uses your browser's storage to hold usage records (<a href="#usage">section 2B</a>) for a short time until they can be sent to us.</p>
+<p>This site does not use advertising or tracking cookies. It remembers small preferences in your own browser (such as whether sound is muted), which never leave your device. Your Clinic Spotlight keeps one random code in your browser to tell devices apart (<a href="#spotlight-opens">section 2D</a>). Clinic OS also uses your browser's storage to hold usage records (<a href="#usage">section 2B</a>) for a short time until they can be sent to us.</p>
 
 <h2>11. Children</h2>
 <p>This website is meant for clinic owners and adults. We do not knowingly collect personal data from anyone under 18 through this website. When a child needs a clinic visit, a parent or guardian should book it on the child's behalf.</p>
