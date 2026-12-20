@@ -111,7 +111,7 @@ body.waking .orb-sym .ecg { animation-duration: .8s; }
 /* light the orb throws onto Meddy (masked to his body) */
 .orb-spill { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .9;
   background: radial-gradient(circle at var(--ox, 53%) var(--oy, 62%), rgba(34,165,188,.75) 0%, rgba(28,138,157,.35) 14%, rgba(28,138,157,.1) 26%, transparent 40%);
-  -webkit-mask: url(/meddy-sit.png) center / 100% 100% no-repeat; mask: url(/meddy-sit.png) center / 100% 100% no-repeat;
+  -webkit-mask: url(/meddy-sit.webp) center / 100% 100% no-repeat; mask: url(/meddy-sit.webp) center / 100% 100% no-repeat;
   animation: spillBreathe 3.4s ease-in-out infinite; transition: opacity .4s ease; }
 @keyframes spillBreathe { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
 .orb-spill.gone { opacity: 0 !important; animation: none; }
@@ -1061,6 +1061,23 @@ body.live .led-p{animation-delay:0s,4s}
 }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* ---------- iPhone scroll fix (20 Dec 2026). Phones only, except overscroll, which is safe everywhere. ----------
+   1. Inner page scrollers keep their bounce to themselves (no chaining into the home stage behind).
+   2. Top bar keeps one height when it turns solid: the padding change shifted the page 16px at the hero edge,
+      which flipped "solid" back and forth and made the page jump.
+   3. No live blur on the sticky bar while scrolling (iOS Safari repaints blank behind it).
+   4. Stacked cards dim with a black layer whose opacity changes (GPU only) instead of filter: brightness()
+      recalculated on every scroll frame, which iOS drops into blank tiles. */
+.page { overscroll-behavior: contain; }
+@media (max-width: 760px) {
+  :is(#clinicPage, #patientPage, #howPage, #whyPage, #aboutPage) .page-bar.solid { padding-top: 18px; padding-bottom: 18px; background: rgba(11,17,20,.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .card-s, #clinicPage .spot-sec, #clinicPage #watch, #clinicPage #watch + .p-sec, #clinicPage #offer, #clinicPage .p-end { filter: none !important; }
+  .card-s::after, #clinicPage .spot-sec::after, #clinicPage #watch::after, #clinicPage #watch + .p-sec::after, #clinicPage #offer::after, #clinicPage .p-end::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; background: #000; opacity: var(--dim, 0); pointer-events: none; z-index: 5; }
+  .stack > .card-s:first-child::after { display: none; }
+}
+</style>
 </head>
 <body>
 
@@ -1127,7 +1144,7 @@ body.live .led-p{animation-delay:0s,4s}
     </div>
     <nav class="wm-foot" aria-label="More"><a href="#" data-nav="about">About us</a><a href="/pricing.html">Pricing</a><button class="wm-spot spotOpen">Free Clinic Spotlight →</button></nav>
   </div>
-  <div class="sp-bot" id="spBot" aria-hidden="true"><div class="sb-move" id="sbMove"><img class="sb-idle" src="/meddy-open.png" alt=""><img class="sb-hop" src="/meddy-up.png" alt=""></div><span class="sb-say">Where to?</span></div>
+  <div class="sp-bot" id="spBot" aria-hidden="true"><div class="sb-move" id="sbMove"><img class="sb-idle" src="/meddy-open.webp" alt=""><img class="sb-hop" src="/meddy-up.webp" alt=""></div><span class="sb-say">Where to?</span></div>
   <section class="half clinic" id="halfClinic">
     <div class="h-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M12 9v6M9 12h6"/><path d="M10 21v-3h4v3"/></svg></div>
     <div class="h-head"><small>What we do · for</small>
@@ -1156,7 +1173,7 @@ body.live .led-p{animation-delay:0s,4s}
     <div class="stack">
     <section class="card-s">
     <header class="p-hero with-bot">
-      <picture><source media="(max-width: 760px)" srcset="/meddy-perch.webp"><img class="hero-bot" src="/meddy-reach.png" alt="" aria-hidden="true"></picture>
+      <picture><source media="(max-width: 760px)" srcset="/meddy-perch.webp"><img class="hero-bot" src="/meddy-reach.webp" alt="" aria-hidden="true"></picture>
       <small>For clinics &amp; hospitals</small>
       <h1>Patients book the clinic they find first.</h1>
       <p>Your clinic loses patients at four points, from search to review visit. Meddy shows you which ones, then fixes them.</p>
@@ -1281,7 +1298,7 @@ body.live .led-p{animation-delay:0s,4s}
   </div>
   <div class="guide" id="guide" aria-hidden="true">
     <div class="g-say" id="gSay"></div>
-    <button class="g-bot" id="gBot" tabindex="-1" title="Get your free Clinic Spotlight"><img src="/meddy-up.png" alt=""></button>
+    <button class="g-bot" id="gBot" tabindex="-1" title="Get your free Clinic Spotlight"><img src="/meddy-up.webp" alt=""></button>
   </div>
 </div>
 
@@ -1293,7 +1310,7 @@ body.live .led-p{animation-delay:0s,4s}
     <div class="stack">
     <section class="card-s">
     <header class="p-hero with-bot pt-hero">
-      <picture><source media="(max-width: 760px)" srcset="/meddy-perch.webp"><img class="hero-bot pt-bot" src="/meddy-open.png" alt="" aria-hidden="true"></picture>
+      <picture><source media="(max-width: 760px)" srcset="/meddy-perch.webp"><img class="hero-bot pt-bot" src="/meddy-open.webp" alt="" aria-hidden="true"></picture>
       <small>For patients &amp; caretakers</small>
       <h1>Own your health story.</h1>
       <p>Understand your care, keep your records in one place, and walk into your next appointment prepared, for yourself or someone you look after.</p>
@@ -1337,7 +1354,7 @@ body.live .led-p{animation-delay:0s,4s}
       <div class="assemble" id="assemble">
         <div class="gather" aria-hidden="true"><span class="frag f-rx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h2.5a1.5 1.5 0 0 1 0 3H9V8m2 4l3 4M14 12l-3 4"/></svg><em>Prescription</em></span><span class="frag f-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 16l2-3 2 2 2-4"/><path d="M9 7h6"/></svg><em>Lab report</em></span><span class="frag f-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M12 7v10"/><circle cx="7.5" cy="12" r=".6"/></svg><em>Medicines</em></span><span class="frag f-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 10h6M9 13h4"/></svg><em>WhatsApp chats</em></span><span class="frag f-card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h6M16 9v4M14 11h4"/></svg><em>Hospital card</em></span></div>
         <div class="whole" aria-hidden="true"><b>Your health story</b><span>Prescriptions</span><span>Reports</span><span>Medicines</span><span>Allergies</span><span>Past visits</span></div>
-        <button class="as-bot" id="asBot" title="Put the pieces together again"><img src="/meddy-up.png" alt="Meddy. Tap to replay"></button>
+        <button class="as-bot" id="asBot" title="Put the pieces together again"><img src="/meddy-up.webp" alt="Meddy. Tap to replay"></button>
         <p class="as-cap">The whole picture, in one place.</p>
       </div>
     </section>
@@ -1459,7 +1476,7 @@ body.live .led-p{animation-delay:0s,4s}
           <h2>Doctors decide with half the information.</h2>
           <div class="say-stat"><b>~2 min</b><span>is the average primary care consult in India, with the whole history to take in</span><a href="https://bmjopen.bmj.com/content/7/10/e017902" target="_blank" rel="noopener">BMJ Open, 2017 · 67 countries</a></div>
         </div>
-        <img class="host-bot" src="/meddy-reach.png" alt="" aria-hidden="true">
+        <img class="host-bot" src="/meddy-reach.webp" alt="" aria-hidden="true">
       </div>
     </section>
 
@@ -1649,9 +1666,9 @@ body.live .led-p{animation-delay:0s,4s}
 (function () {
   // ======================= CONFIG =======================
   var ART = {
-    off: { src: "/meddy-sit.png", m: [54.4, 34.9], ball: [53, 62], sitM: [55, 26, 43, 20], mSrc: "/meddy-m.png" },
-    up:  { src: "/meddy-up.png",  m: [51.6, 18.2] },
-    reach: { src: "/meddy-reach.png", m: [62.1, 25.1] }   // arm out to the viewer's left; mirrored for the right
+    off: { src: "/meddy-sit.webp", m: [54.4, 34.9], ball: [53, 62], sitM: [55, 26, 43, 20], mSrc: "/meddy-m.png" },
+    up:  { src: "/meddy-up.webp",  m: [51.6, 18.2] },
+    reach: { src: "/meddy-reach.webp", m: [62.1, 25.1] }   // arm out to the viewer's left; mirrored for the right
   };
   // order on screen: top, left, right
   var BUBBLES = [
@@ -2265,9 +2282,9 @@ body.live .led-p{animation-delay:0s,4s}
     });
     // phones: the sections after the leak list stack like the desktop cards (same pin and shrink as the desktop script)
     var cards = [].slice.call(page.querySelectorAll(".spot-sec, #watch, #watch + .p-sec, #offer, .p-end")), still = matchMedia("(prefers-reduced-motion: reduce)");
-    function pin() { cards.forEach(function (c) { c.style.top = mq.matches ? Math.min(76, page.clientHeight - c.offsetHeight - 16) + "px" : ""; if (!mq.matches) { c.style.transform = ""; c.style.filter = ""; } }); }
+    function pin() { cards.forEach(function (c) { c.style.top = mq.matches ? Math.min(76, page.clientHeight - c.offsetHeight - 16) + "px" : ""; if (!mq.matches) { c.style.transform = ""; c.style.filter = ""; c.style.removeProperty("--dim"); } }); }
     function tick() { if (!mq.matches || still.matches) return; cards.forEach(function (c, i) { var n = cards[i + 1]; if (!n) return; var r = c.getBoundingClientRect(), rn = n.getBoundingClientRect();
-      var k = Math.max(0, Math.min(1, (r.bottom - rn.top) / r.height)); c.style.transform = "scale(" + (1 - .05 * k) + ")"; c.style.filter = "brightness(" + (1 - .45 * k) + ")"; }); }
+      var k = Math.max(0, Math.min(1, (r.bottom - rn.top) / r.height)); c.style.transform = "scale(" + (1 - .05 * k) + ")"; c.style.filter = "brightness(" + (1 - .45 * k) + ")"; c.style.setProperty("--dim", (.45 * k).toFixed(3)); }); }
     page.addEventListener("scroll", function () { requestAnimationFrame(tick); }, { passive: true });
     addEventListener("resize", function () { pin(); tick(); }); if (mq.addEventListener) mq.addEventListener("change", function () { pin(); tick(); });
     new MutationObserver(function () { if (page.classList.contains("open")) { pin(); tick(); } }).observe(page, { attributes: true, attributeFilter: ["class"] });
@@ -2370,7 +2387,7 @@ body.live .led-p{animation-delay:0s,4s}
     var cards = [].slice.call(page.querySelectorAll('.card-s')); if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     function pin() { var h = page.clientHeight; cards.forEach(function (c) { c.style.top = Math.min(72, h - c.offsetHeight - 16) + 'px'; }); }
     function tick() { cards.forEach(function (c, i) { var n = cards[i + 1]; if (!n) return; var r = c.getBoundingClientRect(), rn = n.getBoundingClientRect();
-      var k = Math.max(0, Math.min(1, (r.bottom - rn.top) / r.height)); c.style.transform = 'scale(' + (1 - .05 * k) + ')'; c.style.filter = 'brightness(' + (1 - .45 * k) + ')'; }); }
+      var k = Math.max(0, Math.min(1, (r.bottom - rn.top) / r.height)); c.style.transform = 'scale(' + (1 - .05 * k) + ')'; c.style.filter = 'brightness(' + (1 - .45 * k) + ')'; c.style.setProperty('--dim', (.45 * k).toFixed(3)); }); }
     pin(); tick(); page.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true }); addEventListener('resize', function () { pin(); tick(); });
     new MutationObserver(function () { if (page.classList.contains('open')) { pin(); tick(); } }).observe(page, { attributes: true, attributeFilter: ['class'] });
   }
