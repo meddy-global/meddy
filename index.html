@@ -1080,6 +1080,19 @@ body.live .led-p{animation-delay:0s,4s}
   .card-s::after, #clinicPage .spot-sec::after, #clinicPage #watch::after, #clinicPage #watch + .p-sec::after, #clinicPage #offer::after, #clinicPage .p-end::after {
     content: ""; position: absolute; inset: -1px; border-radius: inherit; background: #000; opacity: var(--dim, 0); pointer-events: none; z-index: 5; }
   .stack > .card-s:first-child::after { display: none; }
+  /* Clinics page cards are flat (static) on phones: no dim layer, or it stretches over the whole page */
+  #clinicPage .card-s::after { display: none; }
+}
+
+/* ---------- Phones: an open page scrolls as a normal web page (20 Dec 2026) ----------
+   iOS Safari drew the full-screen scrolling layers late (black screen for seconds on opening Clinics).
+   On phones the top open page now sits in the document and Safari scrolls it natively; the home screen,
+   menu and other open pages behind it are not drawn. Desktop is unchanged. Script: "doc-scroll" below. */
+@media (max-width: 760px) {
+  html.doc-scroll, html.doc-scroll body { height: auto; overflow: visible; }
+  html.doc-scroll .page.open.top { position: relative; inset: auto; overflow: visible; min-height: 100vh; }
+  html.doc-scroll .page.open:not(.top) { display: none; }
+  html.doc-scroll :is(.stage, .bg-grid, .bg-glow, .bg-led, .bar, .mini-foot, .portal, .split) { visibility: hidden; }
 }
 </style>
 </head>
@@ -2098,7 +2111,7 @@ body.live .led-p{animation-delay:0s,4s}
         }
         if (en.isIntersecting && !guideSeen[i] && guide.classList.contains("on")) { guideSeen[i] = 1; guideSay(GUIDE[Math.min(i, GUIDE.length - 1)]); }
       });
-    }, { root: pg, threshold: 0.6 });
+    }, { root: (matchMedia("(max-width: 760px)").matches ? null : pg), threshold: 0.6 });
     Array.prototype.forEach.call(targets, function (t) { io.observe(t); });
     pg.addEventListener("scroll", function () {
       var on = pg.scrollTop > 260;
@@ -2129,9 +2142,9 @@ body.live .led-p{animation-delay:0s,4s}
     function assemble() { as.classList.remove("done"); void as.offsetWidth; requestAnimationFrame(function () { as.classList.add("done"); }); }
     if ("IntersectionObserver" in window) {
       var seen = false;
-      new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting && !seen) { seen = true; setTimeout(assemble, REDUCED ? 0 : 250); } }); }, { root: pg, threshold: 0.55 }).observe(as);
+      new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting && !seen) { seen = true; setTimeout(assemble, REDUCED ? 0 : 250); } }); }, { root: (matchMedia("(max-width: 760px)").matches ? null : pg), threshold: 0.55 }).observe(as);
       var cards = pg.querySelectorAll(".pt-card");
-      var io2 = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting && window.matchMedia("(hover: none)").matches) { e.target.classList.add("lit"); setTimeout(function () { e.target.classList.remove("lit"); }, 1400); } }); }, { root: pg, threshold: 0.6 });
+      var io2 = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting && window.matchMedia("(hover: none)").matches) { e.target.classList.add("lit"); setTimeout(function () { e.target.classList.remove("lit"); }, 1400); } }); }, { root: (matchMedia("(max-width: 760px)").matches ? null : pg), threshold: 0.6 });
       Array.prototype.forEach.call(cards, function (c) { io2.observe(c); });
     } else as.classList.add("done");
     $("asBot").addEventListener("click", function () { SFX.tap(); assemble(); });
@@ -2411,6 +2424,42 @@ body.live .led-p{animation-delay:0s,4s}
     new MutationObserver(function (m) { var open = pg.classList.contains('open'); if (m.some(function (r) { return / open( |$)|^open( |$)/.test(r.oldValue || '') !== open; })) sync(); })
       .observe(pg, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
   });
+})();
+</script>
+<script>
+/* doc-scroll: on phones the top open page scrolls the document instead of its own layer.
+   Existing code keeps reading page.scrollTop / clientHeight and listening for "scroll" on the page:
+   those are redirected to the window while a page is the top one on a phone. */
+(function () {
+  var mq = matchMedia("(max-width: 760px)"), html = document.documentElement;
+  var pages = [].slice.call(document.querySelectorAll(".page")), stack = [], saved = {}, top = null, on = false;
+  var ST = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop"), CH = Object.getOwnPropertyDescriptor(Element.prototype, "clientHeight");
+  function isTop(p) { return on && p === top; }
+  pages.forEach(function (p) {
+    Object.defineProperty(p, "scrollTop", { configurable: true,
+      get: function () { return isTop(p) ? (window.pageYOffset || html.scrollTop) : ST.get.call(p); },
+      set: function (v) { saved[p.id] = v; if (isTop(p)) window.scrollTo(0, v); else ST.set.call(p, v); } });
+    Object.defineProperty(p, "clientHeight", { configurable: true,
+      get: function () { return isTop(p) ? window.innerHeight : CH.get.call(p); } });
+  });
+  function update() {
+    var prevTop = top, wasOn = on;
+    if (wasOn && prevTop) saved[prevTop.id] = window.pageYOffset || html.scrollTop;
+    stack = stack.filter(function (p) { return p.classList.contains("open"); });
+    pages.forEach(function (p) { if (p.classList.contains("open") && stack.indexOf(p) < 0) stack.push(p); });
+    top = stack[stack.length - 1] || null; on = mq.matches && !!top;
+    pages.forEach(function (p) { if (p.classList.contains("top") !== (p === top)) p.classList.toggle("top", p === top); });
+    html.classList.toggle("doc-scroll", on);
+    if (on && (top !== prevTop || !wasOn)) { window.scrollTo(0, saved[top.id] || 0); top.dispatchEvent(new Event("scroll")); }
+    else if (!on && wasOn) window.scrollTo(0, 0);
+  }
+  pages.forEach(function (p) {
+    new MutationObserver(function (m) { if (m.some(function (r) { return /(^| )open( |$)/.test(r.oldValue || "") !== p.classList.contains("open"); })) update(); })
+      .observe(p, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+  });
+  window.addEventListener("scroll", function () { if (on && top) top.dispatchEvent(new Event("scroll")); }, { passive: true });
+  if (mq.addEventListener) mq.addEventListener("change", update);
+  update();
 })();
 </script>
 </body>
