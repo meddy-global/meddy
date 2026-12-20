@@ -1080,6 +1080,8 @@ body.live .led-p{animation-delay:0s,4s}
   .card-s::after, #clinicPage .spot-sec::after, #clinicPage #watch::after, #clinicPage #watch + .p-sec::after, #clinicPage #offer::after, #clinicPage .p-end::after {
     content: ""; position: absolute; inset: -1px; border-radius: inherit; background: #000; opacity: var(--dim, 0); pointer-events: none; z-index: 5; }
   .stack > .card-s:first-child::after { display: none; }
+  /* Clinics page cards are flat (static) on phones: no dim layer, or it stretches over the whole page */
+  #clinicPage .card-s::after { display: none; }
 }
 
 /* ---------- Phones: an open page scrolls as a normal web page (20 Dec 2026) ----------
