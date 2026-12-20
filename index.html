@@ -1070,6 +1070,10 @@ body.live .led-p{animation-delay:0s,4s}
    4. Stacked cards dim with a black layer whose opacity changes (GPU only) instead of filter: brightness()
       recalculated on every scroll frame, which iOS drops into blank tiles. */
 .page { overscroll-behavior: contain; }
+/* Closed pages are not drawn at all (20 Dec 2026). They used to sit invisible (opacity 0) over the home screen,
+   so the phone loaded every image and painted every page at once, and iOS Safari ran out of memory and reloaded
+   the tab. .cv is added by script once a page has finished fading out; opening a page drops it at once. */
+.page.cv:not(.open) { visibility: hidden; content-visibility: hidden; }
 @media (max-width: 760px) {
   :is(#clinicPage, #patientPage, #howPage, #whyPage, #aboutPage) .page-bar.solid { padding-top: 18px; padding-bottom: 18px; background: rgba(11,17,20,.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .card-s, #clinicPage .spot-sec, #clinicPage #watch, #clinicPage #watch + .p-sec, #clinicPage #offer, #clinicPage .p-end { filter: none !important; }
@@ -2394,6 +2398,19 @@ body.live .led-p{animation-delay:0s,4s}
   ['clinicPage', 'patientPage', 'howPage', 'aboutPage'].forEach(function (id) { stack(document.getElementById(id)); });
   var io = 'IntersectionObserver' in window && new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .4 });
   [].forEach.call(document.querySelectorAll('video[data-auto]'), function (v) { if (io && !matchMedia('(prefers-reduced-motion: reduce)').matches) io.observe(v); });
+})();
+</script>
+<script>
+/* Closed pages: skip drawing them once their fade-out ends (see .page.cv). */
+(function () {
+  [].forEach.call(document.querySelectorAll('.page'), function (pg) {
+    var t = null;
+    function sync() { clearTimeout(t); if (pg.classList.contains('open')) { pg.classList.remove('cv'); return; }
+      t = setTimeout(function () { if (!pg.classList.contains('open') && !pg.classList.contains('cv')) pg.classList.add('cv'); }, 450); }
+    if (!pg.classList.contains('open')) pg.classList.add('cv');
+    new MutationObserver(function (m) { var open = pg.classList.contains('open'); if (m.some(function (r) { return / open( |$)|^open( |$)/.test(r.oldValue || '') !== open; })) sync(); })
+      .observe(pg, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  });
 })();
 </script>
 </body>
